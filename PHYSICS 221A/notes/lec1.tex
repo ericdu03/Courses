@@ -1,0 +1,177 @@
+\section{September 2}
+
+
+\begin{theorem}[Simultaneous Eigenbasis]
+	Two observables possess a simultaneous eigenbasis if and only if they commute. 
+\end{theorem}
+
+\begin{proof}
+	Suppose they commute, and \( \ket{u} \) is an eigenvector of \( A \), so \( A\ket{u} = a_u \ket{u} \).
+	Then, since they commute, \( AB\ket{u} = BA\ket{u} = B(a_u \ket{u}) = a_u B \ket{u}\). So here you see
+	that \( B\ket{u} \) is an eigenvector of \( A \) with eigenvalue \( a_u \). 
+\end{proof}
+
+\begin{theorem}
+	If \( [A, B] = 0 \), then any non-degenerate eigenket of \( A \) is also an eigenket of \( B \). 
+\end{theorem}
+
+
+\begin{definition}[Operator Trace]
+	We define \( \tr A \) as:
+	\[
+		\tr A = \sum_k \mel{k}{A}{k}
+	\]
+	This is done independently of whatever basis \( \ket{k} \) we choose. 
+\end{definition}
+
+If \( A \) is Hermitian, then we have the additional property that \( \Tr A = \sum_n g_n a_n \), where \( g_n
+\) represents the degeneracy in eigenvalue \( a_n \). One last property of the trace is its cyclicity:
+
+\[
+	\tr(ABC) = \tr(BCA) = \tr(CAB)
+\]
+
+The trace of an outer product can be computed as:
+\[
+	\tr \ket{\alpha}\bra{\beta} = \sum_k \braket*{k}{\alpha} \braket*{b}{k} = \sum_k \braket*{\beta}{k}
+	\braket*{k}{\alpha} = \braket*{\beta}{\alpha}
+\]
+
+\subsection{Functions of an Observable}
+Anything that can be measured -- which we call an observable -- is Hermitian in quantum mechanics.
+Oftentimes, you have properties that are functions of an observable, like the quadratic relation with respec
+to position for the energy of an oscillator. We define the function of an operator as:
+\begin{definition}[Function of an Observable]
+	Given a function \( f(x) = \sum_n f_n x^{n} \), then \( f(A) = \sum_n f_n A^{n}\). 
+\end{definition}
+For eigenfunctions of \( A \), like \( A\ket{\psi} = a \ket{\psi} \), we have:
+\begin{align*}
+	f(A) \ket{\psi} &=  \sum_n f_n A^{n} \ket{\psi} \\ 
+	&= \sum f_n a^{n}\ket{\psi} \\ 
+	&= f(n) \ket{\psi} 
+\end{align*}
+One thing we will be doing a lot in 221B is to compute something like this:
+\[
+	\frac{1}{\hat{H} - \text{const.}} \ket{\psi}
+\]
+This is related to Green's functions. Another example is 
+\[
+	e^{A}\ket{\psi} = e^{n}\ket{\psi}
+\]
+which works if \( \ket{\psi} \) is an eigenstate of \( A \). If it is not, then we still have to go back to
+the first principles definition and work from there. 
+
+\subsection{Postulates of QM}
+Listed:
+\begin{enumerate}[label=\arabic*.]
+	\item Every physical system is associated iwth a Hilbert space, consisting of kets.
+	\item Every pure state is a ray of the Hilbert space
+	\item Every measurable quantity corresponds to a Hermitian operator \( A \), called an observable, and
+		vice versa.
+	\item The possible results of the measurement are the eigenvalues of \( A \). 
+	\item The probability of measuring \( a_n \) is given by \(
+		\frac{\mel{\psi}{P_n}{\psi}}{\braket{\psi}{\psi}} \), where \( P_n \) is the projection operator. For
+		continuous states, we have:
+		\[
+			P(a_0 \leq A \leq a_1) = \frac{\mel{\psi}{P_I}{\psi}}{\braket{\psi}{\psi}}
+		\]
+		here \( P_I \) is the projection operator onto the interval, given by
+		\[
+			P_I = \sum_r \int_{a_0}^{a_1} \ket{ar}\bra{ar} \diff a
+		\]
+	\item After a measurement, the system is represented by \( P_n \ket{\psi} \), as the state has collapsed. 
+\end{enumerate}
+This set of postulates is largely incomplete: in particular, you can look at the collapse of the wavefunction
+postulate as one that violates time reversal -- this will cause us problems later on, as we shall see.
+Because we are working in terms of probabilities, it's best to think of the probability in terms of an
+ensemble of systems: when you prepare a state and measure it, you can think of it as quantum mechanics
+prepares a whole ensemble of these states prepared the same way, and takes the ensemble average. This is what
+the probability truly means.
+ 
+\subsection{Stern-Gerlach Experiment}
+The Stern-Gerlach experiment teaches us that the outcome of a compound measurement is independent of the
+order, if and only if the observables commute. WE see this in the Stern-Gerlach experiment since measurement
+in \( x \) and \( z \) do commute, so you get the same result regardless of which order you choose to
+measure them in. Mathematically, first consider the probability that we measure \( a_n \) from an operator \(
+A\):
+\[
+	P(A_n = a_n) = \frac{\mel{\psi_0}{P_{A_n}}{\psi_0}}{\braket{\psi_0}{\psi_0}}
+\]
+This gives you a state \( \psi_1 = P_{A_n}\psi_0 \). Now, consider the probability that you measure \( a_n,
+b_n \):
+\[
+	P(a_n, b_n) = \frac{\mel{\psi_1}{P_{B_n}}{\psi_1}}{\braket{\psi_1}{\psi_1}}
+	\frac{\mel{\psi_0}{P_{A_n}}{\psi_0}}{\braket{\psi_0}{\psi_0}}
+\]
+Expanding this out using braket rules, we have:
+\[
+	P(a_n, b_n) = \frac{\mel{\psi_0}{P_{A_n}P_{B_n}P_{A_n}}{\psi_0}}{\braket{\psi_0}{\psi_0}}
+\]
+by contrast, we have:
+\[
+	P(b_n, a_n) = \frac{\mel{\psi_0}{P_{B_n}P_{A_n}P_{B_n}}{\psi_0}}{\braket{\psi_0}{\psi_0}}
+\]
+These two need not be the same, unless they commute. As an aside, quantum statistics is the study of such
+situations where your outcomes possibly depend on the order in which the measurement was taken.      
+
+\subsection{Statistical Aspects}
+Sometimes, you can perform a quantum measurement and get the \textit{same} result every time. Our theory says
+that this is only possible if your state is an eigenstate of the observable. To see this, recall the
+probability of measuring \( a_n \):
+\[
+	P(A = a_n) = \mel{\psi}{P_n}{\psi}
+\]
+we can then define the "average value" of \( a_n \):
+\[
+	\overline{a_n} = \sum_n f_n a_n = \mel{\psi}{\sum_n a_n P_n}{\psi} = \mel{\psi}{A}{\psi} = \langle A\rangle
+\]
+This is what we call the \textit{expectation value} of \( A \). We can then define the dispersion:
+\[
+	\Delta a^2 = \langle a^2\rangle - \langle a\rangle^2 = \sum_n f_n a_n^2 = \left( \sum_n f_n a_n \right)^2
+	= \langle A^2\rangle - \langle A\rangle^2 \equiv \Delta A^2
+\]
+This may also be written as \( \langle A - \langle A\rangle\rangle \). So in what case is \( \Delta a^2 = 0
+\)? This holds when we have
+\[
+	\mel{\psi}{A_n^{\dagger} A_n}{\psi}
+\]
+Define \( \phi = A_n \ket{\psi} \), we then get \( \braket{\phi}{\phi} = 0 \), which requires \( \phi = 0 \).
+ 
+\subsection{Generalized Uncertainty Principle}
+
+\begin{theorem}[Generalized Uncertainty Principle]
+	Given two non-commuting observables \( A \) and \( B \), we have the following relation for their
+	dispersion:
+	\[
+		\Delta A^2 \Delta B^2 \geq \frac{1}{4}\left| \langle [A, B]\rangle \right|^2
+	\]
+\end{theorem}
+
+\begin{proof}
+	First, let \( \ket{\alpha} = A_1 \ket{\psi} \), where \( A_1 = A - \langle A\rangle \). and \(
+	\ket{\beta} = B_1 \ket{\psi} \). Then, we have:
+	\[
+		\Delta A^2 \Delta B^2 = \braket{\alpha}{\alpha} \braket{\beta}{\beta} \geq \left|
+		\braket{\alpha}{\beta} \right|^2
+	\]
+	where the inequality comes from the Cauchy-Schwarz inequality. This may be further rewritten as
+	\[
+		\left| \braket{\alpha}{\beta} \right|^2 = \frac{1}{2}\mel{\psi}{[A, B]}{\psi} +
+		\frac{1}{2}\mel{\psi}{\{A, B\}}{\psi}
+	\]
+	The first term is the matrix element of an antihermitian operator, so this term is purely imaginary. The
+	second term is Hermitian, so it is a purely real quantity. Taking the absolute square of the right hand
+	side, we get the desired inequality:
+	\[
+		\left| \braket{\alpha}{ \beta} \right|^2 \geq \frac{1}{4} \left| \mel{\psi}{[A_1, B_1]}{\psi}
+		\right|^2
+	\]
+	and you can generalize this to:
+	\[
+		\left| \braket{\alpha}{ \beta} \right|^2 \geq \frac{1}{4} \left| \mel{\psi}{[A, B]}{\psi}
+		\right|^2
+	\]
+\end{proof}
+
+\textcolor{red}{This was live-TeX'd, please fix.} 
+

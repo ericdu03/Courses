@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.20)  6 JUN 2025 16:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.20)  22 JUL 2026 18:34
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -23,17 +23,9 @@ File: size10.clo 2024/06/29 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip49
 \belowcaptionskip=\skip50
 \bibindent=\dimen141
-) (/usr/local/texlive/2024/texmf-dist/tex/latex/physics/physics.sty
-Package: physics 
- (/usr/local/texlive/2024/texmf-dist/tex/latex/l3packages/xparse/xparse.sty (/usr/local/texlive/2024/texmf-dist/tex/latex/l3kernel/expl3.sty
-Package: expl3 2025-01-18 L3 programming layer (loader) 
- (/usr/local/texlive/2024/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
-File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count270
-\l__pdf_internal_box=\box52
-))
-Package: xparse 2024-08-16 L3 Experimental document command parser
-) (/usr/local/texlive/2024/texmf-dist/tex/latex/amsmath/amsmath.sty
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/physics-patch/physics-patch.sty
+Package: physics-patch 
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2024/11/05 v2.17t AMS math features
 \@mathmargin=\skip51
 
@@ -50,19 +42,19 @@ Package: amsbsy 1999/11/29 v1.2d Bold Symbols
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count271
+\inf@bad=\count270
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count272
-\leftroot@=\count273
+\uproot@=\count271
+\leftroot@=\count272
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count274
-\DOTSCASE@=\count275
+\classnum@=\count273
+\DOTSCASE@=\count274
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
-\Mathstrutbox@=\box53
-\strutbox@=\box54
+\Mathstrutbox@=\box52
+\strutbox@=\box53
 LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
@@ -70,20 +62,20 @@ LaTeX Info: Redefining \Bigg on input line 724.
 \big@size=\dimen144
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count276
+\macc@depth=\count275
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count277
+\c@MaxMatrixCols=\count276
 \dotsspace@=\muskip17
-\c@parentequation=\count278
-\dspbrk@lvl=\count279
+\c@parentequation=\count277
+\dspbrk@lvl=\count278
 \tag@help=\toks18
-\row@=\count280
-\column@=\count281
-\maxfields@=\count282
+\row@=\count279
+\column@=\count280
+\maxfields@=\count281
 \andhelp@=\toks19
 \eqnshift@=\dimen145
 \alignsep@=\dimen146
@@ -97,6 +89,40 @@ LaTeX Info: Redefining \Relbar on input line 970.
 \mathdisplay@stack=\toks21
 LaTeX Info: Redefining \[ on input line 2953.
 LaTeX Info: Redefining \] on input line 2954.
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count282
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/l3packages/xparse/xparse.sty (/usr/local/texlive/2024/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2025-01-18 L3 programming layer (loader) 
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count283
+\l__pdf_internal_box=\box54
+))
+Package: xparse 2024-08-16 L3 Experimental document command parser
+) (/usr/local/texlive/2024/texmf-dist/tex/generic/xstring/xstring.sty (/usr/local/texlive/2024/texmf-dist/tex/generic/xstring/xstring.tex
+\xs_counta=\count284
+\xs_countb=\count285
+)
+Package: xstring 2023/08/22 v1.86 String manipulations (CT)
 )) (../../preamble.sty
 
 LaTeX Warning: You have requested package `../../preamble',
@@ -137,7 +163,7 @@ Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
 \XKV@toks=\toks28
 \XKV@tempa@toks=\toks29
  (/usr/local/texlive/2024/texmf-dist/tex/generic/xkeyval/keyval.tex))
-\XKV@depth=\count283
+\XKV@depth=\count286
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 )) (/usr/local/texlive/2024/texmf-dist/tex/latex/base/textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
@@ -170,7 +196,7 @@ LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 Package: mathrsfs 1996/01/01 Math RSFS package v1.0 (jk)
 \symrsfs=\mathgroup6
 )
-LaTeX Font Info:    Redeclaring math alphabet \mathcal on input line 122.
+LaTeX Font Info:    Redeclaring math alphabet \mathcal on input line 129.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/sourcesanspro/sourcesanspro.sty
 Package: sourcesanspro 2018/05/19 v2.7 Adobe's Source Sans Pro typeface
  (/usr/local/texlive/2024/texmf-dist/tex/latex/base/fontenc.sty
@@ -313,25 +339,7 @@ File: T1LinuxLibertineT-TLF.fd 2017/03/20 (autoinst) Font definitions for T1/Lin
 )
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 10.0pt on input line 116.
-)) (/usr/local/texlive/2024/texmf-dist/tex/latex/xcolor/xcolor.sty
-Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
- (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics-cfg/color.cfg
-File: color.cfg 2016/01/02 v1.6 sample color configuration
-)
-Package xcolor Info: Driver file: pdftex.def on input line 274.
- (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics-def/pdftex.def
-File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
-) (/usr/local/texlive/2024/texmf-dist/tex/latex/graphics/mathcolor.ltx)
-Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
-Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
-Package xcolor Info: Model `RGB' extended on input line 1365.
-Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
-Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
-Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
-Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
-Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
-Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (/usr/local/texlive/2024/texmf-dist/tex/latex/colortbl/colortbl.sty
+)) (/usr/local/texlive/2024/texmf-dist/tex/latex/colortbl/colortbl.sty
 Package: colortbl 2024/07/06 v1.0i Color table columns (DPC)
  (/usr/local/texlive/2024/texmf-dist/tex/latex/tools/array.sty
 Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
@@ -345,34 +353,31 @@ Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
 )
 \everycr=\toks31
 \minrowclearance=\skip59
-\rownum=\count284
-)
-(/usr/local/texlive/2024/texmf-dist/tex/latex/siunitx/siunitx.sty
+\rownum=\count287
+) (/usr/local/texlive/2024/texmf-dist/tex/latex/siunitx/siunitx.sty
 Package: siunitx 2025-02-19 v3.4.5 A comprehensive (SI) units package
-\l__siunitx_number_uncert_offset_int=\count285
-\l__siunitx_number_exponent_fixed_int=\count286
-\l__siunitx_number_min_decimal_int=\count287
-\l__siunitx_number_min_integer_int=\count288
-\l__siunitx_number_round_precision_int=\count289
-\l__siunitx_number_lower_threshold_int=\count290
-\l__siunitx_number_upper_threshold_int=\count291
-\l__siunitx_number_group_first_int=\count292
-\l__siunitx_number_group_size_int=\count293
-\l__siunitx_number_group_minimum_int=\count294
+\l__siunitx_number_uncert_offset_int=\count288
+\l__siunitx_number_exponent_fixed_int=\count289
+\l__siunitx_number_min_decimal_int=\count290
+\l__siunitx_number_min_integer_int=\count291
+\l__siunitx_number_round_precision_int=\count292
+\l__siunitx_number_lower_threshold_int=\count293
+\l__siunitx_number_upper_threshold_int=\count294
+\l__siunitx_number_group_first_int=\count295
+\l__siunitx_number_group_size_int=\count296
+\l__siunitx_number_group_minimum_int=\count297
 \l__siunitx_angle_tmp_dim=\dimen154
 \l__siunitx_angle_marker_box=\box58
 \l__siunitx_angle_unit_box=\box59
-\l__siunitx_compound_count_int=\count295
+\l__siunitx_compound_count_int=\count298
  (/usr/local/texlive/2024/texmf-dist/tex/latex/translations/translations.sty
 Package: translations 2022/02/05 v1.12 internationalization of LaTeX2e packages (CN)
- (/usr/local/texlive/2024/texmf-dist/tex/latex/etoolbox/etoolbox.sty
-Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count296
-) (/usr/local/texlive/2024/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+ (/usr/local/texlive/2024/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
 Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
  (/usr/local/texlive/2024/texmf-dist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
-) (/usr/local/texlive/2024/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+)
+(/usr/local/texlive/2024/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
@@ -389,9 +394,9 @@ Package pdftexcmds Info: \pdfdraftmode found.
 \l__siunitx_table_after_box=\box65
 \l__siunitx_table_before_dim=\dimen157
 \l__siunitx_table_carry_dim=\dimen158
-\l__siunitx_unit_tmp_int=\count297
-\l__siunitx_unit_position_int=\count298
-\l__siunitx_unit_total_int=\count299
+\l__siunitx_unit_tmp_int=\count299
+\l__siunitx_unit_position_int=\count300
+\l__siunitx_unit_total_int=\count301
 ) (../../physics-minimal.sty
 
 LaTeX Warning: You have requested package `../../physics-minimal',
@@ -402,20 +407,20 @@ Package: physics-minimal A minimal version of the physics package.
 Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
  (/usr/local/texlive/2024/texmf-dist/tex/latex/tools/calc.sty
 Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
-\calc@Acount=\count300
-\calc@Bcount=\count301
+\calc@Acount=\count302
+\calc@Bcount=\count303
 \calc@Adimen=\dimen159
 \calc@Bdimen=\dimen160
 \calc@Askip=\skip60
 \calc@Bskip=\skip61
 LaTeX Info: Redefining \setlength on input line 80.
 LaTeX Info: Redefining \addtolength on input line 81.
-\calc@Ccount=\count302
+\calc@Ccount=\count304
 \calc@Cskip=\skip62
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/mathtools/mhsetup.sty
 Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
 )
-\g_MT_multlinerow_int=\count303
+\g_MT_multlinerow_int=\count305
 \l_MT_multwidth_dim=\dimen161
 \origjot=\skip63
 \l_MT_shortvdotswithinadjustabove_dim=\dimen162
@@ -478,14 +483,14 @@ Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
 \pgf@yd=\dimen183
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
-\c@pgf@counta=\count304
-\c@pgf@countb=\count305
-\c@pgf@countc=\count306
-\c@pgf@countd=\count307
+\c@pgf@counta=\count306
+\c@pgf@countb=\count307
+\c@pgf@countc=\count308
+\c@pgf@countd=\count309
 \t@pgf@toka=\toks36
 \t@pgf@tokb=\toks37
 \t@pgf@tokc=\toks38
-\pgf@sys@id@count=\count308
+\pgf@sys@id@count=\count310
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
 File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
 )
@@ -497,21 +502,21 @@ File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
 )))
 (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfsyssoftpath@smallbuffer@items=\count309
-\pgfsyssoftpath@bigbuffer@items=\count310
+\pgfsyssoftpath@smallbuffer@items=\count311
+\pgfsyssoftpath@bigbuffer@items=\count312
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
 )) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
 Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
 \pgfmath@dimen=\dimen184
-\pgfmath@count=\count311
+\pgfmath@count=\count313
 \pgfmath@box=\box68
 \pgfmath@toks=\toks39
 \pgfmath@stack@operand=\toks40
 \pgfmath@stack@operation=\toks41
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count312
+\c@pgfmathroundto@lastzeros=\count314
 )) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@picminx=\dimen185
@@ -541,7 +546,7 @@ File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgfpic=\box69
 \pgf@hbox=\box70
 \pgf@layerbox@main=\box71
-\pgf@picture@serial@count=\count313
+\pgf@picture@serial@count=\count315
 )
 (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
@@ -563,8 +568,8 @@ File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \pgf@max=\dimen264
-\pgf@sys@shading@range@num=\count314
-\pgf@shadingcount=\count315
+\pgf@sys@shading@range@num=\count316
+\pgf@shadingcount=\count317
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
@@ -600,7 +605,7 @@ Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
 Package: tikz 2023-01-15 v3.1.10 (3.1.10)
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgf@plot@mark@count=\count316
+\pgf@plot@mark@count=\count318
 \pgfplotmarksize=\dimen269
 )
 \tikz@lastx=\dimen270
@@ -615,17 +620,17 @@ File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \tikz@figbox@bg=\box75
 \tikz@tempbox=\box76
 \tikz@tempbox@bg=\box77
-\tikztreelevel=\count317
-\tikznumberofchildren=\count318
-\tikznumberofcurrentchild=\count319
-\tikz@fig@count=\count320
+\tikztreelevel=\count319
+\tikznumberofchildren=\count320
+\tikznumberofcurrentchild=\count321
+\tikz@fig@count=\count322
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
-\pgfmatrixcurrentrow=\count321
-\pgfmatrixcurrentcolumn=\count322
-\pgf@matrix@numberofcolumns=\count323
+\pgfmatrixcurrentrow=\count323
+\pgfmatrixcurrentcolumn=\count324
+\pgf@matrix@numberofcolumns=\count325
 )
-\tikz@expandcount=\count324
+\tikz@expandcount=\count326
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ))) (/usr/local/texlive/2024/texmf-dist/tex/latex/pgfplots/pgfplots.sty (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
@@ -635,20 +640,20 @@ Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
 \t@pgfplots@tokb=\toks45
 \t@pgfplots@tokc=\toks46
 \pgfplots@tmpa=\dimen278
-\c@pgfplots@coordindex=\count325
-\c@pgfplots@scanlineindex=\count326
+\c@pgfplots@coordindex=\count327
+\c@pgfplots@scanlineindex=\count328
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code.tex)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_loader.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex)
 Package pgfplots: loading complementary utilities for your pgf version...
 \t@pgf@toka=\toks47
 \t@pgf@tokb=\toks48
 \t@pgf@tokc=\toks49
 (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_pgfutil-common-lists.tex)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructure.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructureext.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray.code.tex
-\c@pgfplotsarray@tmp=\count327
+\c@pgfplotsarray@tmp=\count329
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatrix.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshared.code.tex
-\c@pgfplotstable@counta=\count328
+\c@pgfplotstable@counta=\count330
 \t@pgfplotstable@a=\toks50
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.code.tex)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.surfshading.code.tex
-\c@pgfplotslibrarysurf@no=\count329
+\c@pgfplotslibrarysurf@no=\count331
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.pgfsys-pdftex.def))) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.tex))) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.code.tex)
 (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.code.tex
 \pgfdecoratedcompleteddistance=\dimen279
@@ -656,13 +661,13 @@ Package pgfplots: loading complementary utilities for your pgf version...
 \pgfdecoratedinputsegmentcompleteddistance=\dimen281
 \pgfdecoratedinputsegmentremainingdistance=\dimen282
 \pgf@decorate@distancetomove=\dimen283
-\pgf@decorate@repeatstate=\count330
+\pgf@decorate@repeatstate=\count332
 \pgfdecorationsegmentamplitude=\dimen284
 \pgfdecorationsegmentlength=\dimen285
 )
 \tikz@lib@dec@box=\box78
 ) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathmorphing.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathmorphing.code.tex)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathreplacing.code.tex (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathreplacing.code.tex)) (/usr/local/texlive/2024/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.contourlua.code.tex)
-\pgfplots@numplots=\count331
+\pgfplots@numplots=\count333
 \pgfplots@xmin@reg=\dimen286
 \pgfplots@xmax@reg=\dimen287
 \pgfplots@ymin@reg=\dimen288
@@ -673,12 +678,7 @@ Package pgfplots: loading complementary utilities for your pgf version...
 File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.code.tex
 File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
-))) (/usr/local/texlive/2024/texmf-dist/tex/generic/xstring/xstring.sty (/usr/local/texlive/2024/texmf-dist/tex/generic/xstring/xstring.tex
-\xs_counta=\count332
-\xs_countb=\count333
-)
-Package: xstring 2023/08/22 v1.86 String manipulations (CT)
-)) (/usr/local/texlive/2024/texmf-dist/tex/latex/multirow/multirow.sty
+)))) (/usr/local/texlive/2024/texmf-dist/tex/latex/multirow/multirow.sty
 Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
 \multirow@colwidth=\skip64
 \multirow@cntb=\count334
@@ -702,12 +702,12 @@ Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
 Package thm-kv Info: kvsetkeys patch (v1.16 or later) on input line 158.
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/thmtools/thm-autoref.sty
 Package: thm-autoref 2023/05/04 v0.76
-
-(/usr/local/texlive/2024/texmf-dist/tex/latex/thmtools/aliasctr.sty
+ (/usr/local/texlive/2024/texmf-dist/tex/latex/thmtools/aliasctr.sty
 Package: aliasctr 2023/05/04 v0.76
 )) (/usr/local/texlive/2024/texmf-dist/tex/latex/thmtools/thm-listof.sty
 Package: thm-listof 2023/05/04 v0.76
-) (/usr/local/texlive/2024/texmf-dist/tex/latex/thmtools/thm-restate.sty
+)
+(/usr/local/texlive/2024/texmf-dist/tex/latex/thmtools/thm-restate.sty
 Package: thm-restate 2023/05/04 v0.76
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/thmtools/thm-amsthm.sty
 Package: thm-amsthm 2023/05/04 v0.76
@@ -1226,7 +1226,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 )
 \Hy@SectionHShift=\skip122
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 303.
+Package hyperref Info: Option `colorlinks' set `true' on input line 318.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/cleveref/cleveref.sty
 Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
 Package cleveref Info: `hyperref' support loaded on input line 2370.
@@ -1246,6 +1246,7 @@ Package cleveref Info: `aliascnt' support loaded on input line 3193.
 Package cleveref Info: always capitalise cross-reference names on input line 7830.
 Package cleveref Info: always capitalise cross-reference names on input line 7852.
 Package cleveref Info: sorting but not compressing references on input line 7852.
+Package cleveref Info: no abbreviation of names on input line 7852.
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/bookmark/bookmark.sty
 Package: bookmark 2023-12-10 v1.31 PDF bookmarks (HO)
  (/usr/local/texlive/2024/texmf-dist/tex/latex/bookmark/bkm-pdftex.def
@@ -1497,7 +1498,14 @@ Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.4.1'
 \c@asidelistdepth=\count428
 \cftbeforeasidelisttitleskip=\skip151
 \cftafterasidelisttitleskip=\skip152
-\c@tcb@cnt@tcbtheorem=\count429
+\c@tcbremark=\count429
+\cftbeforetcbremarkskip=\skip153
+\cfttcbremarkindent=\skip154
+\cfttcbremarknumwidth=\skip155
+\c@remarklistdepth=\count430
+\cftbeforeremarklisttitleskip=\skip156
+\cftafterremarklisttitleskip=\skip157
+\c@tcb@cnt@tcbtheorem=\count431
 ) (/usr/local/texlive/2024/texmf-dist/tex/latex/tikzsymbols/tikzsymbols.sty
 Package: tikzsymbols 2021/12/14 v4.12a Some symbols created using tikz and LaTeX3.
  (/usr/local/texlive/2024/texmf-dist/tex/latex/tools/xspace.sty
@@ -1506,87 +1514,87 @@ Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
 Package: l3keys2e 2024-08-16 LaTeX2e option processing using LaTeX3 keys
 )
 \l__tikzsymbols_Moai_thickness_dim=\dimen436
-\l__tikzsymbols_Kochtopf_nr_arguments_int=\count430
-\l__tikzsymbols_Bratpfanne_nr_arguments_int=\count431
-\l__tikzsymbols_Schneebesen_nr_arguments_int=\count432
-\l__tikzsymbols_Sieb_nr_arguments_int=\count433
-\l__tikzsymbols_Purierstab_nr_arguments_int=\count434
-\l__tikzsymbols_Dreizack_nr_arguments_int=\count435
-\l__tikzsymbols_Backblech_nr_arguments_int=\count436
-\l__tikzsymbols_Ofen_nr_arguments_int=\count437
-\l__tikzsymbols_Pfanne_nr_arguments_int=\count438
-\l__tikzsymbols_Herd_nr_arguments_int=\count439
-\l__tikzsymbols_Saftpresse_nr_arguments_int=\count440
-\l__tikzsymbols_Schussel_nr_arguments_int=\count441
-\l__tikzsymbols_Schaler_nr_arguments_int=\count442
-\l__tikzsymbols_Reibe_nr_arguments_int=\count443
-\l__tikzsymbols_Flasche_nr_arguments_int=\count444
-\l__tikzsymbols_Nudelholz_nr_arguments_int=\count445
-\l__tikzsymbols_Knoblauchpresse_nr_arguments_int=\count446
-\l__tikzsymbols_Sadey_nr_arguments_int=\count447
-\l__tikzsymbols_dSadey_nr_arguments_int=\count448
-\l__tikzsymbols_Changey_nr_arguments_int=\count449
-\l__tikzsymbols_dChangey_nr_arguments_int=\count450
-\l__tikzsymbols_cChangey_nr_arguments_int=\count451
-\l__tikzsymbols_dcChangey_nr_arguments_int=\count452
-\l__tikzsymbols_Annoey_nr_arguments_int=\count453
-\l__tikzsymbols_dAnnoey_nr_arguments_int=\count454
-\l__tikzsymbols_Smiley_nr_arguments_int=\count455
-\l__tikzsymbols_dSmiley_nr_arguments_int=\count456
-\l__tikzsymbols_Laughey_nr_arguments_int=\count457
-\l__tikzsymbols_dLaughey_nr_arguments_int=\count458
-\l__tikzsymbols_Neutrey_nr_arguments_int=\count459
-\l__tikzsymbols_dNeutrey_nr_arguments_int=\count460
-\l__tikzsymbols_Winkey_nr_arguments_int=\count461
-\l__tikzsymbols_oldWinkey_nr_arguments_int=\count462
-\l__tikzsymbols_dWinkey_nr_arguments_int=\count463
-\l__tikzsymbols_olddWinkey_nr_arguments_int=\count464
-\l__tikzsymbols_Sey_nr_arguments_int=\count465
-\l__tikzsymbols_dSey_nr_arguments_int=\count466
-\l__tikzsymbols_Xey_nr_arguments_int=\count467
-\l__tikzsymbols_dXey_nr_arguments_int=\count468
-\l__tikzsymbols_Innocey_nr_arguments_int=\count469
-\l__tikzsymbols_wInnocey_nr_arguments_int=\count470
-\l__tikzsymbols_dInnocey_nr_arguments_int=\count471
-\l__tikzsymbols_Cooley_nr_arguments_int=\count472
-\l__tikzsymbols_dCooley_nr_arguments_int=\count473
-\l__tikzsymbols_Tongey_nr_arguments_int=\count474
-\l__tikzsymbols_dTongey_nr_arguments_int=\count475
-\l__tikzsymbols_Nursey_nr_arguments_int=\count476
-\l__tikzsymbols_dNursey_nr_arguments_int=\count477
-\l__tikzsymbols_Vomey_nr_arguments_int=\count478
-\l__tikzsymbols_dVomey_nr_arguments_int=\count479
-\l__tikzsymbols_Walley_nr_arguments_int=\count480
-\l__tikzsymbols_rWalley_nr_arguments_int=\count481
-\l__tikzsymbols_dWalley_nr_arguments_int=\count482
-\l__tikzsymbols_drWalley_nr_arguments_int=\count483
-\l__tikzsymbols_Cat_nr_arguments_int=\count484
-\l__tikzsymbols_SchrodingersCat_nr_arguments_int=\count485
-\l__tikzsymbols_Ninja_nr_arguments_int=\count486
-\l__tikzsymbols_dNinja_nr_arguments_int=\count487
-\l__tikzsymbols_Sleepey_nr_arguments_int=\count488
-\l__tikzsymbols_dSleepey_nr_arguments_int=\count489
-\l__tikzsymbols_Maskey_nr_arguments_int=\count490
-\l__tikzsymbols_NiceReapey_nr_arguments_int=\count491
-\l__tikzsymbols_Strichmaxerl_nr_arguments_int=\count492
-\l__tikzsymbols_Person_nr_arguments_int=\count493
-\l__tikzsymbols_Heart_nr_arguments_int=\count494
-\l__tikzsymbols_dHeart_nr_arguments_int=\count495
-\l__tikzsymbols_HeartBroken_nr_arguments_int=\count496
-\l__tikzsymbols_Candle_nr_arguments_int=\count497
-\l__tikzsymbols_Fire_nr_arguments_int=\count498
-\l__tikzsymbols_Coffeecup_nr_arguments_int=\count499
-\l__tikzsymbols_Chair_nr_arguments_int=\count500
-\l__tikzsymbols_Bed_nr_arguments_int=\count501
-\l__tikzsymbols_Tribar_nr_arguments_int=\count502
-\l__tikzsymbols_Moai_nr_arguments_int=\count503
-\l__tikzsymbols_Snowman_nr_arguments_int=\count504
-\l__tikzsymbols_BasicTree_nr_arguments_int=\count505
-\l__tikzsymbols_WorstTree_nr_arguments_int=\count506
-\l__tikzsymbols_Springtree_nr_arguments_int=\count507
-\l__tikzsymbols_Summertree_nr_arguments_int=\count508
-\l__tikzsymbols_Autumntree_nr_arguments_int=\count509
-\l__tikzsymbols_Wintertree_nr_arguments_int=\count510
+\l__tikzsymbols_Kochtopf_nr_arguments_int=\count432
+\l__tikzsymbols_Bratpfanne_nr_arguments_int=\count433
+\l__tikzsymbols_Schneebesen_nr_arguments_int=\count434
+\l__tikzsymbols_Sieb_nr_arguments_int=\count435
+\l__tikzsymbols_Purierstab_nr_arguments_int=\count436
+\l__tikzsymbols_Dreizack_nr_arguments_int=\count437
+\l__tikzsymbols_Backblech_nr_arguments_int=\count438
+\l__tikzsymbols_Ofen_nr_arguments_int=\count439
+\l__tikzsymbols_Pfanne_nr_arguments_int=\count440
+\l__tikzsymbols_Herd_nr_arguments_int=\count441
+\l__tikzsymbols_Saftpresse_nr_arguments_int=\count442
+\l__tikzsymbols_Schussel_nr_arguments_int=\count443
+\l__tikzsymbols_Schaler_nr_arguments_int=\count444
+\l__tikzsymbols_Reibe_nr_arguments_int=\count445
+\l__tikzsymbols_Flasche_nr_arguments_int=\count446
+\l__tikzsymbols_Nudelholz_nr_arguments_int=\count447
+\l__tikzsymbols_Knoblauchpresse_nr_arguments_int=\count448
+\l__tikzsymbols_Sadey_nr_arguments_int=\count449
+\l__tikzsymbols_dSadey_nr_arguments_int=\count450
+\l__tikzsymbols_Changey_nr_arguments_int=\count451
+\l__tikzsymbols_dChangey_nr_arguments_int=\count452
+\l__tikzsymbols_cChangey_nr_arguments_int=\count453
+\l__tikzsymbols_dcChangey_nr_arguments_int=\count454
+\l__tikzsymbols_Annoey_nr_arguments_int=\count455
+\l__tikzsymbols_dAnnoey_nr_arguments_int=\count456
+\l__tikzsymbols_Smiley_nr_arguments_int=\count457
+\l__tikzsymbols_dSmiley_nr_arguments_int=\count458
+\l__tikzsymbols_Laughey_nr_arguments_int=\count459
+\l__tikzsymbols_dLaughey_nr_arguments_int=\count460
+\l__tikzsymbols_Neutrey_nr_arguments_int=\count461
+\l__tikzsymbols_dNeutrey_nr_arguments_int=\count462
+\l__tikzsymbols_Winkey_nr_arguments_int=\count463
+\l__tikzsymbols_oldWinkey_nr_arguments_int=\count464
+\l__tikzsymbols_dWinkey_nr_arguments_int=\count465
+\l__tikzsymbols_olddWinkey_nr_arguments_int=\count466
+\l__tikzsymbols_Sey_nr_arguments_int=\count467
+\l__tikzsymbols_dSey_nr_arguments_int=\count468
+\l__tikzsymbols_Xey_nr_arguments_int=\count469
+\l__tikzsymbols_dXey_nr_arguments_int=\count470
+\l__tikzsymbols_Innocey_nr_arguments_int=\count471
+\l__tikzsymbols_wInnocey_nr_arguments_int=\count472
+\l__tikzsymbols_dInnocey_nr_arguments_int=\count473
+\l__tikzsymbols_Cooley_nr_arguments_int=\count474
+\l__tikzsymbols_dCooley_nr_arguments_int=\count475
+\l__tikzsymbols_Tongey_nr_arguments_int=\count476
+\l__tikzsymbols_dTongey_nr_arguments_int=\count477
+\l__tikzsymbols_Nursey_nr_arguments_int=\count478
+\l__tikzsymbols_dNursey_nr_arguments_int=\count479
+\l__tikzsymbols_Vomey_nr_arguments_int=\count480
+\l__tikzsymbols_dVomey_nr_arguments_int=\count481
+\l__tikzsymbols_Walley_nr_arguments_int=\count482
+\l__tikzsymbols_rWalley_nr_arguments_int=\count483
+\l__tikzsymbols_dWalley_nr_arguments_int=\count484
+\l__tikzsymbols_drWalley_nr_arguments_int=\count485
+\l__tikzsymbols_Cat_nr_arguments_int=\count486
+\l__tikzsymbols_SchrodingersCat_nr_arguments_int=\count487
+\l__tikzsymbols_Ninja_nr_arguments_int=\count488
+\l__tikzsymbols_dNinja_nr_arguments_int=\count489
+\l__tikzsymbols_Sleepey_nr_arguments_int=\count490
+\l__tikzsymbols_dSleepey_nr_arguments_int=\count491
+\l__tikzsymbols_Maskey_nr_arguments_int=\count492
+\l__tikzsymbols_NiceReapey_nr_arguments_int=\count493
+\l__tikzsymbols_Strichmaxerl_nr_arguments_int=\count494
+\l__tikzsymbols_Person_nr_arguments_int=\count495
+\l__tikzsymbols_Heart_nr_arguments_int=\count496
+\l__tikzsymbols_dHeart_nr_arguments_int=\count497
+\l__tikzsymbols_HeartBroken_nr_arguments_int=\count498
+\l__tikzsymbols_Candle_nr_arguments_int=\count499
+\l__tikzsymbols_Fire_nr_arguments_int=\count500
+\l__tikzsymbols_Coffeecup_nr_arguments_int=\count501
+\l__tikzsymbols_Chair_nr_arguments_int=\count502
+\l__tikzsymbols_Bed_nr_arguments_int=\count503
+\l__tikzsymbols_Tribar_nr_arguments_int=\count504
+\l__tikzsymbols_Moai_nr_arguments_int=\count505
+\l__tikzsymbols_Snowman_nr_arguments_int=\count506
+\l__tikzsymbols_BasicTree_nr_arguments_int=\count507
+\l__tikzsymbols_WorstTree_nr_arguments_int=\count508
+\l__tikzsymbols_Springtree_nr_arguments_int=\count509
+\l__tikzsymbols_Summertree_nr_arguments_int=\count510
+\l__tikzsymbols_Autumntree_nr_arguments_int=\count511
+\l__tikzsymbols_Wintertree_nr_arguments_int=\count512
 )
 Package translations Info: No language package found. I am going to use `english' as default language. on input line 20.
  (./main.aux)
@@ -1616,8 +1624,6 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 20.
 LaTeX Font Info:    ... okay on input line 20.
-\c@mv@tabular=\count511
-\c@mv@boldtabular=\count512
  (/usr/local/texlive/2024/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count513
@@ -1637,6 +1643,9 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (/usr/local/texlive/2024/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
+\c@mv@tabular=\count519
+\c@mv@boldtabular=\count520
+
 
 Package siunitx Warning: Detected the "physics" package:
 (siunitx)                omitting definition of \qty.
@@ -1732,7 +1741,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinuxLibertineT-TLF' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-\c@lstlisting=\count519
+\c@lstlisting=\count521
 Package hyperref Info: Link coloring ON on input line 20.
 LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 (Font)              scaled to size 12.0pt on input line 21.
@@ -1771,7 +1780,7 @@ LaTeX Font Info:    Font shape `T1/LinuxLibertineT-TLF/m/n' will be
 [4]
 
 [5]
-Overfull \hbox (13.8526pt too wide) detected at line 104
+Overfull \hbox (13.50189pt too wide) detected at line 104
  []$[]  [] \OT1/cmr/m/n/10 = []  \OML/cmm/m/it/10 d^^\ []$ 
  []
 
@@ -1852,7 +1861,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 [31]
 
 [32]) (./lec19.tex
-<../ScriptR.pdf, id=366, 401.5pt x 200.75pt>
+<../ScriptR.pdf, id=367, 401.5pt x 200.75pt>
 File: ../ScriptR.pdf Graphic file (type pdf)
 <use ../ScriptR.pdf>
 Package pdftex.def Info: ../ScriptR.pdf  used on input line 18.
@@ -2048,7 +2057,7 @@ File: ../ScriptR.pdf Graphic file (type pdf)
 <use ../ScriptR.pdf>
 File: ../ScriptR.pdf Graphic file (type pdf)
 <use ../ScriptR.pdf>
-<../BoldR.pdf, id=442, 401.5pt x 200.75pt>
+<../BoldR.pdf, id=443, 401.5pt x 200.75pt>
 File: ../BoldR.pdf Graphic file (type pdf)
 <use ../BoldR.pdf>
 Package pdftex.def Info: ../BoldR.pdf  used on input line 41.
@@ -6533,19 +6542,19 @@ L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 83207 strings out of 473201
- 2044333 string characters out of 5716120
- 2961616 words of memory out of 5000000
- 104609 multiletter control sequences out of 15000+600000
+ 83384 strings out of 473201
+ 2046727 string characters out of 5716120
+ 2964945 words of memory out of 5000000
+ 104788 multiletter control sequences out of 15000+600000
  672816 words of font info for 322 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  132i,19n,135p,3288b,1541s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2024/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2024/texmf-dist/fonts/t
-ype1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/rsfs/rsfs10.pfb>
-Output written on main.pdf (73 pages, 1030650 bytes).
+</usr/local/texlive/2024/texmf-dist/fonts/type1/public/libertine/LinLibertineT.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/libertine/LinLibertineTB.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/libertine/LinLibertineTI.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2024/texmf-dist/fonts
+/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/rsfs/rsfs10.pfb>
+Output written on main.pdf (73 pages, 1038277 bytes).
 PDF statistics:
- 1190 PDF objects out of 1200 (max. 8388607)
+ 1192 PDF objects out of 1200 (max. 8388607)
  990 compressed objects within 10 object streams
- 272 named destinations out of 1000 (max. 500000)
+ 270 named destinations out of 1000 (max. 500000)
  59295 words of extra memory for PDF output out of 61914 (max. 10000000)
 

@@ -1,0 +1,70 @@
+\section{September 03}
+Today, we will discuss some of the fundamental assumptions that we will make that differ from classical
+quantum mechanics. Recall that classically, we treat our wavefunctions as a vector in a Hilbert space:
+\[
+	\psi(x, t) \sim \ket{\psi} \in \mathcal{H}
+\]
+And it follows the dynamics given by the Schrodinger equation:
+\[
+	i \hbar \pdv{\psi}{t} = \hat{H} \ket{\psi}
+\]
+here \( \hat{H} \) is defined as \( \frac{p^2}{2m} + V(x) \), where \( V(x) \) is the potential that
+describes the dynamical system. While some things in classical QM carry over to QFT, there are some crucial
+similarities and differences that are important to point out before we dive headfirst into the subject, and
+we will lay them out now.  
+
+To begin, let's first discuss what changes we will be making to our theory moving forward. Firstly, and
+perhaps the most important change of all, we will no longer be thinking of \( \ket{\psi} \) as an object that
+describes a fixed number of particles in a fixed potential \( V(x) \). As we saw at the end of last lecture,
+the solution to the Klein paradox is to introduce the idea that particles can be created and annihilated
+when our wave passes through the boundary, hence it is no longer possible for us to really "fix" the number
+of particles constant. We will also soon define the notion of a Fock space, which will redefine \( \hat{H} \)
+to account for the fact that we will have multiple particles.  
+
+While this certainly complicates our theory, there are some nice things that come with 
+QFT: for instance, we will eventually find that with enough dimensions, there aren't that many variations of
+\( V(x) \) that we will have to worry about, since many of them will lead to the same physics at the end of
+the day. 
+
+\subsection{Fundamental Principles}
+Now, let's outline the things that we will keep the same, and will serve essentially as the "fundamental
+principles" we will use moving forward:
+\begin{itemize}
+	\item Probabilistic interpretation: we will keep the probabilistic interpretation of \( \psi \) -- that
+		is, we treat \( \psi \) as the probability amplitude, and \( |\psi|^2 \) as the associated
+		probability. 
+	\item In the same vein, we will also keep the idea of linearity and probability conservation intact. This
+		idea stems from the foundation of quantum mechanics, which has dictated thus far that linearity is
+		something we observe, and thus is something we should keep for our development of relativistic
+		quantum mechanics. 
+	\item Time evolution: Classically, we know that time evolves as \( \ket{\psi} \sim e^{-i \hat{H}t}
+		\ket{\psi}_\text{in} \), and this is something we will also keep.
+	\item This one doesn't really belong here as a fundamental principle, but for the sake of simplicity we
+		will be setting all physical constants like \( \hbar \) and \( c \) to be 1, so that they don't
+		clutter up our equation. As we will also see, doing this also then makes it easy for us to
+		perform dimensional analysis.
+	\item Markovian property of time evolution: This one is \textit{purely motivated} by classical quantum
+		theory, which says that we can combine unitary time evolutions into one single time evolution. That
+		is, given three time evolutions \( U_1, U_2 \) and \( U_F \), you can bundle them all together into a
+		single evolution \( U_T \). 
+\end{itemize} 
+
+\subsection{Path Integral Formulation}
+The path integral formulation aims to ask the question: suppose you have a situation where you have a
+particle starting at position given by \( \ket{\psi_I} \) to begin, and after some time \( t = t_0 \), then it
+arrives at a different position, given by the vector \( \ket{\psi_F} \). For instance, in the famous double
+slit experiment, photons come from a source at \(t=0\), and then goes through two slits \( A_1 \) and \( A_2
+\) and arrive at a detector on the other end. 
+
+To solve this using the path integral formulation, the idea is to leverage the idea of superposition: we
+assume that \textit{all} paths are possible, and then compute a probability for each of them. Then, at the
+end of everything, the sum of all the probabilities then gives us the probability we desire. 
+
+\begin{aside}
+	There are some very intersting philosophical questions we can ask here: for instance, at what point do
+	you draw the line between a path that is physical, and what isn't? You have to draw the line somewhere,
+	since there are an infinite number of paths, and each one with a nonzero probability implies that the sum
+	would be infinite!
+\end{aside}
+
+

@@ -1,0 +1,25 @@
+\section{February 13}
+
+Today, we will talk about Laplace's equation, which is another way we solve for the electric field \(
+\mathbf{E} \) of a given system. In particular, first consider the following system of a charge floating
+above a conductor: 
+
+\begin{center}
+	\begin{tikzpicture}
+		\draw[thick] (-3, 0) -- (3, 0);
+		\foreach \x in {-3, ..., 3} {
+			\node[blue] at (\x, -0.5) {\( - \)};
+		};
+	\draw[red] (0, 2) circle (0.5) node {\( + \)} ;	
+	\end{tikzpicture}
+\end{center}
+Suppose we're interested in the potential around the charge. Around it, \( \rho = 0 \), so we know that 
+\( \nabla \cdot \mathbf{E} = 0 \), and hence \( \nabla^2 V = 0 \). As it turns out, we are \textit{always}
+interested in solving this differential equation, as even in the case where \( \rho \) is nonzero, from a
+differential equation perspective we always look for a homogeneous solution where \( \nabla^2 V = 0 \), and a
+particular solution where \( \nabla^2 V = \rho / \epsilon_0 \). 
+
+To begin this discussion, we'll start with a one-dimensional situation, then generalize to multiple
+dimensions. 
+
+\subsection{1D Laplace Equation}

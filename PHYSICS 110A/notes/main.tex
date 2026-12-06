@@ -1,0 +1,38 @@
+\documentclass[10pt]{article}
+\usepackage[italicdiff]{physics-patch}
+\usepackage[tcbtheorems, narrowmargins, circuits, libertine]{../../preamble}
+\usepackage{microtype}
+\usepackage{tikzsymbols}
+\urlstyle{same}
+
+\newcommand{\classcode}{Physics 110A}
+\newcommand{\classname}{Electromagnetism and Optics I}
+\renewcommand{\maketitle}{%
+\hrule height4pt
+\large{Eric Du \hfill \classcode}
+\newline
+\large{Lecture Notes} \Large{\hfill \classname \hfill} \large{\today}
+\hrule height4pt \vskip .7em
+\small{Header styling inspired by Berkeley EECS Department: \url{https://eecs.berkeley.edu/}}
+\normalsize
+}
+\linespread{1.1}
+
+\begin{document}
+    %\setcounter{chapter}{-1}
+	\maketitle
+	\counterwithin{equation}{section}
+
+	\input{intro.tex}
+	\input{lec1.tex}
+	\input{lec2.tex}
+	\input{lec3.tex}
+	\input{lec4.tex}
+	\input{lec5.tex}
+	\input{lec6.tex}
+	\input{lec7.tex}
+	\input{lec8.tex}
+	\input{lec9.tex}
+	\input{lec10.tex}
+	\input{lec11.tex}
+\end{document}

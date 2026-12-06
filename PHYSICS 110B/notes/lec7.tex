@@ -2,16 +2,16 @@
 Today, we will discuss the wave speed in a linear medium. To begin, recall from the first lecture that in a
 material, Maxwell's equations read as follows:
 \begin{align*}
-	\div \mathbf{D} &= \rho_f & \curl \mathbf{E} &= -\partial_t \mathbf{B}\\
-	\div \mathbf{B} &= 0 & \curl \mathbf{H} &= \mathbf{J}_f + \partial_t \mathbf{D} 
+	\nabla \cdot \mathbf{D} &= \rho_f & \curl \mathbf{E} &= -\partial_t \mathbf{B}\\
+	\nabla \cdot \mathbf{B} &= 0 & \curl \mathbf{H} &= \mathbf{J}_f + \partial_t \mathbf{D} 
 \end{align*}
 Now, we will consider the special case where we have a medium where there are no free charges, no free
 currents, and the medium is linear. The first two conditions implies that \( \rho_f \) and \( \mathbf{J}_f\)
 are zero, and the last condition implies that \( \mathbf{D} = \epsilon \mathbf{E} \) and \( \mathbf{B} = \mu
 \mathbf{H}\). Here, \( \epsilon \) and \( \mu \) are constants. So, Maxwell's equations now read:
 \begin{align*}
-	\epsilon (\div \mathbf{E}) &= 0 & \curl \mathbf{E} &= -\partial_t \mathbf{B}\\
-	\div \mathbf{B} &= 0 & \frac{1}{\mu}(\curl \mathbf{B}) &= \epsilon \partial_t \mathbf{E}
+	\epsilon (\nabla \cdot \mathbf{E}) &= 0 & \curl \mathbf{E} &= -\partial_t \mathbf{B}\\
+	\nabla \cdot \mathbf{B} &= 0 & \frac{1}{\mu}(\curl \mathbf{B}) &= \epsilon \partial_t \mathbf{E}
 \end{align*}
 Notice, these four equations look \textit{exactly} the same as Maxwell's equations in a vacuum, except now
 we've replaced \( \epsilon_0, \mu_0 \) with \( \epsilon, \mu \). So, this means that in linear media, \(

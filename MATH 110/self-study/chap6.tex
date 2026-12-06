@@ -1,0 +1,804 @@
+\section{Inner Product Spaces}
+\subsection{Inner Products and Norms}
+\subsubsection{Inner Products}
+\begin{definition}
+	An inner product on \( V \) is a function that takes each ordered pair \( (u, v) \) of elements of \( V
+	\) to a number \( \langle u, v \rangle \in \mathbf{F} \) and has the following properties:
+	\begin{itemize}
+		\item Positivity: \( \langle v, v \rangle \geq 0 \) for all \( v \in V \). 
+		\item Definiteness: \( \mean{v, v} = 0 \) if and only if \( v = 0 \). 
+		\item Additivity in the first slot: \( \langle u + v, w \rangle = \langle u, w \rangle + \langle v +
+			w \rangle \) for all \( u, v, w \in V \). 
+		\item Homogeneity in the first slot: \( \langle \lambda u, v \rangle = \lambda \langle u, v \rangle
+			\) for all \( \lambda \in \mathbf{F} \) and all \( u, v \in V \). 
+		\item Conjugate symmetry: \( \langle u, v \rangle = \overline{\langle v, u \rangle} \) for all \( u,v
+			\in V\). 
+	\end{itemize}
+\end{definition}
+
+\begin{definition}
+	An inner product space is a vector space \( V \) along with an inner product on \( V \). 
+\end{definition}
+
+\begin{theorem}
+	\begin{enumerate}[label=(\alph*)]
+		\item For each fixed \( v \in V \), the function that takes \( u \in V \) to \( \langle u, v \rangle
+			\) is a linear map from \( V \) to \( \mathbf{F} \). 
+		\item \( \langle 0, v \rangle = 0 \) for every \( v \in V \). 
+		\item \( \langle v, 0 \rangle = 0 \) for every \( v \in V \). 
+		\item \( \langle u, v + w \rangle = \langle u, v \rangle + \langle u , w \rangle \) for all \( u, v,
+			w \in V\). 
+		\item \( \langle u, \lambda v \rangle = \overline{\lambda} \langle u, v \rangle \) for all \( \lambda
+			\in \mathbf{F}\) and all \( u, v \in V \). 
+	\end{enumerate}
+\end{theorem}
+
+\subsubsection{Norms}
+
+Each inner product also determines a norm, defined below:
+
+\begin{definition}[Norm]
+	For \( v \in V \), the norm of \( v \), denoted by \( \| v \| \), is defined by 
+	\[
+		\|v \| = \sqrt{\langle v, v \rangle}
+	\]
+\end{definition}
+
+\begin{theorem}
+	Suppose \( v \in V \). 
+	\begin{enumerate}[label=(\alph*)]
+		\item \( \| v \| = 0 \) if and only if \( v = 0 \)
+		\item \( \| \lambda v \| = |\lambda| \| v\| \) for all \( \lambda \in \mathbf{F} \). 
+	\end{enumerate}
+\end{theorem}
+
+\begin{definition}
+	Two vectors \( u, v \in V \) are called orthogonal if \( \langle u, v \rangle = 0 \). 
+\end{definition}
+
+\begin{theorem}
+	\begin{enumerate}[label=(\alph*)]
+		\item 0 is orthogonal to every vector in \( V \). 
+		\item 0 is the only vector in \( V \) that is orthogonal to itself. 
+	\end{enumerate}
+\end{theorem}
+
+
+
+\begin{theorem}[Pythagorean theorem]
+	Suppose \( u, v \in V \). If \( u \) and \( v \) are orthogonal, then 
+	\[
+		\|u + v\|^2 = \|u\|^2 + \|v\|^2
+	\]
+\end{theorem}
+
+\begin{theorem}[Orthogonal Decomposition]
+	Suppose \( u, v \in V \), with \( v \neq 0  \). Set \( c = \frac{\langle u, v \rangle}{\|v\|^2} \) and \(
+	w = u - \frac{\langle u, v \rangle}{\|v\|^2} v\). Then 
+	\[
+		u = cv + w \quad \text{and} \quad \langle w, v \rangle = 0
+	\]
+\end{theorem}
+
+\begin{proof}
+	This is fairly easily verified using properties of inner products.  
+\end{proof}
+
+
+\begin{theorem}[Cauchy-Schwarz Inequality]
+	Suppose \( u, v \in V \). Then 
+	\[
+		|\langle u, v \rangle| \leq \|u\| \|v\|
+	\]
+	This is an equality if and only if one of \( u, v \) is a scalar multiple of the other. 
+\end{theorem}
+
+\begin{proof}
+	If \( v = 0 \), then both sides of the inequality evaluate to zero. So, assume that \( v \neq 0 \), and
+	consider the orthogonal decomposition 
+	\[
+		u = \frac{\langle u, v \rangle}{\|v\|^2} v + w
+	\]
+	given by the previous theorem. By the Pythagorean theorem:
+	\[
+		\|u\|^2 = \| \frac{\langle u, v \rangle}{\|v\|^2} v \|^2 + \|w\|^2 = \frac{\left| \langle u, v
+		\rangle \right|^2}{\|v\|^2} + \|w\|^2 > \frac{\left| \langle u, v \rangle \right|^2}{\|v\|^2}
+	\]
+	Multiply both sides by \( \|v\|^2 \) then gives \( \|u^2\| \|v^2\| \geq \left| \langle u, v \rangle
+	\right|^2 \) from which we back out the desired inequality. 
+\end{proof}
+
+\begin{theorem}[Triangle Inequality]
+	Suppose \( u, v \in V \). Then 
+	\[
+		\|u + v\| \leq \| u \|+ \| v\|
+	\]
+	This is an equality if and only if one of \( u, v \) is a nonnegative real multiple of the other. 
+\end{theorem}
+
+\begin{theorem}[Parallelogram Identity]
+	Suppose \( u,v \in V \). Then 
+	\[
+		\|u + v\|^2 + \|u - v\|^2 = 2 (\| u\|^2 + \| v\|^2)
+	\]
+\end{theorem}
+
+\subsubsection{Problems}
+
+\begin{problem}
+	Prove or give a counterexample: if \( v_1, \dots, v_m \in V \), then 
+	\[
+		\sum_{j = 1}^{m}\sum_{k = 1}^{m} \langle v_j, v_k \rangle \geq 0
+	\]
+\end{problem}
+
+\begin{solution}
+	The equation above takes all possible combinations of \( \langle v_j, v_k \rangle \) and sums them all
+	up. In particular, there is one copy of \( \langle v_j, v_k \rangle  \) and also a copy of \( \langle
+	v_k, v_j \rangle \) in the summation. By conjugate symmetry, \( \langle v_k, v_j \rangle =
+	\overline{\langle v_j, v_k \rangle} \), which means that:
+	\[
+		\langle v_j, v_k \rangle + \overline{\langle v_j, v_k \rangle} = 
+		2 \Re\left( \langle v_j, v_k \rangle \right) \geq
+		0
+	\]
+	Hence, the inequality is indeed true.  
+\end{solution}
+
+\begin{problem}
+	Suppose \( S \in \mathcal{L}(V) \). Define \( \langle \cdot , \cdot \rangle_1 \) by 
+	\[
+		\langle u, v \rangle_1 = \langle Su, Sv \rangle
+	\]
+	for all \( u, v \in V \). Show that \( \langle \cdot, \cdot \rangle_1 \) is an inner product on \( V \)
+	if and only if \( S \) is injective. 
+\end{problem}
+
+\begin{solution}
+	Suppose \( S \) is injective. Positivity is guaranteed since 
+	\( \langle v, v \rangle = \langle Sv, Sv \rangle \geq 0 \) trivially. Since \( S \) is injective, 
+	\( \langle v, v \rangle_1 = \langle Sv, Sv \rangle = 0 \)  if and only if \( Sv = 0 \), but this happens
+	if and only if \( v = 0 \) since \( S \) is injective, so definiteness is preserved. \( S \) is a linear
+	map, so additivity and homogeneity in the first slot are trivially guaranteed. Finally, 
+	\[
+		\langle u, v \rangle_1 = \langle Su, Sv \rangle = \overline{\langle Sv, Su \rangle} =
+		\overline{\langle v, u \rangle_1}
+	\]
+	so conjugate symmetry is also satisfied.
+
+	Now suppose \( \langle u, v \rangle_1 \) is a valid inner product. The injectivity of \( S \) is given
+	directly as as result of the definiteness property, which guarantees that \( Su = 0 \) if and only if \(
+	u = 0\), hence \( S \) is injective.  
+\end{solution}
+
+\begin{problem}
+	Suppose \( u, v \in V \) and \( \| u\| \leq 1 \) and \( \| v\| \leq 1 \). Prove that 
+	\[
+		\sqrt{1 - \| u\|^2 } \sqrt{1 - \| v\|^2 } \leq 1 - \left| \langle u, v \rangle \right|
+	\]
+\end{problem}
+
+\begin{solution}
+	Squaring both sides this now reads:
+	\[
+		(1 - \|u\|^2) (1 - \| v\|^2) \leq \left(1 - \left| \langle u, v\rangle\right|\right)^2
+	\]
+	This gives:
+	\[
+		1 - \|u\|^2 - \|v\|^2 + \|u\|^2 \| v\|^2 \leq 1 - 2 |\langle u, v\rangle| + | \langle u, v
+		\rangle|^2 
+	\]
+	Using Cauchy-Schwarz on the left hand side, we have:
+	\begin{align*}
+		1 - \| u\|^2 - \| v\|^2 + \|u\|^2 \| v\|^2 &\leq 1 - 2 \| u\| \| v\| + \| u\|^2 \| v\|^2\\
+		\| u\|^2 + \| v\|^2 \geq 2 \| u\| \| v\|
+	\end{align*}
+	This is equivalent to writing \( \left( \| u\| - \| v\| \right)^2 \geq 0 \) which is obviously true, so
+	we are done.
+\end{solution}
+
+\begin{problem}
+	Prove that 
+	\[
+		\left( \sum_{k = 1}^{n} a_k b_k \right)^2 \leq \left( \sum_{k = 1}^{n} ka_k^2 \right) \left( \sum_{k
+		= 1}^{n} \frac{b_k^2}{k} \right)
+	\]
+	for all real numbers \( a_1, \dots, a_n \) and \( b_1, \dots, b_n \). 
+\end{problem}
+
+\begin{solution}
+	Let \( a = (a_1, \sqrt{2} a_2, \dots, \sqrt{n} a_n) \) and \( b = (b_1, \frac{b_2}{\sqrt{2}}, \dots,
+	\frac{b_n}{\sqrt{n}}) \)
+	be vectors on the vector space \( \mathbf{R}^{n} \). Then, the left hand side may be written as 
+	\[
+		\left( \sum_{k = 1}^{n} a_k b_k \right)^2 = |\langle a, b \rangle|^2
+	\]
+	Simultaneously, we may write:
+	\[
+		\sum_{k = 1}^{n} k a_k^2 = \|a\|^2 \quad \sum_{k = 1}^{n} \frac{b_k^2}{k} = \|b\|^2
+	\]
+	Hence, using Cauchy-Schwarz, we immediately have the inequality:
+	\[
+		|\langle u, v \rangle| \leq \|u\| \| v\|
+	\]
+	squaring both sides gives the desired inequality in the problem statement. 
+\end{solution}
+
+\begin{problem}
+	Suppose \( v_1, \dots v_m \in V \) are such that \( \|v_k\| \leq 1 \) for each \( k = 1, \dots, m \).
+	Show that there exist \( a_1, \dots, a_m \in \{1, -1 \}\) such that 
+	\[
+		\|a_1v_1 + \dots + a_m v_m \| \leq \sqrt{m}
+	\]
+\end{problem} 
+
+\begin{solution}
+	We can square both sides, of the equation, so we have:
+	\[
+		\|a_1v_1 + \dots + a_m v_m\|^2 \leq m
+	\]
+	And now we can expand the left hand side:
+	\[
+		\langle a_1v_1 + \dots + a_m v_m , a_1v_1 + \dots + a_m v_m \rangle = \sum_{k = 1}^{n} \|a_k v_k\|^2
+		+ 2 \sum_{j < k} \Re \langle a_j v_j, a_k v_k \rangle
+	\]
+	Now, since \( a_k \in \{ 1, -1\} \), we have:
+	\[
+		\|a_k v_k\|^2 = |a_k|^2 \|v_k\|^2 = \|v_k\|^2 \quad \langle a_j v_j, a_k v_k \rangle = a_j a_k
+		\langle v_j, v_k \rangle
+	\]
+	Hence, the norm squared now gives:
+	\[
+		\|a_1v_1 + \dots + a_m v_m\|^2 = \sum_{k = 1}^{n}\| v_k \|^2 + 2 \sum_{j < k} a_j a_k \Re\langle v_j, v_k \rangle
+	\]
+	Using \( \|v_k\|^2 \leq 1 \), the first summation naturally is upper bounded by \( m \). So, we need to
+	deal with the cross terms. We can do this by induction. For the \( n = 2 \) case, choose \( a_1 = -1 \)
+	and \( a_2 = 1 \), so we get:
+	\[
+		\|v_1\|^2 + \|v_2\|^2 - 2 \Re\langle v_1, v_2 \rangle
+	\]
+	Here, \( \|v_1\|^2 + \| v_2\|^2 - 2 \Re\langle v_1, v_2 \rangle \leq 2 \), hence the entire expression is
+	also less than 2. Taking square roots gives you the desired expression. Now, suppose this is true for any
+	\( n - 1 \) vectors. For the norm with \( n \) vectors, we can write:
+	\[
+		\|a_1v_1 + \dots + a_n v_n \|^2 = \sum_{k = 1}^{n - 1} \|v_k\|^2 + 2 \sum_{j < k, k \leq n - 1} a_j a_k \Re\langle
+		v_j, v_k \rangle + \|v_n\|^2 + \sum_{j} a_j a_n \Re\langle v_j, v_n \rangle
+	\]
+	Via the inductive hypothesis:
+	\[
+		\|a_1v_1 + \dots + a_n v_n \|^2 \leq n - 1 + \|v_n\|^2 + \sum_{j}a_j a_n \Re\langle v_j, v_n \rangle
+	\]
+	First, we know that \( \|v_n\|^2 \leq 1 \), so the goal now is to deal with the cross term. But this
+	cross term is what you get from \( \langle a_1v_1 + \dots + a_{n - 1}v_{n - 1}, a_n v_n \rangle = a_n \langle
+	a_1v_1 + \dots + a_{n - 1} v_{n - 1}, v_n \rangle\). Since we have freedom in our choice of \( a_n \), 
+	we may choose \( a_n \) such that the inner product is negative, so therefore we add a quantity that is
+	at most equal to 1 to the summation. This completes the inductive step. 
+\end{solution}
+
+
+\begin{problem}
+	Suppose \( p > 0 \). Prove that there is an inner product on \( \mathbf{R}^2 \) such that the associated
+	norm is given by 
+	\[
+		\|(x, y)\| = (|x|^{p} + |y|^{p})^{1 / p}
+	\]
+	for all \( (x, y) \in \mathbf{R}^2 \) if and only if \( p = 2 \).
+\end{problem}
+
+\begin{solution}
+	Let \( p = 2 \). Then, the norm is written as:
+	\[
+		\|(x, y)\| = \sqrt{|x|^2 + |y|^2}
+	\]
+	The associated inner product is the Euclidean inner product. 
+
+	For the other direction, we know that \( \|(x, y)\| \) is the associated norm, and we must prove that \(
+	p = 2\) is the only value that works. For this to be a well-defined norm, it must follow the
+	parallelogram identity, which states:
+	\[
+		\|u + v\|^2 + \|u - v\|^2 = 2\left( \|u\|^2 + \|v\|^2\right)
+	\]
+	This must hold for all vectors, so choose \( u = (1, 0) \) and \( v = (0, 1) \). The left hand side
+	reads:
+	\[
+		\|(1, 1)\|^2 + \|(1, -1)\|^2 =2 \left(\left( 2 \right)^{1 / p}\right)^2 = 2 \cdot 2^{2 / p}
+	\]
+	On the right hand side:
+	\[
+		2\left( \|(1, 0)\|^2 + \|(0, 1)\|^2 \right) = 2 \left( 1 + 1 \right) = 4
+	\]
+	And so we now have:
+	\[
+		2 \cdot 2^{2 / p} = 4 \implies 2 / p = 1 \implies p = 2
+	\]
+	as desired. 
+\end{solution}
+
+\begin{problem}
+	A norm on a vector space \( U \) is a function 
+	\[
+		\|\cdot\| : U \to [0, \infty)
+	\]
+	such that \( \|u\| = 0 \) if and only if \( u = 0 \), \( \|\alpha u\| = |\alpha| \|u\| \) for all \(
+	\alpha \in \mathbf{F} \) and all \( u \in U \), and \( \|u + v\| \leq \|u\| + \|v\| \) for all \( u,v
+	\in U \). Prove that a norm satisfying the parallelogram equality comes from an inner product (in other
+	words, show that if \( \|\cdot\| \) on \( U \) satisfies the parallelogram equality, then there is an
+	inner product \( \langle \cdot, \cdot \rangle \) on \( U \) such that \( \|u\| = \langle u, u\rangle^{1
+	/ 2} \) for all \( u \in U \)). 
+\end{problem}
+
+\begin{solution}
+	\question{A bit confused by this...the norm is usually defined in terms of the inner product?}
+\end{solution}
+
+\begin{problem}
+	Suppose \( V_1, \dots, V_m \) are inner product spaces. Show that the equation
+	\[
+		\langle (u_1, \dots, u_m), (v_1, \dots, v_m)\rangle = \langle u_1, v_1\rangle + \dots + \langle
+		u_m, v_m\rangle
+	\]
+	defines an inner product on \( V_1 \times \dots \times V_m \). 
+
+	\textit{In the expression above on the right, for each \( k = 1, \dots, m \), the inner product \(
+		\langle u_k, v_k\rangle \) denotes the inner product on \( V_k \). Each of the spaces \( V_1, \dots,
+	V_m \) may have a different inner product, even though the same notation is used here.} 
+\end{problem}
+
+\begin{solution}
+	We verify the properties of an inner product, starting with positivity:
+	\[
+		\langle (u_1, \dots, u_m),(u_1, \dots, u_m)\rangle = \langle u_1, u_1\rangle + \dots + \langle u_m,
+		u_m\rangle \geq 0
+	\]
+	Definiteness is obvious: we biconditionally require all \( u_i = 0 \) if \( \langle u_i, u_i\rangle = 0
+	\). Now additivity:
+	\[
+		\langle (u_1 + v_1, \dots, u_m + v_m), (w_1, \dots, w_m)\rangle = \langle u_1 + v_1, w_1\rangle +
+		\dots + \langle u_m + v_m, w_m\rangle = \sum_i \langle u_i, w_i\rangle + \sum_i \langle v_i, w_i
+		\rangle 
+	\]
+	Homogeneity is similar, I will not show it. Now for conjugate symmetry:
+	\[
+		\langle (v_1, \dots, v_m), (u_1, \dots, u_m)\rangle = \langle v_1, u_1\rangle + \dots + \langle v_m,
+		u_m\rangle = \overline{\langle u_1, v_1\rangle} + \dots + \overline{\langle u_m, v_m\rangle} =
+		\overline{\langle (u_1, \dots, u_m), (v_1, \dots, v_m)\rangle}
+	\]
+	as desired. As such, this does define an inner product on \( V_1 \times \dots \times V_m \).
+\end{solution}
+
+\begin{problem}
+	Suppose \( f, g \) are differentiable functions from \( \mathbf{R}  \) to \( \mathbf{R}^{n} \). 
+	\begin{enumerate}[label=(\alph*)]
+		\item Show that 
+			\[
+				\langle f(t), g(t) \rangle' = \langle f'(t), g(t) \rangle + \langle f(t), g'(t) \rangle
+			\]
+
+			\begin{solution}
+				The standard inner product on functions is:
+				\[
+					\langle f(t), g(t)\rangle = \int f(t) g(t) \diff t
+				\]
+				So, with a derivative:
+				\begin{multline*}
+					\langle f(t), g(t)\rangle' = \dv{t} \int f(t) g(t) \diff t = \int \pdv{t} \left( f(t)
+						g(t) \right)\diff
+						t \\ = \int \left( \pdv{t} f(t) \right) g(t) \diff t + \int f(t) \left( \pdv{t} g(t)
+						\right) \diff t = \langle f'(t), g(t)\rangle + \langle f(t), g'(t)\rangle
+				\end{multline*}
+			\end{solution}
+		\item Suppose \( c \) is a positive number and \( \|f(t)\| = c \) for every \( t \in \mathbf{R} \).
+			Show that \( \langle f'(t), f(t) \rangle = 0 \) for every \( t \in \mathbf{R} \). 
+
+			\begin{solution}
+				Since \( \|f(t)\| = c \), then \( \|f(t)\|^2 = \langle f(t), f(t)\rangle = c^2 \). Then,
+				taking the derivative of both sides, we get:
+				\[
+					2\langle f'(t), f(t)\rangle = 0 \implies \langle f'(t), f(t)\rangle = 0
+				\]
+			\end{solution}
+		\item Interpret the result in (b) geometrically in terms of the tangent vector to a curve lying on a
+			sphere in \( \mathbf{R}^{n} \) centered at the origin. 
+
+			\begin{solution}
+				Since \( \|f(t)\| = c \) is a constant, this implies that \( f(t) \) traces out a sphere in
+				space, whose radius is given by the vector \( f(t) \). The tangent vector is always
+				perpendicular to \( f(t) \), which allows you to trace out the sphere. 
+			\end{solution}
+	\end{enumerate}
+
+	\textit{A function \( f : \mathbf{R} \to \mathbf{R}^{n} \) is called differentiable if there exist
+		differentiable functions \( f_1, \dots, f_n \) from \( \mathbf{R} \) to \( \mathbf{R}^{n} \) such that \(
+		f(t) = \left( f_1(t), \dots, f_n(t) \right) \) for each \( t \in \mathbf{R} \). Furthermore, for each
+		\( t \in \mathbf{R} \), the derivative \( f'(t) \in \mathbf{R}^{n} \) is defined by \( f'(t) = \left(
+	f_1'(t), \dots, f_n'(t) \right) \).}
+\end{problem}
+
+\begin{problem}
+	Fix a positive integer \( n \). The \textit{Laplacian} \( \Delta p \) of a twice differentiable
+	real-valued function \( p \) on \( \mathbf{R}^{n} \) is the function on \( \mathbf{R}^{n} \) defined by 
+	\[
+		\Delta p = \frac{\partial^2 p}{\partial x_1^2} + \dots + \frac{\partial^2 p}{\partial x_n^2}
+	\]
+	The function \( p \) is called \textit{harmonic} if \( \Delta p = 0 \). 
+
+	A \textit{polynomial} on \( \mathbf{R}^{n} \) is a linear combination (with coefficients in \( \mathbf{R}
+	\)) of functions of the form \( x_1^{m_1} \dots x_n^{m_n} \), where \( m_1, \dots, m_n \) are nonnegative
+	integers. 
+
+	Suppose \( q \) is a polynomial on \( \mathbf{R}^{n} \). Prove that there exists a harmonic polynomial \(
+	p\) on \( \mathbf{R}^{n} \) such that \( p(x) = q(x) \) for every \( x \in \mathbf{R}^{n} \) with \( \| x
+	\| = 1 \).
+
+	\textit{The only fact about harmonic functions that you need for this exercise is that if \( p \) is a
+		harmonic function on \( \mathbf{R}^{n} \) and \( p(x) = 0 \) for all \( x \in \mathbf{R}^{n} \) with
+		\( \| x \| = 1 \) then \( p = 0 \).}
+
+	\textit{Hint: A reasonable guess is that the desired harmonic polynomial is of the form \( q + (1 -
+		\| x\|^2 ) r \) for some polynomial \( r \). Prove that there is a polynomial \( r \) on \(
+		\mathbf{R}^{n} \) such that \( q + \left( 1 - \| x\|^2 \right)r \) is harmonic by defining an
+		operator \( T \) on a suitable vector space by
+		\[
+			Tr = \Delta\left( (1 - \|x\|^2) r \right)
+		\]
+	and then showing that \( T \) is injective and hence surjective.}
+
+	\begin{solution}
+		\question{Come back to this problem.} 
+	\end{solution}
+\end{problem}
+
+\subsection{Orthonormal Bases}
+\begin{definition}[Orthonormal]
+	A list of vectors is called \textit{orthonormal} if each vector in the list has norm 1 and is orthogonal
+	to all the other vectors in the list. In other words, a list \( e_1, \dots, e_m \) of vectors in \( V \)
+	is orthonormal if
+	\[
+		\langle e_j, e_k\rangle = \begin{cases}
+			1 & \text{if \( j = k \)}\\
+			0 & \text{if \( j \neq k \)}
+		\end{cases}
+	\]
+	for all \( j, k \in \{1, \dots, m\} \).
+\end{definition}
+
+With this definition, it's easy to see that the standard basis of \( \mathbf{F}^{n} \) is an orthonormal
+list. For real-valued functions on \( [-\pi, \pi] \) with the inner product 
+\[
+	\langle f, g\rangle = \int_{-\pi}^{\pi} fg
+\]
+the list 
+\[
+	\frac{1}{\sqrt{2\pi}}, \frac{\cos x}{\sqrt{\pi}}, \dots \frac{\cos (nx)}{\sqrt{\pi}}, \frac{\sin x}{\sqrt{\pi}},
+	\dots, \frac{\sin(nx)}{\sqrt{\pi}}
+\]
+is an orthonormal list of vectors. 
+
+\begin{theorem}[Norm of an orthornormal linear combination]
+	Suppose \( e_1, \dots, e_m \) is an orthonormal list of vectors in \( V \). then 
+	\[
+		\|a_1e_1 + \dots + a_m e_m\|^2 = |a_1|^2 + \dots + |a_m|^2
+	\]
+	for all \( a_1, \dots, a_m \in \mathbf{F} \). 
+\end{theorem}
+
+\begin{proof}
+	We use the Pythagorean theorem \( \|u + v\|^2 = \|u\|^2 + \|v\|^2 \) since each \( e_i \) is orthogonal. 
+\end{proof}  
+
+\begin{corollary}
+	Every orthonormal list of vectors is linearly independent. 
+\end{corollary}
+
+\begin{theorem}[Bessel's Inequality]
+	Suppose \( e_1, \dots, e_m \) is an orthonormal list of vectors in \( V \). If \( v \in V \) then 
+	\[
+		\left| \langle v, e_1\rangle \right|^2 + \dots + \left| \langle v, e_m\rangle \right|^2 \leq \|v\|^2
+	\]
+\end{theorem}
+
+\begin{proof}
+	Suppose \( v \in V \). Then, we may write \( v \) as:
+	\[
+		v = \underbrace{\langle v_1, e_1\rangle e_1 + \dots + \langle v, e_m\rangle e_m}_{u} + 
+		\underbrace{v -\langle v, e_1\rangle e_1 -
+		\dots - \langle v, e_m\rangle e_m}_w
+	\]
+	We are just adding a vector \( \langle v, e_1\rangle e_1 + \dots + \langle v, e_m\rangle e_m \) and
+	subtracting it off. We now name them \( u \) and \( w \) as marked. Now, we know \( \langle w, e_k\rangle
+	= \langle v, e_k\rangle - \langle v, e_k\rangle \langle e_k, e_k\rangle = 0 \). Then, we have:
+	\[
+		\langle w, u\rangle  = \sum_k \langle v, e_k\rangle \langle w, e_k\rangle  = 0
+	\]
+	Thus, from the Pythagorean theorem, we have
+	\[
+		\|v\|^2 = \|u\|^2 + \|w\|^2 \geq \|u\|^2 
+	\]
+	and \( \|u\|^2 = \left| \langle v, e_1\rangle\right|^2 + \dots + |\langle v, e_m\rangle|^2 \).
+\end{proof}
+
+
+\begin{definition}[Orthonormal Bases]
+	An \textit{orthonormal basis} of \( V \) is an orthonormal list of vectors in \( V \) that is also a
+	basis of \( V \).
+\end{definition}
+
+\begin{theorem}
+	Suppose \( V \) is finite-dimensional. Then every orthonormal list of vectors in \( V \) of length \(
+	\dim V \) is an orthonormal basis of \( V \).  
+\end{theorem}
+
+\begin{proof}
+	Every orthonormal list is linearly independent. Therefore, every such list of the right length forms a
+	basis.   
+\end{proof}
+
+\begin{theorem}
+	Suppose \( e_1, \dots, e_n \) is an orthonormal basis of \( V \) and \( u, v \in V \). Then 
+	\begin{enumerate}[label=(\alph*)]
+		\item \( v = \langle v, e_1\rangle e_1 + \dots + \langle v, e_n\rangle e_n \)
+		\item \( \|v\|^2 = \left| \langle v, e_1\rangle\right|^2 + \dots + \left| \langle v, e_n\rangle
+			\right|^2 \)
+		\item \( \langle u, v\rangle = \langle u, e_1\rangle \overline{\langle v, e_1\rangle} + \dots +
+			\langle u, e_n\rangle\overline{\langle v, e_n\rangle} \). 
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	For (a), the list \( e_1, \dots, e_m \) is an orthonormal basis, and because it is linearly inependent we
+	have \( \langle v, e_k \rangle = a_k \). (b) follows from (a) and the fact that the norm of an
+	orthonormal basis is just the norm squared of its coefficients. (c) is also obviously satisfied using
+	conjugate symmetry. 
+\end{proof}
+
+\begin{theorem}[Gram-Schmidt Procedure]
+	Suppose \( v_1, \dots, v_m \) is a linearly independent list of vectors in \( V \). Let \( f_1 = v_1 \).
+	For \( k = 2, \dots, m \), define \( f_k \) inductively by 
+	\[
+		f_k = v_k - \frac{\langle v_k, f_1\rangle}{\|f_1\|^2}f_1 - \dots - \frac{\langle v_k, f_{k -1
+		}\rangle}{\|f_{k - 1}\|^2} f_{k - 1}
+	\]
+	for each \( k = 1, \dots, m \), let \( e_k = \frac{f_k}{\|f_k\|} \). Then, \( e_1, \dots, e_m \) is an
+	orthonormal list of vectors in \( V \) such that 
+	\[
+		\spn(v_1, \dots, v_k) = \spn(e_1, \dots, e_k)
+	\]
+	for each \( k = 1, \dots, m \). 
+\end{theorem}
+
+\begin{proof}
+	We prove via induction. Starting with \( k = 1 \), since \( e_1 = \frac{f_1}{\|f_1\|} \), so we have \(
+	\|e_1\| = 1 \) and \( \spn(v_1) = \spn(e_1)  \) since it's just a scale multiple of \( v_1 \). Now,
+	via strong induction suppose that \( 1 < k \leq m \) that the hypothesis holds. Since \( v_1, \dots, v_m
+	\) is linearly independent, then \( v_k \not \in \spn(v_1, \dots, v_{k - 1}) \) (otherwise the list is
+	not linearly independent). Hence, \( v_k \not \in \spn(e_1, \dots, e_{k - 1}) \), hence \( f_k \neq 0 \).
+	So, we naturally get \( \|e_k\| = 1 \) since \( e_k \) divides the length of \( f_k \) by its norm, which
+	is nonzero. Now, we prove that \( e_k \) is orthogonal to every other vector \( e_1, \dots, e_{k - 1} \).
+	To do so, consider some \( e_j \):
+	\begin{align*}
+		\langle e_k, e_j\rangle &= \frac{1}{\|f_k\| \|f_j\|}\langle f_k, f_j\rangle\\
+		&= \frac{1}{\|f_k\|\|f_j\|} \left\langle v_k - \frac{\langle v_k, f_1\rangle}{\|f_1\|^2} f_1 - \dots
+			- \frac{\langle v_k, f_{k - 1}\rangle}{\|f_{k - 1}\|^2}f_{k - 1}, f_j\right\rangle\\
+			&= \frac{1}{\|f_k\|\|f_j\|}\left( \langle v_k,f_j\rangle - \langle v_k, f_j\rangle \right) \\	
+			&=  0 
+	\end{align*}
+	The simplification works since for each \( j \in \{1, \dots, k - 1\} \), we have \( \langle f_k,
+	f_j\rangle = 0 \) due to their orthogonality. Therefore, \( e_1, \dots, e_k \) is an orthonormal list.
+	In terms of their span, it's easy to see that \( v_k \in \spn(e_1, \dots, e_k) \), and since both \( v_1,
+	\dots, v_k\) and \( e_1, \dots, e_k \) are linearly independent, both spaces have dimension \( k \), and
+	hence they are equal.
+\end{proof}
+
+\begin{theorem}
+	Suppose \( V \) is finite-dimensional and \( T \in \mathcal{L}(V) \). Then \( T \) has an upper
+	triangular matrix with respect to some orthonormal basis of \( V \) if adn only if the minimal polynomial
+	of \( T \) equals \( (z - \lambda_1)\dots(z - \lambda_m) \) for some \( \lambda_1, \dots, \lambda_m \in
+	\mathbf{F}. \)
+\end{theorem}
+
+\begin{proof}
+	Suppose \( T \) has an upper triangular matrix representation with respec tto some basis \( v_1, \dots,
+	v_n \) of \( V \). Therefore, \( \spn(v_1, \dots,v_k) \) is invariant under \( T \), by property of \( T
+	\) having an upper triangular representation. Applying the Gram-Schmidt procedure to \( v_1, \dots, v_k
+	\) gives us an orthonormal basis \( e_1, \dots, e_n \) of \( V \). Then, since \( \{e_i\} \) and \(
+	\{v_i\} \) span the same space, then \( \spn(e_1, \dots, e_n) \) is also invariant under \( T \).
+	Therefore, \( T \) has an upper-triangular representation under the orthonormal basis \( e_1, \dots, e_n
+	\) as well. 
+\end{proof}
+
+In essence, this leverages the fact that using Gram-Schmidt, you can turn any basis \( v_1, \dots, v_n \)
+into an \textit{orthonormal} basis with nearly the same properties, and as a result you preserve the
+upper-triangular representation.       
+
+\begin{theorem}[Schur's Theorem]
+	Every operator on a finite-dimensional complex inner product space has an upper-triangular matrix with
+	respect to some orthonormal basis. 
+\end{theorem}
+
+\subsubsection{Linear functionals on Inner Product Spaces}
+Recall the definition of a linear functional and dual spaces:
+\begin{definition}[Linear Functionals, Duals, revisited] 
+	A \textit{linear functional} on \( V \) is a linear map from \( V \) to \( \mathbf{F} \). The dual space
+	is the set of all linear functionals on \( V \), denoted as \( V' \). In other words, we define \( V' =
+	\mathcal{L}(V, \mathbf{F}) \). 
+\end{definition}
+
+\begin{theorem}[Riesz Representation Theorem]
+	Suppose \( V \) is finite-dimensional and \( \phi \) is a linear functional on \( V \). Then there is a
+	unique vector \( v \in V \) suhc that 
+	\[
+		\phi(u) = \langle u, v\rangle
+	\]
+	for every \( u \in V \).
+\end{theorem}
+What this is essentially saying is that given \( V \), every linear functional can be expressed in terms of
+some inner product -- in essence, if \( v \in V \), then every linear functional can be written as a linear
+map that takes \( u \in V \) to \( \langle u, v\rangle \). To illustrate why this theorem is so strong,
+suppose we have a vector space \( \mathcal{P}_5(\mathbf{R}) \) with an inner product of \( \langle p,
+q\rangle = \int_{-1}^{1}pq \). We now define a linear functional \( \phi \) as:
+\[
+	\phi(p) = \int_{-1}^{1}p(t) \left( \cos(\pi t) \right)\diff t
+\]
+The Riesz representation theorem then says that for \textit{any} \( p \in \mathcal{P}_5(\mathbf{R}) \), we
+can find another polynomial \( q \in \mathcal{P}_5(\mathbf{R}) \) such that 
+\[
+	\phi(p) = \int_{-1}^{1}p(t) \left( \cos (\pi t ) \right) \diff t = \langle p, q\rangle
+\]
+for every \( p \in \mathcal{P}_5(\mathbf{R}) \). Further, the theorem also states that such a \( q \) is also
+unique. Now, for the proof:
+\begin{proof}
+	First, we show existence. Let \( e_1, \dots, e_n \) be an orthonormal basis of \( V \). Then, we know
+	\[
+		\phi(u) = \phi\left( \langle u, e_1\rangle e_1 + \dots + \langle u, e_n\rangle e_n \right)
+		= \sum_i \langle u, e_i\rangle\phi(e_i) = \langle u, \overline{\phi(e_1)} e_1\rangle + \dots +
+		\langle u, \overline{\phi(e_n)} e_n\rangle = \left\langle u, \overline{\phi(e_1)}e_1 + \dots +
+			\overline{\phi(e_n)} e_n\right\rangle
+	\]
+	As such, setting \( v \) to be the second entry in the Poisson bracket gives us \( \phi(u) = \langle u,
+	v\rangle \), as required. To show uniqueness, suppose there exist \( v_1, v_2 \in V \) such that \(
+	\phi(u) = \langle u, v_1\rangle = \langle u, v_2\rangle \). Then, we have:
+	\[
+		0 = \langle u, v_1\rangle - \langle u, v_2\rangle = \langle u, v_1 - v_2\rangle
+	\]
+	for every \( u \in V \). As such, taking \( u = v_1 - v_2 \) implies that \( v_1 - v_2 = 0 \), and as
+	such \( v_1 = v_2 \), so uniqueness is guaranteed. 
+\end{proof}
+
+Note that in the proof of existence, we leverage the fact that we have the property \( \langle u, \lambda
+v\rangle = \overline \lambda \langle u, v\rangle \) to absorb the \( \phi(e_1) \) into the inner product,
+thereby allowing us to determine what \( v \) is. That said, while \( v \) exists, these vectors are
+sometimes pretty complicated -- for instance, in the \( \mathcal{P}_5(\mathbf{R}) \) example, 
+the solved \( q(x) \) is:
+\[
+	q(x) = \frac{105}{\pi^{4}}\left( (27 - 2\pi^2) + (24 \pi^2 - 270) x^2 + (315 - 30\pi^2)x^{4}\right)
+\]
+Clearly, this is not a simple polynomial, but its existence is what matters. In the proof, we also now have a
+construction for \( v \) given any linear functional \( \phi \), via:
+\[
+	v = \overline{\phi(e_1)} e_1 + \dots + \overline{\phi(e_n)} e_n
+\]
+Another fact about \( v \) is that because it is unique to every \( \phi \) and does not require a specific
+orthonormal basis, the \( v \) is actually the same regardless of which basis \( e_1, \dots, e_n \) is
+chosen.   
+
+\subsubsection{Problems}
+
+\begin{problem}
+	Suppose \( e_1, \dots, e_m \) is a list of vectors in \( V \) such that 
+	\[
+		\|a_1 e_1 + \dots + a_m e_m\|^2 = |a_1|^2 + \dots + |a_m|^2
+	\]
+	for all \( a_1, \dots, a_n \in \mathbf{F} \). Show that \( e_1, \dots, e_m \) is an orthonormal list. 
+\end{problem}
+
+\begin{solution}
+	Expanding the left hand side out, we have:
+	\[
+		\|a_1e_1 + \dots + a_m e_m \|^2 = \sum_{i}\|a_ie_i\|^2 + 2 \sum_{j < k}a_j a_k \Re\langle e_j, e_k\rangle
+	\]
+	the first summation, we have \( \|a_ie_i\|^2 = |a_i|^2 \|e_i\|^2 \). Now, in order for equality to hold,
+	we see that \( \|e_i\|^2 = 1 \), hence \( e_i \) has unit length, and further each \( \Re\langle e_j,
+	e_k\rangle = 0\), hence \( \{e_i\} \) must be orthogonal. As such, this is a list \( \{e_i\} \) of
+	vectors which are unit length and orthogonal, hence it is an orthonormal list. 
+\end{solution}
+
+\begin{problem}
+	Suppose \( f: [-\pi, \pi] \to \mathbf{R} \) is continuous. For each nonnegative integer \( k \), define 
+	\[
+		a_k = \frac{1}{\sqrt{\pi}}\int_{-\pi}^{\pi} f(x) \cos(kx) \diff x \quad \text{and} \quad b_k =
+		\frac{1}{\sqrt{\pi}} \int_{-\pi}^{\pi} f(x) \sin(kx) \diff x
+	\]
+	Prove that 
+	\[
+		\frac{a_0^2}{2} + \sum_{k = 1}^{\infty} \left( a_k^2 + b_k^2 \right) \leq \int_{-\pi}^{\pi}f^2
+	\]
+	\textit{The inequality above is actually an equality for all continuous functions \( f: [-\pi, \pi] \to
+		\mathbf{R} \). However, proving that this inequality is an equality involves Fourier series
+	techniques beyond the scope of this book.} 
+\end{problem}
+
+\begin{solution}
+	Consider the space of functions with the inner product:
+	\[
+		\langle f, g\rangle = \int_{-\pi}^{\pi} fg
+	\]
+	and the orthonormal list of vectors (as given in Example 6.23):
+	\[
+		\frac{1}{\sqrt{2\pi}}, \dots, \frac{\cos kx}{\sqrt{\pi}}, \dots, \frac{\sin x}{\sqrt{\pi}}, \dots,
+		\frac{\sin(kx)}{\sqrt{\pi}}
+	\]
+	Then, each \( a_k^2 \) and \( b_k^2 \) is essentially the one of \( |\langle v, e_k\rangle|^2 \).
+	Further:
+	\[
+		\frac{a_0}{\sqrt{2}} = \frac{1}{\sqrt{\pi}} \int_{-\pi}^{\pi} \frac{f(x)}{\sqrt{2}} \diff x  =
+		\int_{-\pi}^{\pi} \frac{f(x)}{\sqrt{2\pi}} \diff x = \langle f(x), \frac{1}{\sqrt{2\pi}}\rangle
+	\]
+	which is the first vector in the orthonormal list. Hence, each term is the square of an inner product of
+	\( f(x) \) with an orthonormal vector. The right hand side is also conveniently \( \|f\|^2 \), so this
+	equation is just Bessel's inequality, which we know to be true.  
+\end{solution}
+
+\begin{problem}
+	Suppose \( e_1, \dots, e_n \) is an orthonormal basis of \( V \). 
+	\begin{enumerate}[label=(\alph*)]
+		\item Prove that if \( v_1, \dots, v_n \) are vectors in \( V \) such that 
+			\[
+				\|e_k - v_k\| < \frac{1}{\sqrt{n}}
+			\]
+			for each \( k \), then \( v_1, \dots, v_n \) is a basis of \( V \). 
+
+			\begin{solution}
+				\question{OK this problem is apparently pretty hard, come back.} 
+			\end{solution}
+		\item Show that there exist \( v_1, \dots, v_n \in V \) such that 
+			\[
+				\|e_k - v_k\|\leq \frac{1}{\sqrt{n}}
+			\]
+			for each \( k \), but \( v_1, \dots, v_n \) is not linearly independent. 
+
+			\textit{This exercise states in (a) that an approximately small perturbation of an orthonormal
+				basis is a basis. Then (b) shows that the number \( 1 / \sqrt{n} \) on the right side of the
+			inequality cannot be higher.} 
+	\end{enumerate}
+\end{problem}
+
+\begin{problem}
+	Suppose \( e_1, \dots, e_m \) is the result of applying the Gram-Schmidt procedure to a linearly
+	independent list \( v_1, \dots, v_m \) in \( V \). Prove that \( \langle v_k, e_k\rangle > 0 \) for each
+	\( k = 1, \dots, m \).
+\end{problem}
+
+\begin{solution}
+	Gram-Schmidt gives \( e_k = \frac{f_k}{\|f_k\|} \). To make things easier, we'll evaluate \( \langle v_k,
+	f_k\rangle \), which is the same as \( \langle v_k, e_k\rangle \) since \( \|f_k\| > 0 \). So, we have:
+	\[
+		\langle v_k, f_k\rangle = \langle v_k, v_k\rangle - \frac{\langle v_k, f_1\rangle}{\|f_1\|^2} \langle
+		v_k, f_1\rangle - \dots - \frac{\langle v_k, f_{k - 1}\rangle}{\|f_{k - 1}\|^2}\langle v_k, f_{k - 1}\rangle
+	\]
+\end{solution}
+
+\begin{problem}
+	Suppose \( v_1, \dots, v_m \) is a linearly independent list in \( V \). Explain why the orthonormal list
+	produced by the formulas of the Gram-Schmdit procedure (6.32) is the only orthonormal list \( e_1, \dots,
+	e_m\) in \( V \) such that \( \langle v_k, e_k\rangle > 0 \) and \( \spn(v_1, \dots, v_k) = \spn(e_1,
+	\dots, e_k) \) for each \( k = 1, \dots, m \). 
+
+	\textit{The result in this exercise is used in the proof of 7.58 (QR Factorization).} 
+\end{problem}
+
+\begin{problem}
+	Suppose \( V \) is a real inner product space and \( v_1, \dots, v_m \) is a linearly independent list of
+	vectors in \( V \). Prove that there exist exactly \( 2^{m} \) orthonormal lists \( e_1, \dots, e_m \) of
+	vectors in \( V \) such that 
+	\[
+		\spn(v_1, \dots, v_k) = \spn(e_1, \dots, e_k)
+	\]
+	for all \( k \in \{1, \dots, m\} \). 
+\end{problem}
+
+\begin{problem}
+	Suppose \( \langle \cdot, \cdot\rangle_1 \) and \( \langle \cdot,\cdot\rangle_2 \) are inner products on
+	\( V \) such that \( \langle u, v\rangle_1 = 0 \) if and only if \( \langle u, v\rangle_2 = 0 \). Prove
+	that there is a positive number \( c \) such that \( \langle u, v\rangle_1 = c\langle u, v\rangle_2 \)
+	for every \( u, v \in V \).  
+\end{problem}

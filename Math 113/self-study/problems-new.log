@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.20)  7 JUN 2025 00:27
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2025.2.20)  16 JUL 2025 15:50
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1170,7 +1170,7 @@ File: tikzlibrarypatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
  (/usr/local/texlive/2024/texmf-dist/tex/generic/pgf/libraries/pgflibrarypatterns.code.tex
 File: pgflibrarypatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
 ))
-Package hyperref Info: Option `colorlinks' set `true' on input line 170.
+Package hyperref Info: Option `colorlinks' set `true' on input line 172.
 ) (./problems-new.aux)
 \openout1 = `problems-new.aux'.
 
@@ -1310,15 +1310,15 @@ Package rerunfilecheck Info: File `problems-new.out' has not changed.
 (rerunfilecheck)             Checksum: 8DF4EF6F1C25BD8152F5C344B6542FA8;1713.
  ) 
 Here is how much of TeX's memory you used:
- 59623 strings out of 473201
- 1439314 string characters out of 5716120
- 2197285 words of memory out of 5000000
- 81980 multiletter control sequences out of 15000+600000
+ 59625 strings out of 473201
+ 1439319 string characters out of 5716120
+ 2197355 words of memory out of 5000000
+ 81982 multiletter control sequences out of 15000+600000
  631380 words of font info for 123 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  132i,8n,135p,1958b,1173s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2024/texmf-dist/fonts/type1/public/fourier/fourier-bb.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/fourier/fourier-mex.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/fourier/fourier-mlit.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/fourier/fourier-ms.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/adobe/utopia/putb8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/adobe/utopia/putr8a.pfb></usr/local/texlive/2024/texmf-dist/fonts/type1/adobe/utopia/putri8a.pfb>
-Output written on problems-new.pdf (7 pages, 109212 bytes).
+Output written on problems-new.pdf (7 pages, 109249 bytes).
 PDF statistics:
  152 PDF objects out of 1000 (max. 8388607)
  125 compressed objects within 2 object streams

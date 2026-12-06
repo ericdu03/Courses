@@ -1,0 +1,124 @@
+\section{September 2}
+We will continue where we left off. Recall that at the end of last lecture, we looked at one particular way
+we can discretely approximate a curve via linear approximations. We used the function \( g_{\theta}(x) =
+\max\left( 0, w_i'x + b_i' \right) \), also known as the ReLU function. 
+
+In block-diagram form, we have it as follows:
+
+% INSERT TIKZ HERE
+
+Now suppose we have \( d \) of these points in parallel. Then, we can leverage the linearity and represent
+this in matrix form, so we can write:
+\[
+	b + \sum_{i = 1}^{d} w_i \relu(w_i'x + b_i') = b^2 + w^2 \relu(\mathbf{w} x + \mathbf{b})
+\]
+Notice that on the right hand side we have vectors, whereas on the left we have scalars. The vector
+representation is clearly more powerful, and condenses the information down so we get a cleaner equation. 
+
+\subsection{Machine Learning vs. Deep Learning}
+Recall that in machine learning, there are two main types of problems you learned: 
+\begin{itemize}
+	\item Supervised learning: given \( (x, y) \) data-label pairs. When the labels are real numbers, you saw
+		problems like regression, whereas when \( y \) is discrete they were considered classification
+		problems. In both these cases, the dominant paradigm is one which emphasizes the idea of training a
+		model to excel at a particular task.   
+	\item Unsupervised learning: given unlabeled data. Here, we explored PCA-style approaches where we
+		learned which features are most important, and also clustering using k-means. There is also the
+		lesser-known density estimation problem that falls into this category, where given a set of points
+		you are asked to predict what kind of probability distribution it came from.  
+\end{itemize}
+In deep learning, these types of problems still exist, but there are also a lot of new ones that deep
+learning unlocks for us. On the supervised learning side, we can now perform localized annotation: the
+ability to classify a subset of pixels in an image. On the unsupervised learning side, there is the world of
+learned embeddings and generative models (like GPT). We will explore each one of these throughout the course. 
+
+More recently, there is also the concept of \textit{Foundation Models}: a generic class of model that can
+cater to a wide range of tasks, which you then take and fine tune it to perform a specific task.   
+
+\subsection{Optimization}
+To begin our study of deep learning, we will begin by studying the problem of optimization. Given labeled
+data \( (x,y) \), we want to find the parameters \( \theta \) such that the model \( f_{\theta}(x) \) best
+models the labels \( y \). Generally, the way you were taught to compute this is to employ empirical risk
+minimization (ERM), which says:
+\[
+	\hat{\theta} = \argmin_{\theta}  \frac{1}{n}\sum_{i = 1}^{n} \mathcal{L}(y_i, f_{\theta}(x_i))
+\]
+But this alone is impossible to calculate -- what we need is an initial assumption on the distribution from
+which we draw our points \( (x, y) \): in particular, if we assume that our data points are drawn from some
+distribution \( P(x, y) \), then the optimal \( \theta \) can be calculated as an expectation instead:
+\[
+	\theta^{*} = \argmin_{\theta} \E \left[ \mathcal{L}(y_i, f_{\theta}(x_i)) \right]
+\]
+Even with this representation, there are still three key problems with this format:
+\begin{enumerate}[label=\arabic*.]
+	\item We don't know the true form of \( f(x,y) \).
+	\item Our loss function doesn't work with optimizers
+	\item \( \hat{\theta} \) works great on training data but performs poorly on test data
+\end{enumerate}
+The first point is something that's simply impossible for us to handle -- in practice we won't ever know the
+full form of \( f(x, y) \), so we just have to give it our best guess. As for the third point, there is one
+trick you were taught to help with this: add a regularizing term. For instance, in ridge regression, the loss
+is calculated as:
+% what about the second one. 
+\[
+	\theta^{*} = \argmin_{\theta} \|Xw - y\|_2^2 + \lambda \|w\|_2^2
+\]
+and the \( \lambda \|w\|_2^2 \) is the term that keeps \( w \) to be relatively small, so that you don't
+overfit to the data. But this introduces a \textit{new} problem! How do you choose the parameter \( \lambda
+\)? This now gets us into the topic of hyperparameter searching, something that poeple in deep learning are
+actively finding solutions to. This is partly also because specifically in deep learning, you tend to have a
+lot of hyperparameters in your model, so finding the optimal values for them suddenly becomes a big
+challenge.  
+
+
+\subsection{Gradient Descent}
+When discussing optimization problems, one method we sometimes use to come to a solution is the method of
+gradient descent. This method constant updates the parameter \( \theta \) using the gradient of the loss
+function, iteratively arriving at a solution. We initially start at some starting point \( \theta_0 \), and 
+use the update equation, as you've seen in earlier ML classes, given by:
+\[
+	\boldsymbol{\theta}_{t + 1} = \boldsymbol{\theta}_t - \eta \nabla_\theta \mathcal{L}(\theta_t,
+	\mathbf{x}_\text{train}, \mathbf{y}_\text{train})
+\] 
+to iteratively update \( \theta \). Using the least squares loss \( \mathcal{L}(\mathbf{w}) = \|\mathbf{X} \mathbf{w}
+- \mathbf{y}\|_2^2 \), the gradient descent algorithm gives 
+\[
+	\nabla_{\mathbf{w}} \mathcal{L}(\mathbf{w}) = 2 X^{\top}(\mathbf{X} \mathbf{w} - \mathbf{y})
+\]
+Substituting this into the update equation, we get:
+\[
+	\mathbf{w}_{t + 1} = \mathbf{w}_{t} - 2 \eta \mathbf{X}^{\top}(\mathbf{X} \mathbf{w}_t - \mathbf{y}) =
+	(\mathbf{I} - 2 \eta \mathbf{X}^{\top} \mathbf{X}) \mathbf{w}_t + 2 \eta \mathbf{X}^{\top} y
+\]
+Now, suppose the optimal parameter is given by \( \mathbf{w}^{*} \). Then, we can measure the rate of
+convergence, by allowing:
+\[
+	\mathbf{w}_{t + 1} - \mathbf{w}^{*} = (\mathbf{I} - 2 \eta \mathbf{X} ^{\top} \mathbf{X}) \mathbf{w}_t +
+	2 \eta \mathbf{X}^{\top} \mathbf{y} - \mathbf{w}^{*} = (\mathbf{I} - 2 \eta
+	\mathbf{X}^{\top}\mathbf{X})(\mathbf{w}_t - \mathbf{w}^{*})
+\]
+so this is a recursive equation for the convergence of \( \mathbf{w}_{t + 1} \) in terms of \( \mathbf{w}_t
+\). In order to find the rate of convergence then, we need only look at the eigenvalues of the first term, \(
+I - 2 \eta \mathbf{X}^{\top}\mathbf{X}\). Since \( I \) and \( \mathbf{X}^{\top}\mathbf{X} \) are both
+symmetric matrices, the entire term is symmetric, and as a result it suffices to look at the singular values
+instead.\footnote{We know this because in the case of a symmetric matrix, the eigenvalues and singular values
+only potentially differ in sign, not magnitude.} In order for this equation to converge, we ideally want
+small singular values, so we have the following two equations we want to satisfy:
+\[
+	\left| 1 - 2 \eta \lambda_{\text{max}} \right| < 1, \quad \left| 1 - 2 \eta \lambda_\text{min} \right| < 1
+\]
+The reason we have the equation for both sides is because the singular values \( \sigma_i = |\lambda_i| \),
+so the condition for small singular values requires that we enforce both ends. Solving this equation, this
+gives us the following two conditions:
+\[
+	\eta < \frac{1}{\lambda_\text{max}}\quad \eta < \frac{1}{\lambda_\text{min}}
+\]
+but since \( \frac{1}{\lambda_\text{max}} \) is a tighter bound, using it alone is sufficient to constrain \(
+\eta\). As it turns out, the fastest convergence is achieved when you allow the largest and smallest singular
+value to be equal, so that \( |1 - 2 \eta \lambda_\text{max}| = |1 - 2 \eta \lambda_\text{min}| \). Doing so
+results in an optimal \( \eta^{*} \) value of:
+\[
+	\eta^{*} = \frac{1}{\lambda_\text{min} + \lambda_\text{max}}
+\]
+That's all we have time for today, next time we will continue this discussion and talk about the natural
+regularization of gradient descent. 

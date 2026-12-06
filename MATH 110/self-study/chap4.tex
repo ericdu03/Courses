@@ -1,0 +1,269 @@
+\section{Polynomials}
+\begin{definition}[Real and Imaginary Parts]
+	Suppose \( z = a + bi \), where \( a, b \in \R \). Then, the real part, denoted by \( \Re(z) \) is
+	defined as \( \Re(z) = a \) and the imaginary part denoted by \( \Im(z) = b \).
+\end{definition}
+
+\begin{definition}[Complex Conjugate]
+	Let \( z \in \C \). 
+	\begin{itemize}
+		\item The \textit{complex conjugate} of \( z \in \C \) is denoted by \( \bar z \), and defined as:
+			\[
+				\bar z = \Re(z) - i (\Im(z))
+			\]
+		\item The \textit{absolute value} of \( z \), written as \( |z| \) is defined as
+			\[
+				|z| = \sqrt{(\Re z)^2 + (\Im z)^2}
+			\]
+	\end{itemize}
+\end{definition}
+
+Complex numbers follow much of the same properties as real numbers, so we won't go over them here. Consult a
+complex analysis book if you want a more in-depth treatment of complex numbers. What we are particularly
+concerned about is the zeros of polynomials. 
+
+\begin{definition}[Zeros of a Polynomial]
+	A number \( \lambda \in \mathbf{F} \) is called a zero, or root of a polynomial \( p \in
+	\mathcal{P}(\mathbf{F}) \) if 
+	\[
+		p(\lambda) = 0
+	\]
+\end{definition}
+
+\begin{lemma}
+	Each zero of a polynomial corresponds to a degree-one factor. Suppose \( \lambda \in \mathbf{F} \) and \(
+	p(\lambda) = 0 \). This exists if and only if there exists a unique polynomial \( q \in
+	\mathcal{P}(\mathbf{F}) \) such that 
+	\[
+		p(z) = (z - \lambda) q(z)
+	\]
+	for every \( z \in \mathbf{F} \). 
+\end{lemma}
+
+\begin{proof}
+	First suppose \( p(\lambda) = 0 \). Then, let \( a_0, \dots, a_m \in \mathbf{F} \) such that 
+	\[
+		p(z) = a_0 + a_1z + \dots + a_m z^{m}
+	\]
+	Then, 
+	\[
+		p(z) = p(z) - p(\lambda) = a_1(z - \lambda) + \dots + a_m (z^{m} - \lambda^{m})
+	\]
+	For each \( k \in \{1, \dots, m\} \), the difference of \( k \) powers shows:
+	\[
+		z^{k} - \lambda^{k} = (z - \lambda) \sum_{j = 1}^{k}\lambda^{j - 1}z^{k - j }
+	\]
+	So, we can take a factor of \( z - \lambda \) everywhere, meaning we can indeed write \( p \) as \( (z -
+	\lambda) q(z) \). The other direction is easy: given \( p(z) = (z - \lambda) q(z) \), then \( p(\lambda)
+	= (\lambda - \lambda ) q(\lambda) = 0 \) and we're done.  
+\end{proof}
+
+\begin{corollary}
+	Suppose \( m \) is a positive integer and \( p \in \mathcal{P}(\mathbf{F}) \) is a polynomial of degree
+	\( m \). Then, \( p \) has at most \( m \) zeros in \( \mathbf{F} \). 
+\end{corollary}
+
+The proof for this can be done easily via induction and is left as an exercise. One important implication of
+this result is that the coefficients of a polynomial are uniquely determined by its coefficients -- if this
+were not the case, then subtracting the two polynomials would give you something nonzero but infinitely many
+roots. It is also useful at this point to define that the degree of the zero polynomial is \( -\infty \);
+this is chosen so that we don't run into any inconsistencies when dealing with other results about the degree
+later on. 
+
+Just like there exists a division algorithm for numbers, there is also a division algorithm for polynomials:
+\begin{theorem}[Division Algorithm for Polynomials]
+	Suppose that \( p, s \in \mathcal{P}(\mathbf{F}) \) with \( s \neq 0  \). Then there exist unique
+	polynomials \( q, r \in \mathcal{P}(\mathbf{F}) \) such that 
+	\[
+		p = s q + r
+	\]
+	and \( \deg r < \deg s \).
+\end{theorem}
+
+\begin{proof}
+	Let \( n = \deg p \) and \( n = \deg s \). Then, if \( n < m \), we are done by taking \( q = 0 \) and \(
+	r = p \), so \( \deg r = n \) while \( \deg s \) can be anything since it's multiplied by zero, so we can
+	just pick a polynomial of an appropriate degree. Thus, we
+	now focus on \( n \geq m \). Now, we create a linearly independent list:
+	\[
+		1, z, \dots, z^{m - 1}, zs, \dots, z^{n - m} s
+	\]
+	This is guaranteed linearly independent, since each vector has a different degree. There are \( n + 1 \)
+	elements in this list, hence it is also a basis of \( \mathcal{P}_n(\mathbf{F}) \). Then, because this
+	list is a basis, then there are unique constants \( a_0, \dots, a_{m - 1} \in \mathbf{F} \) and \( b_0,
+	\dots, b_{n - m} \in \mathbf{F} \) such that 
+	\[
+		p = a_0 + a_1 + \dots + a_{m - 1}z^{m - 1} + b_0s + \dots + b_{n - m}z^{n - m}s = (a_0 + a_1z + \dots
+		+ a_{m - 1}z^{m - 1}) + s (b_0 + b_1z + \dots + b_{n - m}z^{n - m})
+	\]
+	The first parenthesis denotes \( r \), and the second one denotes \( q \). This also guarantees \( \deg r
+	< \deg s\) as \( r \) has degree \( m - 1 \) and \( s \) has degree \( m \).  
+\end{proof}
+
+Note that the only reason this is possible is because of the result that the list is a basis for \(
+\mathcal{P}_n(\mathbf{F}) \), and that guarantees the uniqueness of the constants \( a_i \) and \( b_i \).
+
+\begin{theorem}[Fundametal Theorem of Algebra, first version]
+	\label{FTA, first}
+	Every nonconstant polynomial with complex coefficients has a zero in \( \mathbf{C} \). 
+\end{theorem}
+The proof for this theorem can be found in the textbook; I don't understand it very well at the moment but we
+can just take this to be a given. This leads to the second version of the proof, which gives a specific form
+for the polynomial:
+
+\begin{theorem}[Fundamental Theorem of Algebra, second version]
+	If \( p \in \mathcal{P}(\mathbf{C}) \) is a nonconstant polynomial, then \( p \) has a unique
+	factorization (except for the order of factors) of the form
+	\[
+		p(z) = c (z - \lambda_1) \dots (z - \lambda_m)
+	\]
+	where \( c, \lambda_1, \dots, \lambda_m \in \mathbf{C} \). 
+\end{theorem}
+\begin{proof}
+	We can prove this via induction. If \( m = 1 \), then the desired factorization exists trivially and so we
+	will assume \( z > 1 \) and that the hypothesis holds for degrees \( m - 1 \). To show that a factorization
+	exists, we use the fact that the existence of one root means that we can write
+	\[
+		p(z) = (z - \lambda) q(z)
+	\]
+	with \( \deg q = m - 1 \). By the inductive hypothesis, it may also be written in the above form, and
+	continuing this all the way down gets us to the form we want. To prove uniqueness, we assume uniqueness
+	for \( q \), so we just need to prove that \( (z - \lambda) \) is unique. However, this is guaranteed
+	unique, since \( q \) is degree \( m - 1 \), and so the \( z - \lambda \) has degree 1, meaning it can
+	only have one root. Hence, there can only be one satisfying \( \lambda \), so \( z - \lambda \) is
+	unique. Using the inductive hypothesis then proves it is unique for all subsequent \( \lambda \) as well. 
+\end{proof}
+
+The textbook diverges from this proof a bit and instead starts with the entire factorization
+\[
+	(z - \lambda_1) \dots (z - \lambda_m)
+\]
+before going to prove that it is unique. Both methods are okay, but I like the one presented a bit more
+because it doesn't require juggling all the factors at the same time.    
+
+\begin{theorem}
+	Suppose \( p \in \mathcal{P}(\mathbf{C}) \) is a polynomial with real coefficients. If \( \lambda \in
+	\mathbf{C} \) is a zero of \( p \), then so is \( \bar \lambda \). 
+\end{theorem}
+The proof for this is easy and just involves properties of the complex conjugate. 
+  
+
+\subsubsection{Problems}
+\begin{problem}
+	Suppose that \( m \) is a nonnegative integer, \( z_1, \dots, z_{m + 1} \) are distinct elements of \(
+	\mathbf{F} \), and \( w_1, \dots, w_{m + 1} \in \mathbf{F} \). Prove that there exists a unique
+	polynomial \( p \in \mathcal{P}_m(\mathbf{F}) \) such that 
+	\[
+		p(z_k) = w_k
+	\]
+	for each \( k = 1, \dots, m + 1 \). 
+
+	\textit{This result can be proved without using linear algebra. However, try to find the clearer, shorter
+	proof that uses some linear algebra.}
+\end{problem}
+
+\begin{solution}
+	Lagrange interpolation would be the algorithm to construct such a polynomial, but the proof is quite long
+	and I don't feel like writing all of it. Instead, we focus on the uniqueness part of the proof. Suppose
+	that there exists another polynomial \( q(z) \) that also satisfies the above property. Then, define \(
+	r(z) = p(z) - q(z) \). Firstly, \( r(z) \) has degree \( m \) as well since it is a difference of two
+	degree \( m \) polynomials. Next, since \( q(z) \neq p(z) \), then \( r(z) \) must be a nonzero polynomial 
+	and also nonconstant, since \( r(z_k) = p(z_k) - q(z_k) = 0 \). By this logic, then \( r(z) \) has \( m +
+	1 \) zeros, which is impossible by 4.8. Thus, \( r \) cannot exist and therefore \( q \) is unique.   
+\end{solution}
+
+\begin{problem}
+	Suppose \( p \in \mathcal{P}(\mathbf{C}) \) has degree \( m \). Prove that \( p \) has \( m \) distinct
+	zeros if and only if \( p \) and its derivative \( p' \) have no zeros in common. 
+\end{problem} 
+
+\begin{solution}
+	Let \( p \) be represented as:
+	\[
+		p = a_0 + a_1x + \dots + a_m x^{m}
+	\]
+	Its derivative is then
+	\[
+		p' = a_1 + 2a_2x + \dots + m a_m x^{m - 1}
+	\]
+	And now suppose that at \( x^{*} \), \( p \) and \( p' \) have a common zero. Then this would imply:
+	\[
+		a_0 + a_1x^{*} + \dots + a_m (x^{*})^{m} = a_1 + 2a_2x + \dots + m a_m x^{m - 1}
+	\]
+	Comparing coefficients, it's obvious that \( a_m = 0 \), since the right hand side has no corresponding
+	\( x^{m} \) term. But, this then contradicts the assumption that \( p \) has degree \( m \), so such a
+	situation cannot happen. Thus, we are done.   
+\end{solution}
+
+\begin{problem}
+	Suppose \( m \) is a nonnegative integer and \( p \in \mathcal{P}_m (\mathbf{C}) \) is such that there
+	are distinct real numbers \( x_0, x_1, \dots x_m \) with \( p(x_k) \in \R \) for each \( k = 0, 1, \dots,
+	m\). Prove that all coefficients of \( p \) are real.  
+\end{problem}
+
+\begin{solution}
+	Suppose \( p \) has a complex coefficient, WLOG let that be \( a_1 \). Then, if we write \( p \) using
+	the basis \( 1, \dots, x^{m} \), we have:
+	\[
+		p = a_0 + a_1 x + \dots + a_m x^{m}
+	\]
+	but take any \( x_k \) and \( a_1 x_k \) cannot be real since \( a_1 \not \in \mathbf{R} \), hence all
+	the coefficients of \( p \) must be real. 
+\end{solution}
+
+\begin{problem}
+	Suppose \( p, q \in \mathcal{P}(\mathbf{C}) \) are nonconstant polynomials with no zeros in common. Let
+	\( m = \deg p  \) and \( n = \deg q \). Use linear algebra as outlined below in (a)-(c) to prove that
+	there exist \( r \in \mathcal{P}_{n - 1}(\mathbf{C}) \) and \( s \in \mathcal{P}_{m - 1}(\mathbf{C}) \)
+	such that 
+	\[
+		rp + s q = 1
+	\]
+	\begin{enumerate}[label=(\alph*)]
+		\item Define \( T : \mathcal{P}_{n - 1}(\mathbf{C}) \times P_{m - 1}(\mathbf{C}) \to \mathcal{P}_{m +
+			n - 1}(\mathbf{C}) \) by 
+			\[
+				T(r, s) = rp + s q
+			\]
+			Show that the linear map \( T \) is injective.
+
+			\begin{solution}
+				To show injectivity, we show that for every \( p, q \), the mapped polynomial \( T(r, s) \)
+				is unique. Suppose there exist \( r_1, s_1 \) and \( r_2, s_2 \) such that \( T(r_1, s_1) =
+				T(r_2, s_2) \). Written explicitly, this means we have 
+				\[
+					r_1 p + s_1 q = r_2p + s_2q \implies (r_1 - r_2) p + (s_1 - s_2) q = 0
+				\]
+				But since \( p, q \) are nonzero polynomials, the only way this difference can equal the zero
+				polynomial is if \( r_1 = r_2 \) and \( s_1 = s_2 \), hence a second polynomial doesn't
+				exist. Thus, \( T \) is injective.  
+			\end{solution}
+		\item Show that the linear map \( T \) is surjective. 
+
+			\begin{solution}
+				The map \( T(r, s) \) is linear in both slots: \( T(r_1 + r_2, s) = T(r_1, s) + T(r_2, s)
+				\), and likewise for the second slot. From the fundamental theorem of linear maps:
+				\[
+					\dim V = \dim \range T + \dim \nul T
+				\]
+				Since \( p, q \) are nonconstant, it's clear that the only such \( r, s \) that maps to zero
+				is \( r, s = 0 \) itself, so \( \dim \nul T = 0 \). Thus, \( \dim \range T = \dim V \), hence
+				the map is surjective. 
+			\end{solution}
+		\item Use (b) to conclude that there exist \( r \in \mathcal{P}_{n - 1}(\mathbf{C}) \) and \( s \in
+			P_{m - 1}(\mathbf{C}) \) such that \( rp + s q = 1 \).  
+
+			\begin{solution}
+				From parts (a) and (b) we conclude that \( T \) is bijective. Now, pick a polynomial \( f \in
+				\mathcal{P}_{m + n - 1}(\mathbf{C}) \), and let \( r_1, s_1 \) be polynomials in their
+				respective spaces such that \( T(r_1, s_1) = f \). Then, let \( r_2, s_2 \) be polynomials
+				such that \( T(r_2, s_2) = f + 1 \). Then, \( T(r_2, s_2) - T(r_1, s_1) = T(r_2 - r_1, s_2 -
+				s_1) = 1 \), as desired. 
+			\end{solution}
+	\end{enumerate}
+\end{problem}
+ 
+
+
+ 
+

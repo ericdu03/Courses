@@ -1,0 +1,167 @@
+\section{January 20}
+
+Last time, we talked about rotation, and how it can be visualized using a passive and active picture. Today,
+we will take a step back and formally define what rotation means, that doesn't involve any "contrived"
+notation like matrices and coordinates. Strictly speaking, rotation is the \textit{continuous} transformation 
+that preserves the dot product of two vectors. This should intuitively make sense, since the length, given
+by the square root of the inner product of a vector \( \mathbf{v} \) with itself:
+\[
+	|\mathbf{v}| = \sqrt{\mathbf{v} \cdot \mathbf{v}}
+\]
+does not change under rotation. We can then apply this to two vectors \( \mathbf{v} \) and \( \mathbf{w} \): 
+\[
+	\mathbf{v} \cdot \mathbf{w} = v^{1}w^{1} + v^2 w^2 + v^3w^3 = \begin{pmatrix} v^{1} & v^{2} & v^{3} \end{pmatrix}
+	\begin{pmatrix} w^{1} \\ w^2 \\ w^3 \end{pmatrix}
+\]
+You can also write this as:
+\[
+	\begin{pmatrix} v^{1} & v^{2} & v^{3} \end{pmatrix}
+	\begin{pmatrix} w^{1} \\ w^2 \\ w^3 \end{pmatrix} = 
+	\begin{pmatrix} v^{1} & v^{2} & v^{3} \end{pmatrix} \underbrace{\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\
+0 & 0 & 1 \end{pmatrix}}_\text{metric}
+	\begin{pmatrix} w^{1} \\ w^2 \\ w^3 \end{pmatrix} 
+\] 
+Initially, sandwiching this identity matrix between the row and column vector may seem redundant, but this is
+what we call the \textit{metric}, which is the object that \textit{defines} how the dot product acts on \(
+\R^3 \). The reason this is important is because the metric is not always the identity matrix. In Minkowski
+spacetime, for instance, if you have two 4-vectors \( \mathbf{v}, \mathbf{w} \), then their dot product is
+given by:
+\[
+	\mathbf{v} \cdot \mathbf{w} = -v^{0}w^{0} + v^{1}w^{1} + v^2 w^2 + v^{3}w^{3} = \begin{pmatrix} v^{0} &
+		v^{1} & v^2 & v^3 \end{pmatrix} 
+		\underbrace{\begin{pmatrix} -1 & 0& 0 & 0\\ 0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0\\ 0 &0
+			  & 0 & 1\end{pmatrix}}_{\text{Minkowski metric}} \begin{pmatrix} w^{0} \\ w^1 \\ w^2 \\w^3  \end{pmatrix}
+\]
+and here we see that the metric is not the identity! The reason for this is because in relativity, we enforce
+that the dot product is invariant under a Lorentz transformation, which forces us to pick a metric which
+satisfies this property. The metric in this case is called the Minkowski metric. 
+
+Now let's turn back to rotation. Using the notation we developed last lecture, rotation is written as \(
+\mathbf{v} \to \mathbf{v}' = \mathbf{R} \mathbf{v} \), and hence:
+\begin{align*}
+	\mathbf{v}' \cdot \mathbf{w}' &= \begin{pmatrix} v'^{1} & v'^{2} & v'^{3} \end{pmatrix}
+	\begin{pmatrix} 
+		1 & 0 & 0 \\
+		0 & 1 & 0 \\
+		0 & 0 & 1
+	\end{pmatrix} 
+	\begin{pmatrix} w'^{1} \\ w'^{2} \\ w'^{3} \end{pmatrix}\\
+								  &= \begin{pmatrix} v^{1} & v^2 & v^3 \end{pmatrix} \mathbf{R}^{\top} 
+								  \begin{pmatrix} 
+								  1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1
+							  \end{pmatrix} \mathbf{R} 
+							  \begin{pmatrix} w^{1} \\ w^2 \\ w^3 \end{pmatrix}
+\end{align*}
+Since we need the dot product to be preserved, we require that the intermediate matrices
+\( \mathbf{R}^{\top} \mathbf{I} \mathbf{R} \) to be the identity, since what remains is just the original 
+dot product \( \mathbf{v} \cdot \mathbf{w} \). In equations, this means:
+\[
+	\mathbf{R}^{\top} \mathbf{I} \mathbf{R} = \mathbf{I} \implies \mathbf{R}^{\top} \mathbf{R} = \mathbf{I}
+\]
+from linear algebra, this means that we require \( \mathbf{R}^{\top} = \mathbf{R}^{-1} \), meaning that the
+rotation matrix \( \mathbf{R} \) must be \textbf{orthogonal}. These matrices belong to a group called the
+\textit{orthogonal group}, written as \( O(3) \). 
+
+Thinking of rotational matrices in this way (as a transformation that preserves the length and inner product)
+allows us to show that rotation matrices belong to a more general class of matrices, namely orthogonal
+matrices belonging to \( O(3) \). However, not all matrices in \( O(3) \) are rotation matrices. Consider the
+parity matrix:
+\[
+	\mathbf{P} = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & -1 \end{pmatrix}
+\]
+when this matrix acts on a vector, all this vector does is "flip" the vector around:
+\[
+	\mathbf{P} \mathbf{v} = -\mathbf{v}
+\]
+the reason this isn't a rotation is because the parity transformation cannot be obtained by combining
+consecutive rotations. Using the passive picture, a parity transformation amounts to flipping all the
+coordinate axes:
+\begin{center}
+	\begin{tikzpicture}
+		\draw[-stealth] (-1, 0) -- (2, 0) node[right] {\( y \)};
+		\draw[-stealth] (0, -1) -- (0, 2) node[above] {\( z \)};
+		\draw[-stealth] (0.5, 0.5) -- (-1, -1) node[left] {\( x \)};
+
+		\draw[-stealth, green] (0, 0) -- (1, 0) node[above] {\( \mathbf{v} \)};
+		\draw[-stealth, red] (0, 0) -- (0, 1) node[left] {\( \mathbf{w} \)};
+		\draw[-stealth, blue] (0, 0) -- (-0.5, -0.5) node[left] {\( \mathbf{u} \)};
+
+		\draw[-stealth, thick] (3, 0) -- node[midway, above] {parity} (5, 0);
+
+		\draw[-stealth] (-1, 0) ++ (8,0) -- ++ (3, 0) node[right] {\( y \)};
+		\draw[-stealth] (0, -1) ++ (8, 0) -- ++(0, 3) node[above] {\( z \)};
+		\draw[-stealth] (0.5, 0.5) ++ (8, 0) -- ++ (-1.5, -1.5) node[left] {\( x \)};
+
+		\draw[-stealth, green] (0, 0) ++ (8, 0) -- ++ (-1, 0)  node[above] {\( \mathbf{v} \)};
+		\draw[-stealth, red] (0, 0) ++(8, 0) -- ++ (0, -1) node[left] {\( \mathbf{w} \)};
+		\draw[-stealth, blue] (0, 0) ++ (8, 0) -- ++ (0.5, 0.5) node[left] {\( \mathbf{u} \)};
+	\end{tikzpicture}
+\end{center}
+it can be shown that there's no way to combine a set of rotations to take you from the left to the right. Try
+this for yourself: use your right hand fingers and point them in the directions of \( \mathbf{u}, \mathbf{v}, \mathbf{w}
+\) on the left, and you'll find that there's no set of rotations you can make in 3D space to take you to the
+right. In order to make the image to the right, you'd need to use your \textit{left} hand, since it has
+opposite parity to your right. 
+
+We can also algebraically show that parity and rotation are different because they have different
+determinants. The determinant of the parity matrix \( \mathbf{P} \) is -1, but the determinant of a rotation
+matrix is 1. Since the determinant satisfies the property \( \det(AB) = \det(A) \det(B) \), it's impossible
+to construct a reflection from a series of rotation matrices.    
+
+\begin{remark}
+	This is only true in 3 dimensions, however. In two dimensions, parity can be equivalent to rotation: the
+	transformation \( \mathbf{v}  \to \mathbf{-v}\) can be thought of as a rotation by 180 degrees
+	counterclockwise. Algebraically, this is also true, since we see that the determinant of the parity
+	matrix in 2D:
+	\[
+		P_{\text{2D}} = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}
+	\]
+	has determinant 1, so it can be written as a combination of rotations (namely, a single rotation by 180
+	degrees).   
+\end{remark}
+
+Next, we'll try and write everything we've done up until now in terms of index notation. For one, this gives
+us practice with index notation, and it's also nice to write this out since index notation turns out to be
+very clean. The inner inner product of two vectors is given by:
+\[
+	\mathbf{v} \cdot \mathbf{w} = \delta_{ij}v^{i}w^{j}
+\]
+where \( \delta_{ij} \) is the Kronecker delta:
+\[
+	\delta_{ij} = \begin{cases}
+		1 & i = j \\ 
+		0 & i \neq j
+	\end{cases}
+\]
+Here the \( \delta_{ij} \) serves as the metric in 3D flat space. Since both indices are repeated, we must
+sum them over, and the Kronecker delta makes sure that we sum over each corresponding element:
+\[
+	\mathbf{v} \cdot \mathbf{w} = \delta_{ij} v^{i}w^{j} = v^{1} w^{1} + v^{2}w^{2} + v^{3}w^{3}
+\]
+If we want rotational matrices to preserve the dot product, we want that \( \mathbf{v}' \cdot \mathbf{w}' =
+\mathbf{v} \cdot \mathbf{w} \). In index notation, \( \mathbf{v}' \cdot \mathbf{w}' \) is:
+\[
+	\mathbf{v}' \cdot \mathbf{w}' = \delta_{ij} v'^{i} w'^{j} = \delta_{ij} (R^{i}_k v^{k}) (R^{i}_m w^{m}) 
+\]
+Notice our choice of indices here: we can't use \( R^{i}_k w^{k} \) for the second vector, since that would
+imply that it is summed together with \( R^{i}_k v^{k} \), but that's not true: the rotation happens for both
+vectors independently. Therefore, we must use a third index \( m \) to denote that. Put simply, indices which
+are summed over should not appear more than twice. Now we can leverage the power of index notation: since we
+can treat \( R^{i}_j \) as numbers, we can write:
+\[
+	\delta_{ij}(R^{i}_k v^{k}) (R^{i}_m w^{m}) = \delta_{ij} R^{i}_k R^{j}_m v^{k}w^{m}
+\]
+and we want this to be equal to \( \mathbf{v} \cdot \mathbf{w}	= \delta_{km} v^{k} w^{m} \) for any
+arbitrary vectors \( \mathbf{v} \) and \( \mathbf{w} \). Therefore, they must be equivalent if:
+\[
+	\delta_{ij}R^{i}_k R^{j}_m = \delta_{km}
+\]
+and this is exactly the orthogonal statement in index notation! It's essentially saying that taking the "dot
+product" of these two matrices (which mathematically, is equivalent to writing \( \mathbf{R}^{\top}
+\mathbf{R} \)) is equal to \( \delta_{km} \) which represents the identity \( \mathbf{I} \). 
+  
+ 
+ 
+  
+
+  

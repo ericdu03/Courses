@@ -1,0 +1,184 @@
+\section{January 25}
+Last lecture, we defined a dual vector \( v_i \equiv \delta_{ij}v^{j} \), and also derived that under
+rotation, it must transform inversely to how vectors transform:
+\[
+	v_i \to v_i' = (R^{-1})^{k}_i v_k
+\]
+we also showed that the requirement that \( R \) is orthogonal via \( \delta_{ij} R^{i}_k R^{j}_m =
+\delta_{km} \) implies that the inverse is the transpose:
+\[
+	(R^{-1})_{ij} = R_{ji} 
+\]
+One thing we neglected to show is that \( v_i \) indeed does transform in this way, 
+which we will now do. The proof just involves expanding out \( v_i' \):
+\[
+	v_i' = \delta_{ij} v'^{j} = \delta_{ij}R^{j}_k v^{k} = R_{ik}v^{k} = (R^{-1})_{ki} v^{k} = (R^{-1})^{k}_i
+	v_k
+\]
+In the last step, we used the fact that since the index \( k \) is being summed over, we can promote the lower
+index \( k \) to an upper index so long as we lower the corresponding upper index \( k \) on \( v^{k} \).
+It's also possible to mathematically show we can do this with the use of a delta function:
+\[
+	v^{k}w_k = v^{k}\delta_{kj} w^{j} = v_j w^{j} = v_k w^{k}
+\]
+
+\subsection{Example Dual Vectors}
+
+We've defined dual vectors, and now it would be nice to see some examples of dual vectors that we'll be
+commonly dealing with. One such example is the gradient operator. Given a scalar function \( f \), you can take its
+gradient:
+\[
+	\nabla f = \pdv{f}{x} \hat{\mathbf{x}} + \pdv{f}{y} \hat{\mathbf{y}} + \pdv{f}{z} \hat{\mathbf{z}}
+\]
+The reason we interpret it as a dual vector is as follows: what the gradient operator essentially allows us
+to do is to quantify a small change in \( f \), denoted by \( d f \), in terms of the gradient as follows:
+\[
+	d f = \nabla f \cdot \diff \mathbf{l}
+\]
+The quantity on the left is a scalar since \( f \) is a scalar function, and on the right we have the dot
+product of two vectors. Hence, \( \nabla f \) plays the role dual vector in this equation. More explicitly,
+we can write:
+\[
+	\nabla f \cdot \diff \mathbf{l} = \pdv{f}{x^{i}} dx^{i}
+\]
+here \( \pdv{f}{x^{i}} \) is the gradient, \( dx^{i} \) is the \( d\mathbf{l} \). Now, let's suppose we
+apply a rotation to our space. In doing so, we'll see that not only does \( d f \) remain a scalar quantity,
+but also that the gradient transforms inversely, just like a dual vector should. Under rotation, our vectors
+transform as:
+\[
+	x^{i} \to x'^{i} = R^{i}_j x^{j}, \quad dx^{i} \to dx'^{i} = R^{i}_j dx^{j}
+\]
+In the transformed coordinates:
+\begin{equation}
+	\label{4-df-equation}
+	d f= \pdv{f}{x'^{i}} dx'^{i} = \pdv{x^{k}}{x'^{i}} \pdv{f}{x^{k}} R^{i}_j dx^{j}
+\end{equation}
+where we use chain rule to expand \( \pdv{f}{x'^{i}} \) into known quantities. Since \( x'^{i} = R^{i}_j
+x^{j} \), then multiplying both sides on the left by \( R^{-1} \) will give you the inverse relation, and
+hence we have the following for \( x^{k} \):
+\[
+	x^{k} = (R^{-1})^{k}_m x'^{m}
+\]
+and with this relation, we can now take the partial derivative:
+\[
+	\pdv{x^{k}}{x'^{i}} = (R^{-1})^{k}_m \pdv{x'^{m}}{x'^{i}} = (R^{-1})^{k}_m \delta^{m}_{i} =
+	(R^{-1})^{k}_i
+\]
+plugging this back into \cref{4-df-equation} now gives:
+\[
+	d f = \pdv{x^{k}}{x'^{i}} \pdv{f}{x^{k}} (R^{i}_j dx^{j}) = {\textcolor{blue}{(R^{-1})^{k}_i
+	\pdv{f}{x^{k}}}} {\textcolor{green!60!black}{(R^{i}_j dx^{j})}}
+\]
+The terms on the right are color coded for clarity. Notice that the terms in blue is just the ordinary
+gradient in the initial reference frame, which now has a prefactor of \( (R^{-1})^{k}_i  \) in front due to
+the transformation. This is exactly how a dual vector should transform under rotation, and thus we have shown
+that the gradient is indeed a dual vector. It's also then possible to show, through further simplification,
+that \( d f \) remains unchanged:
+\begin{align*}
+	d f &= (R^{-1})^{k}_i R^{i}_j \pdv{f}{x^{k}} dx^{j} \\ 
+		&= \delta^{k}_j \pdv{f}{x^{k}} dx^{j} \\ 
+		&= \pdv{f}{x^{k}} dx^{k} 
+\end{align*}
+as desired. As a side note, we sometimes write \( \pdv{f}{x^{k}} \) as \( \partial_k f \) for short. 
+ 
+\subsection{Transformations of Dual Vectors}
+
+When we write down equations corresponding to physical laws (like \( \mathbf{F} = m \mathbf{a} \)), we need
+to make sure that these laws remain true under coordinate transform. Another way to phrase this is that we
+need both sides of the equation to transform in the same way under coordinate transforms. If this is
+satisfied, we say that both sides are \textit{covariant}.
+
+In lower division classes, one thing we've encountered is that we can write force as the gradient of a
+potential:
+\[
+	\mathbf{F} = - \nabla U
+\]
+Up until this point, we've understood both sides to be vectors and abstracted away the rest. Looking deeper
+though, we've just saw how the gradient is as a dual vector, so in index notation \( \mathbf{F} \) is
+actually a dual vector:
+\[
+	F_i = -\partial_i U
+\]
+This may seem strange at first, but treating \( \mathbf{F} \) as a dual vector is actually the "right" way to see
+force. Recall that the work done on an object is given by:
+\[
+	dW = \mathbf{F} \cdot d \mathbf{l}
+\]
+We know that work is a scalar, and hence the two quantities on the right must be the dot product of a dual
+and a vector. \( \mathbf{l} \) is just a displacement so it's a vector, and thus \( \mathbf{F} \) must be a dual
+vector. In index notation for completeness:
+\[
+	dW = \delta_{ij} F^{i}dx^{j} = F_j dx^{j}
+\]
+So why make this distinction? After all, all the physics we've seen up to this point have worked without
+caring whether \( \mathbf{F} \) is a vector or dual vector. The real reason behind this is because we've been
+working in 3d space, where the distinction between a vector and its dual (given by the metric) is essentially
+the identity. In systems where we deal with more complex metrics the distinction is far more clear. In
+addition to working only in 3D space, we've almost never had to perform a coordinate transform in any of the
+systems we've looked at, so the distinction that arises between vectors and dual vectors under
+transformations is completely invisible to us.  
+
+\subsection{Tensors} 
+
+Just like how dual vectors are thought of as linear maps that take in a vector and spits out a scalar, a
+vector can also be thought of as an object that takes in a \textit{dual vector} and spits out a scalar. In
+other words, we can also view vectors as linear maps! This notion of how many vectors/dual vectors an 
+object takes in and spits out a scalar can then be generalized, and this is where we arrive at the notion of a tensor.   
+
+\begin{definition}[Tensor]
+	A tensor of rank \( (k, m) \) is a multilinear mapping that accepts \( k \) dual vectors and \( m \)
+	vectors, and yields a scalar. In index notation, a tensor \( T \) is written as:
+	\[
+		T^{i_1, i_2, \dots, i_k}_{j_1, j_2, \dots, j_m}
+	\]
+\end{definition}
+In the above definition, each upper index can be thought of as a "vector index", and likewise the lower
+indices can be thought of as a "dual vector index". Multiplying \( T \) with \( k \) dual vectors then gets
+rid of all the upper indices, and multiplying \( T \) with \( m \) vectors gets rid of all the lower indices.
+Combining these two together, we get a scalar. 
+
+Below we also define how transformations act on tensors:
+\begin{definition}[Tensor Transformation]
+	Under a transformation \( R^{i}_j \), a tensor \( T^{i_1, \dots, i_k}_{j_1, \dots, j_m} \) transforms as:
+	\[
+		T'^{i_1, \dots, i_k}_{j_1, \dots, j_m} = R^{i_1}_{n_1} R^{i_2}_{n_2} \dots R^{i_k}_{n_k} T^{n_1,
+		\dots, n_k}_{l_1, \dots, l_m} (R^{-1})^{l_1}_{j_1}(R^{-1})^{l_2}_{j_2} \dots (R^{-1})^{l_m}_{j_m}
+	\]
+\end{definition}
+The logic here is that since each upper index transforms as a vector, then we multiply by \( R \), and each
+lower index transforms as a dual vector, so we multiply by \( R^{-1} \). As an example, we can now think of
+more abstract objects like the metric \( \delta_{ij} \) that defines our dot product as a (0, 2) tensor, 
+since it takes in two vectors and returns a scalar. 
+
+That being said, not all objects with indices are tensors! In particular, \( R^{i}_j \)	is not really a
+tensor in the strict sense, instead it's an object that defines how a tensor \( T \) transforms. Another way
+to put it is that \( R \) is the tensor, and \( R^{i}_j \) are the entries (and hence not tensors
+themselves).\footnote{Though, it is possible to think of scalars as (0, 0) tensors, but it's not very
+useful.} 
+
+\subsection{Levi-Civita Symbol}
+The Levi-Civita symbol is also another object with indices that isn't strictly a tensor. It's defined as
+follows:
+\begin{definition}[Levi-Civita Symbol]
+	The Levi-Civita symbol \( \epsilon_{ijk} \) is defined as:
+	\[
+		\epsilon_{ijk} = \begin{cases}
+			1 & \text{if \( i, j, k \) is a cyclic permutation}\\
+			-1 & \text{otherwise}
+		\end{cases}
+	\]
+\end{definition}
+Here, by cyclic we mean \( (i, j, k) = (1, 2, 3) = (3, 1, 2) = (2, 3, 1) \), where the other two permutations
+can be generated from any one permutation by repeatedly moving the last index to the front. One useful
+property of \( \epsilon_{ijk} \) is that it is what's called \textbf{totally antisymemtric} in its indices.
+This means that if we "swap" any two indices, the sign of the Levi-Civita symbol flips:
+\[
+	\epsilon_{ijk} = -\epsilon_{jik} = -\epsilon_{jki} = - \epsilon_{ikj}
+\]
+The reason we introduce the Levi-Civita symbol is so that we can now express matrix determinants using index
+notation:
+\[
+	\epsilon_{ijk} M^{i}_a M^{j}_b M^{k}_c = \epsilon_{abc} \det(M)
+\]
+
+    

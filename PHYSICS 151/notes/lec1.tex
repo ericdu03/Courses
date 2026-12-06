@@ -1,0 +1,104 @@
+\section{August 29}
+
+Today's lecture will consist solely of introduction to the subject. To begin, quantum field theory can be
+summarized as a "calculus" for describing problems with many fluctuating and interacting degrees of freedom.
+QFT introduces the concept of renormalization, which originally was needed in fields like high energy physics
+and classical statistical mechanics to describe certain effects we couldn't explain. 
+
+However, as the field of QFT developed further, we soon realized that QFT can be used for a much larger
+variety of applications, even ones which aren't quantum-related or even have fields associated with them. In
+essence, what we're trying to say here is that the term "quantum field theory" is really a misnomer -- the
+theory we develop in this class is so widely applicable to so many fields that saying it is strictly 
+\textit{quantum} and a \textit{field theory} is doing it a disservice. 
+
+\subsection{Crystal Growth}
+
+To illustrate this fact, we will start with a small detour. We don't have the mathematical machinery to
+develop the full theory yet; for now we will just use this as an example showing the wide application of QFT.
+When we grow crystals in the lab, we often model this as an initially flat surface, with crystals landing
+from above following some distribution \( \eta(x) \). We then partition the surface into small cells of width
+\( a \), and we restrict particles to fit inside one of these "bins".  
+\begin{center}
+	\begin{tikzpicture}
+		\draw (0, 0) -- (5, 0) node[right] {\( x \)};
+		\foreach \x in {0, 0.5, 1, ..., 5} {
+			\draw (\x, -0.05) -- (\x, 0.05); 
+		};
+		\draw[blue!40!white, stealth-stealth] (0, -0.3) -- node[midway, below] {\( a \)} (0.5, -0.3);
+		\foreach \x in {0, 3, 4} {
+			\draw (\x, 3) rectangle (\x + 0.5, 2.5);
+			\draw[red!80!white, -stealth] (\x + 0.25, 2) -- (\x + 0.25, 1);
+		};
+		\node at (-0.75, 2.75) {\( \eta(x) \)};	
+	\end{tikzpicture}
+\end{center}
+
+Now, we can introduce some dynamics into the system: suppose we enforce the rule that particles stick to the
+nearest face as they come down, like in the figure below:
+
+\begin{center}
+	\begin{tikzpicture}
+		\draw (0, 0) rectangle (1, 1);
+		\draw (0, 1) rectangle (1, 2);
+		\draw (1, 3) rectangle (2, 4);
+		\draw[red!80!white, -stealth] (1.5, 2.5) -- (1.5, 1.5);
+
+		\draw [-stealth] (4, 2) -- (6, 2);
+
+		\draw (8, 0) rectangle (9, 1);
+		\draw (8, 1) rectangle (9, 2);
+		\draw (9, 1) rectangle (10, 2);
+	\end{tikzpicture}
+\end{center}
+With the dynamics defined, we can now ask the question: after some time \( t \), what does the surface of the
+crystal \( h(x, t) \) look like? As it turns out, we can use principles we learn in QFT to help us uncover patterns in this
+problem, and ultimately allow us to come up with a differential equation for \( h(x, t) \). We won't delve
+into more detail than this for now, since we don't have the mathematical machinery set up yet. 
+However, note that there was \textit{nothing} quantum about this process, yet we still apply QFT nonetheless!
+
+\subsection{Relativistic QM}
+Now, let's get back to QFT. In this course, we will simplify our equations by letting constants like
+\( \hbar = 1 \). We are all familiar with the non-relativistic dispersion relation for quantum mechanics:
+\[
+	i\hbar \pdv{\psi}{t} = \hat{H} \psi
+\]
+This is contrasted by the relativistic dispersion relation, which reads:
+\[
+	E^2 - p^2 - m^2 = 0
+\]
+where \( E = i \pdv{t} \) and \( p = -i \pdv{x} \), our energy and momentum operators we know from
+introductory quantum mechanics. Just like our crystal growth example, where choosing dynamics changes the
+properties of the system, changing the physics to the relativistic dispersion relation also leads to some
+very strange (but interesting) physics! One such example is the Klein paradox, which consumed much of
+physicists' time in the 1930s.
+
+Suppose you have the standard step potential:
+\begin{center}
+	\begin{tikzpicture}
+		\draw (0, 0) -- (3, 0) -- node[midway, right] {\( V_0 \)} (3, 1) -- (6, 1);
+	\end{tikzpicture}
+\end{center}
+In non-relativistic theory, we know that there are essentially two cases we need to consider: for \( E > V_0
+\), an incoming wave from the left continues to travel past the barrier, with different phases to reflect the
+change in potential; for \( E < V_0 \), we get a reflection and a decay. In relativistic physics, there are
+\textit{three} cases we need to consider:
+\begin{itemize}
+	\item For \( E > V_0 + m \), the particles fly through as normal, just like in the \( E > V_0 \) case
+		in the non-relativistic case.
+	\item For \( V_0 - m < E < V_0 + m \), the same reflection and decay happens as in non-relativistic
+		theory
+	\item For \( E < V_0 - m \) we get that the amplitude of the wave \textit{grows} inside the barrier, and
+		the wave travels to infinity! 
+\end{itemize}
+
+This last case is not only counter-intuitive, but is also simply nonsensical, since this implies that
+potential barriers can't stop low energy particles. As it turns out, the solution is to introduce a
+phenomenon of \textit{pair production}: when the wave collides with the barrier, it produces a corresponding
+antiparticle that annihilates the original particle, stopping it from travelling off to infinity. 
+We will revisit this system in a later lecture, but for now the key takeaway is to notice that in QFT, we are
+almost never going to be dealing with a single particle anymore -- systems will almost always be
+multi-particle and complex, as we can see with this pair production example. 
+
+
+
+

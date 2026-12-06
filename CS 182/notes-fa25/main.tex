@@ -1,0 +1,26 @@
+\documentclass[10pt]{article}
+\usepackage{physics-patch}
+\usepackage[libertine, narrowmargins, tcbtheorems]{../../preamble}
+\urlstyle{same}
+
+\newcommand{\classcode}{CS 182}
+\newcommand{\classname}{Deep Neural Networks}
+\renewcommand{\maketitle}{%
+\hrule height4pt
+\large{Eric Du \hfill \classcode}
+\newline
+\large{Lecture Notes} \Large{\hfill \classname \hfill} \large{\today}
+\hrule height4pt \vskip .7em
+\small{Header styling inspired by the Berkeley EECS Department: \url{https://eecs.berkeley.edu/}}
+\normalsize
+}
+\linespread{1.2}
+\begin{document}
+	\maketitle
+	\counterwithin{equation}{section}
+	\input{intro.tex}
+	\input{lec1.tex}
+	\input{lec2.tex}
+	\input{lec3.tex}
+	\input{lec4.tex}
+\end{document}

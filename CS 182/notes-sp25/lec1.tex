@@ -1,0 +1,100 @@
+\section{January 27}
+Today, we will start by making the distinction between machine learning and deep learning. Then, we will
+review machine learning and neural nets, so that we are prepared for subsequent lectures. 
+
+\subsection{Classic ML Perspective} 
+ML is usually split into two different classes: supervised and unsupervised. Supervised learning involves
+labelled data \( (x, y) \), where \( x \) is the input (covariant) and \( y \) is the output (label). In
+unsupervised learning, we don't have these labels. 
+
+Within supervised learning, there were two different kinds of problems: regression style (where \( y \)'s are
+real numbers), and classification style problems, where \( y \)'s are generally integers. You can also split
+the latter into binary and multi-class classification, where the distinction lies in the number of values \(
+y \) can take on. Unsupervised learning can be split into three types of problems: PCA style, clustering 
+style, and density estimation. The first two are generally taught in 189, and the third one involves 
+guessing what the distribution from which the \( x \)'s were sampled from.      
+
+For the most part though, you always had the perspective that each problem had one target model/solution that
+was designed to solve that problem. In other words, the model that is generated is, in a sense,
+\textit{unique} to that particular model. The only exception is the dimensionality reduction (PCA style),
+where you can train a classifier and have it possibly classify different problems.
+
+\subsection{DL Perspective}
+
+In the deep learning framework, classification style problems more or less translate over exactly: you still
+have the regression and classification style problems. There is one more important category that emerges in
+deep learning though: we'll call it "localized labelling/annotation". Problems like this aim to take the
+pixels of an image, and try to identify what part of an entity that pixel belongs to. It's somewhat like
+classification, but different enough to deserve its own category.    
+
+However, there is no analogue for unsupervised learning in the DL perspective. Instead, we have an entirely
+new type of problem called \textit{learned embeddings}. The idea is that given data, you want to train a
+model to transform this data into vectors using some embedding, similar to the PCA-type problem we saw
+earlier. The other big category that we see in deep learning is \textit{generative models} -- things like
+generating images (diffusion models), GPT, things like that. 
+
+Despite all these differences, the most notable difference between ML and DL is the lack of a "one problem,
+one model" paradigm, but instead a class of \textit{foundation models}. These are models that are pre-trained
+to solve a wide class of problems, which are then fine-tuned to solve the problem at hand.
+
+\subsection{ML Review}
+The dominant paradigm that you've seen in all your ML classes has been the \textit{optimization-centric}
+view. In the case of supervised learning, you again have data \( x, y \), and a model \( f_{\theta}(x) \),
+where \( \theta \) denotes the parameters of the model. The goal in these problems is to find the
+configuration of parameters \( \theta \) that best models the data. To do this, we generally use the
+empirical risk minimization perspective (ERM), which involves defining a loss function:
+\begin{equation}
+	\label{1-optimal-theta}
+	\hat{\theta} = \argmin_{\theta} \left(\frac{1}{n}\sum_{i = 1}^{n} \mathcal{L}(y_i, f_{\theta}(x_i))\right)
+\end{equation}
+But note that finding the optimal \( \theta \) is not our goal: we don't want to perform well on the data
+provided, but we want to find the model that best \textit{predicts} future data. How do we quantify this
+goal mathematically? To do this, we need to begin with an assumption about how the data is sampled -- we have
+to do this in order to even begin talking about the data. Classically, we assume that \( x, y \) come from
+some probability distribution \( P(x, y) \). With this assumption, we can now talk about our goal, which
+could be to find that \( \theta \) that optimizes the expectation:
+\begin{equation}
+	\label{1-optimal-theta-expectation}
+	\hat{\theta} = \argmin_{\theta} \E\left[ \mathcal{L}(y, f_{\theta}(x)) \right]
+\end{equation}
+The actual form that we use here doesn't matter too much -- the key takeaway from this example is to realize
+that the actual goal we have in these learning problems is not to find the optimal \( \theta \) as in
+\cref{1-optimal-theta}, but instead to optimize \( \theta \) toward \cref{1-optimal-theta-expectation}.
+This is fine and all, but one complication that arises is that we don't actually know for certain that \( x,y
+\) are sampled from \( P(X, Y) \): this is just an assumption we made so that we may write out our ML goal
+mathematically. How do we reconcile this? The solution is to hold out a test data set, which we then use to
+evaluate the model.  
+
+The other complication that sometimes arises is the case where the loss function doesn't work with the
+optimizer. This is the reason why gradient descent doesn't work well on classification problems for instance,
+since the result of the loss doesn't change gradually over time like you would want with gradient descent
+problems. The solution that we've been taught to do is to just pick a nice \( \mathcal{L} \) that you
+\textit{can} work with.    
+
+\begin{aside}
+	Up until now, you were taught that with certain types of problems, there is one "canonical" loss
+	function that you should choose. You were told that regression should be solved with squared loss,
+	multi-class classification should be solved with cross-entropy loss, and other examples. However, this is
+	not technically true! In fact, solving classification problems with squared loss is perfectly fine, and
+	is sometimes preferred practically speaking because sometimes, encoding something as complex as the
+	cross-entropy loss introduces performance drawbacks that actually cause the model to train slower than
+	other loss functions. Thus, in practice we usually choose the loss function that maximized
+	\textit{practical performance}, not \textit{theoretical performance}.
+\end{aside}
+ 
+Finally, in ML, you likely encountered the problem where we've found \( \hat{\theta} \), but it doesn't
+predict very well, to which our solution was to introduce a penalty term \( \lambda \) that served as a
+"regularizer" to ensure that \( \hat{\theta} \) doesn't fit to the data \textit{too} well. This \( \lambda \)
+is an example of a hyperparameter -- a value chosen by us that we can fine-tune. By contrast, in deep
+learning, there are sometimes far too many hyperparameters for us to employ this approach, and it is one
+extremely fundamental difference between ML and DL. 
+
+How are the \( \lambda \)'s chosen in deep learning? First, we try to find some scalings that couple together
+a set of hyperparameters -- this helps us reduce our search space by "bunching" some hyperparameters
+together. If this doesn't work, you try to find some "default", reliable settings: this leverages the fact
+that in DL, most models are relatively robust to hyperparameter changes, so there is in some sense a
+canonical value for some hyperparameters. Finally, if all fails, guessing and checking is the only way we
+have left.   
+ 
+  
+ 

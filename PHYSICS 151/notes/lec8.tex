@@ -1,0 +1,127 @@
+\section{September 19}
+
+\subsection{Propagators in QFT}
+Last time, we left off with the representation of the partition function:
+\[
+	\mathcal{Z} = \int D\phi(x) e^{i S}
+\]
+In this expression, \( \phi(x) \) is really \( \phi(x^{\mu}) \), and \( x^{c\mu} \) is a four-vector with the
+first index representing time. \( S \) here is the action: 
+\[
+	S = \int d^{4}x \left\{ \frac{1}{2}(\partial \phi)^2 - \frac{1}{2} m^2 \phi^2 - \frac{g}{3!} \phi^3 -
+	\frac{\lambda}{4!} \phi^{4} + J \phi \right\}
+\]
+We also covered last time that \( (\partial \phi)^2 = \eta^{\mu \nu} \partial_\mu \phi \partial_\nu \phi \), and \( (\dot
+\phi)^2 = \partial_i \phi \partial_i \phi \). Often we call the first two terms the "free parts" of the
+action since they are associated with the free particle, and the remaining parts are called the
+self-interaction terms. For now we will consider the free action, but we will revisit these higher order
+terms later, in particular the \( \lambda \phi^{4} \) term. As we will also eventually show, adding further
+terms to this action doesn't change the physics that much, and so these are actually the only terms we need
+to consider. For now, we will only consider the "free action", which consists only of the first two terms and
+the \( J \phi \) term (recall that the \( J \) is what we use to probe the physics). 
+
+\begin{remark}
+	It's worth noting that the action \( S \) should be a real, scalar and dimensionless quantity. The
+	dimensionlessness of \( S \) comes from the fact that it's in the exponent \( e^{iS} \); it should be
+	scalar since the action comprises of potential and energy terms; and finally it should be real since
+	complex actions usually introduce problems with energy conservation.    
+\end{remark}
+
+We will now consider a similar case to what we've been doing for the past two weeks, by considering the
+transition probability that after some time \( T \), our particle starts in some vacuum state \( \ket{0} \)
+and returns to the same state. That is, we want:
+\[
+	\mel{0}{e^{-i H T}}{0} = \mathcal{Z}(J(x^{\mu}))
+\]
+At this point, it is useful to discuss a bit about the vaccuum state we want to calculate, \( \ket{0} \).
+Here, as Zee points out, \( \ket{0} \) is usually the ground state.  
+
+\begin{remark}
+	While the vacuum-vacuum transition may seem a bit contrived, it actually has many uses, in particle
+	physics for instance. Oftentimes, we assume that particles exist in some initial state \( \ket{0} \)
+	prepared at the big bang, and after an infinite amount of time they return to this \( \ket{0} \) state.
+	Then, using this framework we then use the transition probability \( \mel{0}{e^{-iH T}}{0} \), embedding
+	our system into \( H \) and calculating the transition probability. 
+
+	It should also be noted that we \textit{can} consider more general states, using a generalized framework
+	called the Schwinger-Keldysh formulation. However, this formulation is far more mathematically complex
+	than what we are prepared for, so we won't go into too much detail here (maybe we will revisit this as a
+	special topic).
+\end{remark}
+To calculate \( \mathcal{Z} \), we should first revisit the Gaussian identity we derived: 
+\begin{equation}
+	\label{7-gaussian-discrete}
+	\int \dots \int dq_1, \dots, dq_n \exp\left(\frac{i}{2} \sum_{i, j} q_i A^{ij} q_j + q_i J^{i} q_i\right) = \left(
+	\frac{(2 \pi i)^{N}}{\det A} \right)^{1 / 2} e^{- \frac{i}{2} J A^{-1} J}
+\end{equation}
+The \( \mathcal{Z} \) we have is:
+\[
+	\mathcal{Z} = \int D \phi(x) e^{i S}
+\]
+so we want \( S \) in a quadratic form so that we may use \cref{7-gaussian-discrete}. As of right now, our
+action is:
+\[
+	S = \int d^{4}x \left\{ -\frac{1}{2}(\partial \phi)^2 - \frac{1}{2} m^2 \phi^2 + J \phi  \right\}
+\]
+which isn't in the form we want. But we can integrate by parts (for now pretend that this is okay):
+\[
+	S = \int d^{4}x \left\{ -\frac{1}{2} \phi \partial_{\mu} \partial^{\mu} \phi - \frac{1}{2} m^2\phi^2 + J \phi \right\}
+\]
+Now, you can see that the equivalent of \( A \) is now the operator \( \partial^2 + m^2 \). So now, to use
+\cref{7-gaussian-discrete}, the only thing we need is to figure out what \( A^{-1} \) is. The defining
+equation for the inverse is \( A_{ij}A^{-1}_{jk} = \delta_{ik} \), so in the continuous limit this becomes:
+\[
+	-(\partial^2 + m^2) D(x - y) = \delta^{(4)}(x - y)
+\]
+\( D \) is the continuum analogue of the inverse \( A^{-1} \). It is called the propagator, we will come
+back in a bit to learn how to actually solve for \( D \). For now though, let's insert this into \(
+\mathcal{Z} \):
+\[
+	\mathcal{Z} = \int D \phi(x) \exp\left(i \int d^{4}x \left[ -\frac{1}{2} \phi (\partial^2 + m^2)\phi + J \phi
+	\right]\right) = \mathcal{C} \exp\left(-\frac{i}{2} \int \int d^{4}x d^{4}y J(x) D(x - y) J(y)\right) \equiv \mathcal{C} e^{iW(J)}
+\]
+we will explain what \( W \) is later. The constant \( C \) is a constant that is not dependent on \( J \),
+and will often be of no interest to us. 
+ 
+\subsection{Solving the Propagator}
+To solve for the form of \( D \), it's easier if we perform a Fourier transform. We do this because the
+spatial derivative \( \partial_x^2 = -p^2 \), which is easier to deal with. The Fourier transform of a Dirac
+delta is 1, so the equation is:
+\[
+	(p^2 - m^2) D(p) = 1 
+\]
+Solving for \( D  \) is now easy:
+\[
+	D = \frac{1}{p^2 - m^2}
+\]
+And now we Fourier transform this back into spatial coordinates: 
+\[
+	D(x - y) = \int \frac{d^{4}p}{\left( 2\pi \right)^{4}}\frac{e^{ik (x - y)}}{p^2 - m^2}
+\]
+This integral isn't well defined for all values of \( p \) though, since \( p^2 = m^2 \) gives us problems.
+However, we can fix this by replacing \( m^2 \to m^2 - i \epsilon \), and eventually impose the limit \(
+\epsilon \to 0 \). So, the proper solution to \( D \) is:
+\[
+	D(x - y) = \int \frac{d^{4}p}{(2\pi)^{4}} \frac{e^{ik (x - y)}}{p^2 - m^2 + i \epsilon}
+\]
+Geometrically, you can think of this as moving the poles a distance \( \epsilon \) above and below the real
+axis, so that we can integrate over all real \( p \) without reaching a divide by zero error. However, there
+are four different choices for how we circumvent the poles -- only one of these will give us a meaningful
+contribution for our purposes, which is the approach which goes below the first pole and above the second:
+
+% insert tikz here
+
+\begin{aside}
+	As an aside, the other ways (both above, both below, and above the first below the second) are useful in the
+	Schwinger-Keldysh formulation. There, they are called the \( D_{++}, D_{--}, D_{-+}, D_{--} \) propagators,
+	and they have their own names.   
+\end{aside}
+Now that we know this is solvable, we can return to our original problem. We can now choose \( J(x) \)
+however we like, to probe the system and mathematically back out fundamental properties of the field. One
+such example is the Yukawa force, which we will see next time. In particular, we will derive that when we let
+\( J \) comprise of two particles:
+\[
+	J(x) = J_1(x) + J_2(x); J_1(x) = \delta^{(3)}(x - x_a), J_2(x) = \delta^{(3)}(x - x_b)
+\]
+then we will find that this results in an attractive force. We'll save the details for next time though.   
+ 

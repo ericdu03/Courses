@@ -1,0 +1,108 @@
+\section{February 1} 
+
+Last lecture, we covered the divergence theorem:
+\[
+	\oint \mathbf{A} \cdot \diff \mathbf{a} = \nabla \cdot \mathbf{A}
+\]
+and introduced the infinitesimal volume:
+\[
+	d \boldsymbol{\ell} = f \diff u \hat{\mathbf{u}} + g \diff v \hat{\mathbf{v}} + h \diff w \hat{\mathbf{w}}
+\]
+and also computed the flux in the \( \hat{\mathbf{u}} \) direction:
+\[
+	\pdv{u} ( A_u g \diff v \ h \diff w) \diff u = (\nabla \cdot \mathbf{A})_u \diff \tau = (\nabla \cdot
+	\mathbf{A})_u fgh \diff u \diff v \diff w 
+\]
+matching terms on the left and right, we find:
+\[
+	(\nabla \cdot \mathbf{A})_u = \frac{1}{fgh} \pdv{u} (A_u gh)
+\]
+now, we can use this to generalize the \( v \) and \( w  \) directions as well:
+\begin{equation}
+	\label{div-eq}
+	\nabla \cdot \mathbf{A} = \frac{1}{fgh}\left[ \partial_u (gh A_u) + \partial_v (fh A_v) + \partial_w (fg
+	A_u) \right]
+\end{equation}
+As an example, the divergence in spherical coordinates are written as:
+\begin{align*}
+	\nabla \cdot \mathbf{A} &= \frac{1}{r^2 \sin \theta} \left[ \partial_r (A_r r^2 \sin \theta) +
+	\partial_\theta (A_\theta r \sin \theta) + \partial_\phi (A_\phi r) \right] \\ 
+	&= \frac{1}{r^2} \partial_r (r^2 A_r) + \frac{1}{r \sin \theta} \partial_\theta (A_\theta \sin \theta) +
+	\frac{1}{r \sin \theta } \partial_\phi A_\phi 
+\end{align*}
+
+\subsubsection{Curl}
+The curl, like the divergence, is defined via the Stokes' theorem:
+\begin{theorem}[Stokes' Theorem]
+	Given a vector field \( \mathbf{A} \), Stokes' theorem is written as:
+	\[
+		\oint_{\partial C} \mathbf{A} \cdot \diff \boldsymbol{\ell} = \int_S (\nabla \times \mathbf{A})_z \diff x
+		\diff y 
+	\]
+\end{theorem}
+In other words, the line integral of \( \mathbf{A} \) along a curve \( C \) is equal to the surface integral
+of the curl along the surface defined by the curve \( C \). In Cartesian coordinates, the curl is expressed
+as:\footnote{We won't worry too much about how we derive this equation, and take it as fact for now.} 
+\begin{equation}
+	\label{curl-motivation}
+	\pdv{y} (A_x \diff x) \diff y + \pdv{x} (A_y \diff y) \diff x = (\nabla \times \mathbf{A})_z \diff x \diff
+	y 
+\end{equation}
+then, since \( dx \) and \( dy \) are independent of each other we can "cancel them out" and get:
+\[
+	(\nabla \times \mathbf{A})_z = \partial_x A_y - \partial_y A_z
+\]
+We can use \cref{curl-motivation} to also motivate what the curvilinear coordinate version of this should be:
+\[
+	\pdv{u} \left( A_v \cdot g \diff v \right) \diff u + \pdv{v} \left( A_u \cdot f \diff u \right) \diff v =
+	\oint \mathbf{A} \cdot \diff \boldsymbol{\ell} = (\nabla \times \mathbf{A})_w fg \diff u \diff v
+\]
+from here, we can "cancel out" \( du \) and \( dv \) since \( u \) and \( v \) are considered independent,
+and therefore we arrive at the curvilinear form:
+\[
+	(\nabla \times \mathbf{A})_w = \frac{1}{fg} \left[ \pdv{u} (A_v g) - \pdv{v} (A_u f) \right]
+\]
+
+
+\subsection{Helmholtz Theorem}
+Now, we shift our attention towards Helmholtz theorem. It's stated as follows:
+
+\begin{theorem}[Helmholtz Theorem]
+	Any sufficiently smooth, rapidly decaying vector field can be uniquely decomposed into a curl-less and
+	divergence-less vector field. Formally, this means that for a vector field \( \mathbf{F} \), we can
+	write:
+	\[
+		\mathbf{F} = -\nabla V + \nabla \times \mathbf{A}
+	\]
+	where \( V \) is a scalar function and \( \mathbf{A} \) is a vector field.
+\end{theorem}
+
+Note that \( V \) and \( \mathbf{A} \) have no restrictions, since the curl of a gradient and the divergence
+of a curl are both zero. In a sense, this theorem should also make sense from the perspective of degrees of
+freedom. Curl-less fields can either diverge or converge at a point, so they're only confined to move toward
+or away from a point. Therefore, there's only one degree of freedom. Similarly, fields that curl around have
+two degrees of freedom, since the notion of curl is a circular, and therefore two-dimensional motion around a
+point. Therefore, combining the two gives us the standard three degrees of freedom used to describe \(
+\mathbf{F} \). 
+
+In Cartesian coordinates, there's also a very nice way to express \( V \) and \( \mathbf{A} \):
+\begin{align*}
+	V(\mathbf{r}) &= - \frac{1}{4\pi} \int_{\R^3} \frac{\nabla' \cdot \mathbf{F}(\mathbf{r}')}{\rcurs} \diff
+	\tau\\ 
+	\mathbf{A}(\mathbf{r}) = \frac{1}{4\pi} \int_{\R^3} \frac{\nabla' \times
+	\mathbf{F}(\mathbf{r})}{\rcurs}\diff \tau 
+\end{align*}
+Here, the \( \nabla' \) refers to taking derivatives with respect to the primed coordinates \( \mathbf{r}' \). 
+Note that the Helmholtz theorem also has a condition that \( \mathbf{F} \) must
+decay sufficiently fast: in particular, we require that \( \mathbf{F} \) decays faster than \( 1 /r  \),
+which will be the case for almost all vector fields we encounter. 
+
+This also implies a somewhat deep statement about the construction of \( \mathbf{F} \), which will be useful
+for our study of electrostatics. It means that to construct a vector field like \( \mathbf{F} \), we only
+need to know three things: the divergence \( \nabla \cdot \mathbf{F} \), the curl \( \nabla \times \mathbf{F} \), 
+and some boundary conditions specific to the problem. With those defined, the Helmholtz theorem says that
+\( \mathbf{F} \) is also defined.    
+ 
+ 
+
+

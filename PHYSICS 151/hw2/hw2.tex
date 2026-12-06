@@ -1,0 +1,44 @@
+\documentclass[10pt]{article}
+\usepackage{../../local}
+\urlstyle{same}
+
+\newcommand{\classcode}{Physics 151}
+\newcommand{\classname}{Introduction to Quantum Field Theory}
+\renewcommand{\maketitle}{%
+\hrule height4pt
+\large{Eric Du \hfill \classcode}
+\newline
+\large{HW 2} \Large{\hfill \classname \hfill} \large{\today}
+\hrule height4pt \vskip .7em
+\small{Header styling inspired by the Berkeley EECS Department: \url{https://eecs.berkeley.edu/}}
+\normalsize
+}
+\linespread{1.2}
+\begin{document}
+	\maketitle
+	\section*{Problem 1}
+	Verify that \( D(x) \) decays exponentially for spacelike separation.
+
+	\pagebreak
+	\section*{Problem 2}
+	Work out the propagator \( D(x) \) for a free field theory in \( (1 + 1) \)-dimensional spacetime and
+	study the large \( x^{1} \) behavior for \( x^{0} = 0 \). 
+
+	\pagebreak
+	\section*{Problem 3}
+	Show that the advanced propagator defined by
+	\[
+		D_\text{adv}(x - y) = \int \frac{d^{4}k}{(2\pi)^{4}} \frac{e^{ik (x - y)}}{k^2 - m^2 - i \sgn(k_0)
+		\epsilon}
+	\]
+	(where sign function is defined by \( \sgn(k_0) = +1 \) if \( k_0 = 0 \) and \( \sgn(k_0) = -1 \) if \(
+	k_0 < 0 \)) is nonzero only if \( x^{0} > y^{0} \). In other words, it only propagates into the future.
+	[Hint: both poles of the integrand are now in the upper half of the \( k_0 \)-plane.] Incidentally, some
+	authors prefer to write \( (k_0 - ie)^2 - k^2 - m^2 \) instead of \( k^2 - m^2 - i \sgn(k_0) \epsilon \)
+	in the integrand. Similarly, show that the retarded propagator
+	\[
+		D_\text{ret}(x - y) = \int \frac{d^{4}k}{(2\pi)^{4}} \frac{e^{ik (x - y)}}{k^2 - m^2 + i \sgn(k_0)
+		\epsilon}
+	\]
+	propagates into the past. 
+\end{document}

@@ -1,0 +1,103 @@
+\section{January 29}
+Today, we will talk about ReLU, gradient descent and SGD, but from a primarily deep learning perspective. 
+
+
+\subsection{Gradient Descent and SGD}
+To begin, let's start with a loss function. To keep this general, we use a loss function of the form:
+\[
+	\mathcal{L}(\boldsymbol{\theta}, \mathbf{x}_\text{train}, \mathbf{y}_\text{train}) = \sum_{i = 1}^{n}
+	\mathcal{L}(\theta, \mathbf{x}_i, \mathbf{y}_i)
+\]
+You then start off with some initial \( \boldsymbol{\theta}_0 \), and you gradually update \( \theta \)
+using the update rule:
+\[
+	\boldsymbol{\theta}_{i + 1} = \boldsymbol{\theta}_i - \eta \nabla_{\boldsymbol{\theta}}
+	\mathcal{L}(\boldsymbol{\theta}_i, \mathbf{x}_{\text{train}}, \mathbf{y}_\text{train})
+\]
+Stochatic gradient descent (SGD) is simply a modification on this, where you select a smaller batch from the
+entire dataset, and perform gradient descent on that:
+\[
+	\boldsymbol{\theta}_{i + 1} = \boldsymbol{\theta_i} - \eta \nabla_{\boldsymbol{\theta}}
+	\sum_{\text{mini-batch}} \mathcal{L}(\boldsymbol{\theta}_i, \mathbf{x}_i, \mathbf{y}_i)
+\]
+There are several reasons why you may choose to use SGD over pure GD, one reason may be that you have so much
+data that you don't need to perform gradient descent on every point. For instance, you know your starting
+point is already "bad", so you can get away with sampling from a smaller dataset to get a general sense of
+which way you want to move to get better. As the model becomes more optimized, more points are needed for
+refinement.   
+
+\subsection{Least Sqares}
+Now let's try to understand a bit more what's going on, to do that we will start with a least squares
+problem. Suppose you have a dataset \( \mathbf{X} \in \R^{n \times d}\), weights \( \mathbf{w} \in \R^{d} \),
+and you want to solve \( \mathbf{X}\mathbf{w} = \mathbf{y} \), where \( \mathbf{y} \in \R^{d} \). Ordinary
+least squares (OLS) tells us that we solve:
+\[
+	\mathbf{w}^{*} = \argmin_{\mathbf{w}} \|\mathbf{y} - \mathbf{X} \mathbf{w}\|^2
+\]
+Ridge regression introduces a regularizer:
+\[
+	\mathbf{w}^{*} = \argmin_{\mathbf{w}} \|\mathbf{y} - \mathbf{X}\mathbf{w}\|^2 + \lambda \|\mathbf{w}\|^2
+\]
+These optimizers have analytical solutions:
+\[
+	\mathbf{w}^{*}_\text{OLS} = (\mathbf{X}^{\top} \mathbf{X})^{-1} \mathbf{X}^{\top} \mathbf{y} \quad
+	\mathbf{w}^{*}_\text{ridge} = \left( \mathbf{X}^{\top}\mathbf{X} + \lambda \mathbf{I} \right)^{-1}
+	\mathbf{X}^{\top} \mathbf{y}
+\]
+You may also recognize that \( \mathbf{w}^{*}_\text{ridge} \) sometimes is also written as: \(
+\mathbf{X}^{\top}\left( \mathbf{X} \mathbf{X}^{\top} + \lambda \mathbf{I} \right)^{-1} \mathbf{y}
+\).\footnote{Consult CS189 if you want to see a proof for this.} 
+This second form is sometimes called the \textit{kernel ridge form}. It is sometimes preferred over the standard
+formulation, since \( \mathbf{X}^{\top}\mathbf{X} \) is sometimes hard to reconcile with, but \( \mathbf{X}
+\mathbf{X}^{\top} \) is relatively easier. In particular, \( \mathbf{X}\mathbf{X}^{\top} \) contains inner
+products \( \langle \mathbf{x}_i, \mathbf{x}_j\rangle \), but the same cannot be said about \(
+\mathbf{X}^{\top}\mathbf{X} \). 
+
+To help us understand \( \mathbf{w}^{*} \), let's use SVD to simplify the expressions above. First, \(
+\mathbf{X}^{\top}\mathbf{X} = \mathbf{V} \boldsymbol{\Sigma}^{\top} \boldsymbol{\Sigma} \mathbf{V}^{\top} \),
+and \( \mathbf{X}\mathbf{X}^{\top} = \mathbf{U} \boldsymbol{\Sigma} \boldsymbol{\Sigma}^{\top}
+\mathbf{U}^{\top} \). Plugging these into the formulas above, we get:
+\[
+	\mathbf{w}^{*}_\text{ridge} = \sum_{i = 1}^{k} \mathbf{v}_i \frac{\sigma_i}{\sigma_i^2 + \lambda}
+	\mathbf{u}_i^{\top} \mathbf{y}
+\]
+Again, if you want more detail than this, go consult CS189. Now what happens if you apply \(
+\mathbf{w}^{*}_\text{ridge} \) to something?  Consider \( (\mathbf{w}^{*}_\text{ridge})^{\top}
+\mathbf{x}_\text{test} \). Well, applying the formula, you have:
+\[
+	\mathbf{w}_\text{ridge}^{*} \mathbf{x}_\text{test} = \sum_{i = 1}^{k}\mathbf{u}_i^{\top} \mathbf{y}
+	\frac{\sigma_i}{\sigma_i + \lambda} \mathbf{v}_i^{\top} \mathbf{x}_\text{test}
+\]
+And from here you can see why SVD is quite nice: it's effectively de-coupled the expression for us into a
+bunch of smaller problems, where each individual is easy to follow what's going on. We will now take
+inspiration from this, and apply SVD to the gradient descent update algorithm, and you will see something
+similar happen. 
+
+\subsection{SVD with Gradient Descent}
+Recall the update algorithm for gradient descent:
+\[
+	\mathbf{w}_{t + 1} = \mathbf{w}_t - \eta
+	\nabla_{\boldsymbol{\theta}}\mathcal{L}(\boldsymbol{\theta}_t, \mathbf{x}_t, \mathbf{y}_t)
+\]
+In the case of least squares loss, this transforms into:
+\[
+	\mathbf{w}_{t + 1} = \mathbf{w}_t + 2 \eta \mathbf{X}^{\top}(\mathbf{y} - \mathbf{X} \mathbf{w}_t)
+\]
+here \( \mathbf{y} - \mathbf{X} \mathbf{w} \) is called the \textit{residual} term. To interpret this
+equation, what the update algorithm essentially says is that you take the residuals, multiply it by your
+data, and move in that direction. Because of this, there is a constraint on where gradient descent can take
+you: it can only take you within the span of the data.      
+
+Now what happens if we use SVD coordinates here? Well the formula turns into:
+\[
+	\tilde{\mathbf{w}}_{t + 1}[i] = \tilde{\mathbf{w}}_{t}[i] + 2 \eta \sigma_i \left( \tilde{\mathbf{y}}[i] - \sigma_i
+	\tilde{\mathbf{w}}_t[i] \right)
+\]
+Here we use the \( [i] \) indexing to denote what happens to every entry of \( \mathbf{w} \). 
+And now we come to a crucial observation: notice the second term, which controls how much we move \(
+\mathbf{w} \) at step \( i \). Notice that, in directions where the singular value \( \sigma_i \) is large,
+we get a large jump. Conversely, gradient descent moves very little when \( \sigma_i \) is small. This has
+very important consequences! What this means is that gradient descent, \textit{by its own nature}, does not
+like moving in directions that are uninteresting. This property is what makes gradient descent very useful in
+deep learning as well: the idea being that you can take advantage of this avoidance for small singular values
+to save yourself some hyperparameters. 

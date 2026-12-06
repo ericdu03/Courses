@@ -1,0 +1,179 @@
+\section{February 3}
+
+Recall that from last lecture, we stated the Helmholtz theorem, which says that we can write any field \(
+\mathbf{F} \) that decays sufficiently quickly as:
+\[
+	\mathbf{F} = -\nabla V + \nabla \times \mathbf{A}
+\]
+Now, let's go ahead and prove this theorem. We will use the Fourier theorem, stated below:
+\begin{theorem}[Fourier Theorem]
+	Given any scalar function \( \phi: \R^3 \to \R \), it may be decomposed as a series of plane waves
+	\[
+		\phi = \int \frac{d^3 k}{(2\pi)^3} \phi_{\mathbf{k}} e^{i \mathbf{k} \cdot \mathbf{r}}
+	\]
+	where \( \mathbf{k} \) represents the wave vector and \( \mathbf{r} \) is the position vector. In
+	general, the \textit{Fourier coefficients} \( \phi_{\mathbf{k}} \) are complex-valued scalar functions. 
+\end{theorem}
+For our purposes, we can write \( \mathbf{k} \cdot \mathbf{r} = k_i x^{i} \). Now, we take the derivative of
+\( \phi \):
+\begin{align*}
+	\partial_i \phi &=  \int \frac{d^3 k}{(2\pi)^3} \phi_{\mathbf{k}} \partial_i \left(e^{i k_j x^{j}}\right) \\ 
+	&= \int \frac{d^3k}{(2\pi)^3} \phi_{\mathbf{k}} \partial_i (i k_j x^{j}) e^{i k_m x^{m}} \\ 
+	&= \int \frac{d^3k}{(2\pi)^3}\phi_{\mathbf{k}} i k_j \delta_i^{j} e^{i \mathbf{k} \cdot \mathbf{r} } 
+\end{align*}
+Here, we're being a bit sloppy: the symbol \( i \) plays two roles: it both refers to an index \( i \), and
+also as the imaginary number \( i = \sqrt{-1} \). Hopefully this is not too confusing; an index will always
+be attached to a number whereas the imaginary number \( i \) will be standalone. In the last line, we use the
+fact that \( k_j \) does not have a spatial component, so the derivative \( \partial_i x^{j} = i k_j
+\delta_i^{j} \). 
+
+This final result is also important: turning all the \( j \)'s into \( i \)'s, we get:
+\begin{equation}
+	\label{fourier differential}
+	\partial_i \phi = \int \frac{d^3k}{(2\pi)^3} \phi_{\mathbf{k}} i k_i e^{i \mathbf{k} \cdot \mathbf{r}}
+\end{equation}
+which is basically the same as \( \phi \) itself, except with an extra factor of \( i k_i \). 
+Alternatively, it means that if we have this \( ik_i \) factor in our integral, we can swap it out for a
+derivative \( \partial_i \) term. This will be useful when we prove the Helmholtz theorem using index
+notation. As it turns out, if we have a vector field \( \mathbf{F} \), we can also do a similar Fourier decomposition:
+\[
+	F^{i} = \int \frac{d^3k}{(2\pi)^3} f_{\mathbf{k}}^{i} e^{i k_j x^{j}}
+\]
+this is essentially the same as the Fourier theorem, except in vector form. Here, the \( k \) in 
+\( f_k^{i} \) is not an index: each \( \mathbf{k} \) has an associated \( f^{i} \), hence we attach a subscript of \(
+\mathbf{k} \) on each \( f^{i} \). 
+
+For every \( f_{\mathbf{k}}^{i} \), we can then decompose it into a direction in the \( \mathbf{k} \) direction, and one
+perpendicular to the \( \mathbf{k} \) direction:
+\[
+	f_{\mathbf{k}}^{i} = f_{\mathbf{k}} k^{i} + f^{i}_{\mathbf{k}, \perp}
+\]
+for the direction perpendicular to \( \mathbf{k} \), we can then write as a cross product between \( \mathbf{k} \) and
+some vector \( \tilde{\mathbf{f}}_{\mathbf{k}} \), taking care to tune the magnitude of 
+\( \tilde{\mathbf{f}}_{\mathbf{k}} \) such that the cross product produces 
+\( \mathbf{f}^{i}_{\mathbf{k}, \perp} \)). So, we can write \( f_{\mathbf{k}}^{i} \) as:
+\[
+	f_{\mathbf{k}}^{i} = f_{\mathbf{k}} k^{i} + \epsilon^{ijk} k_j (\tilde{f}_{\mathbf{k}})_k
+\]
+Now, we can use this to write \( F^{i} \):
+\[
+	F^{i} =  \int \frac{d^3k}{(2\pi)^3} \left( f_{\mathbf{k}} k^{i} + \epsilon^{ijk} k_j \left(
+	\tilde{f}_{\mathbf{k}} \right)_k  \right) e^{ i \mathbf{k} \cdot \mathbf{r}} = \int \frac{d^3k}{(2\pi)^3}
+	f_k k^{i} e^{ i \mathbf{k} \cdot \mathbf{r}} + \int \frac{d^3 k}{(2\pi)^3} \epsilon^{ijk} k_j \left(
+	\tilde{f}_{\mathbf{k}} \right)_k e^{i \mathbf{k} \cdot \mathbf{r} }
+\]
+Notice that in both terms, we have a \( k^{i} \) and \( k_j \) factor, which we can multiply both terms by \(
+-i \) to get an \( i k \) term in the integrand:
+\[
+	F^{i} = (-i) \int \frac{d^3 k}{(2\pi)^3} i k^{i} f_k e^{i \mathbf{k} \cdot \mathbf{r}} + (-i) \int
+	\frac{d^3 k}{(2\pi)^3} \epsilon^{ijk} ik_j (\tilde{f}_{\mathbf{k}})_k e^{ i \mathbf{k} \cdot \mathbf{r}}
+\]
+then, using the result in \cref{fourier differential}, we can then replace all these \( ik \) by a partial
+derivative \( \partial_i \), and \( \partial_j \) in the second term:
+\begin{align*}
+	F^{i} &= (-i) \int \frac{d^3 k}{(2\pi)^3} f_{\mathbf{k}} \partial_i e^{i \mathbf{k} \cdot \mathbf{r}}
+	+ (-i) \int \frac{d^3 k}{(2\pi)^3} \epsilon^{ijk} \partial_j (\tilde{f}_{\mathbf{k}})_k e^{i \mathbf{k}
+	\cdot \mathbf{r}} \\
+	& = -\partial_i \int \frac{d^3 k}{(2\pi)^3} i f_{\mathbf{k}} e^{i \mathbf{k} \cdot
+	\mathbf{r}} + \epsilon^{ijk} \partial_j \int \frac{d^3 k}{(2\pi)^3} (-i) (\tilde f_{\mathbf{k}})_k
+	e^{i \mathbf{k} \cdot \mathbf{r}}
+\end{align*}
+and now, we can identify the terms. The first integral looks like a summation of all plane waves, each with a
+weight given by \( i f_{\mathbf{k}} \). This is just the Fourier theorem, and hence we identify this term as
+the potential \( V \). Likewise, the second term is also the Fourier theorem in vector form, where the
+weights are given by \( (-i) (\tilde{f}_{\mathbf{k}})_k \). Therefore, we identify this as the \( k \)-th
+component of the divergence-less field \( \mathbf{A} \), which we denote as \( A_k \). Finally, we write:
+\[
+	F^{i} = -\partial^{i} V_i + \epsilon^{ijk} \partial_j A_k = -\nabla V + \nabla \times \mathbf{A}
+\]
+as desired. 
+
+\begin{remark}
+	It should be noted that the decomposition \( \mathbf{F} = -\nabla V + \nabla \times \mathbf{A} \) is not
+	exactly unique. In particular, for any solved potential \( V \) and \( \mathbf{A} \), we can always add
+	factors that disappear when the gradient or curl is taken: 
+	\[
+		V' = V + c, \quad \mathbf{A}' = \mathbf{A} + \nabla \lambda
+	\]
+	In the case of \( V \), the gradient will kill the added constant, and in the case of \( \mathbf{A} \)
+	the curl of a gradient is always zero, so that will kill the \( \nabla \lambda \) term. The
+	non-uniqueness of \( \mathbf{A} \) will be useful when we study magnetic fields, since that will form the
+	basis for the potential formulation of electromagnetism.  
+\end{remark}
+Finally, we've reached the end of the mathematical formalism section, and we can now move on to
+electrostatics. 
+
+\subsection{Electrostatics}
+
+In electrostatics, we primarily deal with particles that do not move very fast. That is, we will restrict our
+analysis to velocities much less than \( c \), so strictly in the non-relativistic regime. Further, we will
+also make the assumption that fields are time-independent. Later on, in 110B, we will look at time-dependent
+fields. 
+
+To begin, we state the Coulomb force:
+\begin{theorem}[Coulomb Force]
+	For two charged particles with charge \( q_1 \) and \( q_2 \), the force is given by:
+	\[
+		|\mathbf{F}| = \frac{1}{4\pi \epsilon_0} \frac{q_1 q_2}{r^2}
+	\]
+	\label{coulomb force definition}
+\end{theorem}
+This is the standard equation for the force between two charged particles you're probably already familiar
+with. Looking at this equation, this treats the two charges \( q_1  \) and \( q_2  \) on equal footing.
+However, in our field model, this is not the case: we typically concern ourselves with a situation where the
+field is \textit{fixed}, and we investigate how the field affects a \textit{test charge} we insert into the
+field. In other words, in a field theory we don't treat the two charges as equal: we treat one of them as a
+\textit{source} charge (the one that generates the field), and the other as a \textit{test} charge (the one
+we can move around). 
+
+In the field-theoretic formulation of electromagnetism, we then define the electric field \( \mathbf{E} \) as
+follows:
+\begin{definition}[Electric Field]
+	The electric field \( \mathbf{E}(\mathbf{r}) \) is defined as:
+	\begin{equation}
+		\label{electric field definition}
+		\mathbf{E} = \frac{kQ}{\rcurs^2} \hat{\brcurs}
+	\end{equation}
+\end{definition}
+in the field theoretic formulation, the above equation is referred to as Coulomb's law. 
+Here, the field is generated by the charge \( Q \), and to calculate the force we can use:
+\[
+	\mathbf{F} = q \mathbf{E}
+\]
+where \( q \) is the charge of our test charge. Notice in the definition of \( \mathbf{E} \) we also used the
+\( \rcurs \) and \( \brcurs \) notation. Since the distance \( r \) in \cref{coulomb force definition} is
+defined as the distance \textit{between} the charges \( q_1 \) and \( q_2 \), the vector \( \brcurs  \) is
+defined specifically as the vector that goes from one charge to another. The reason we do this is so that in
+a general coordinate system, we can write:
+\[
+	\brcurs - \mathbf{r} - \mathbf{r}'
+\]
+so \( \brcurs \) is defined to be the vector spanning the distance between the two charges. 
+The power of the field definition is that we can now very easily write out what the electric field is for
+arbitrary source distributions:
+\[
+	\mathbf{E}(\mathbf{r}) = \frac{1}{4\pi \epsilon_0} \int \frac{\rho(r')}{\rcurs^2} \diff \tau'
+\]
+where \( \diff \tau' \) represents some infinitesimal volume. 
+
+We'll see how to work with these quantities mathematically next lecture, but let's end this lecture with some
+overall comments. Suppose we didn't know the functional form of \( \mathbf{E} \), how close could we get? For
+starters, since the electric point charge looks the same from different perspectives, we know that the
+electric field \( \mathbf{E} \) should only depend on the distance and not on angles like \( \phi \) and \(
+\theta \):
+\[
+	\mathbf{E} = \mathbf{E}(\mathbf{r})
+\]
+Therefore, from this observation alone, we can already determine that \( \mathbf{E} \) is only a function of
+\( \mathbf{r} \). However, the mathematical dependence of \( \mathbf{E} \) on \( \mathbf{r} \) must come from
+experiment. In three dimensions, the notion of "conservation of flux" can lead us to an inverse square law,
+but there is no proof for why this should be the case, and as such the law must come from experimental
+observations (all of which point toward an inverse square law).     
+  
+ 
+ 
+ 
+ 
+
+   
+

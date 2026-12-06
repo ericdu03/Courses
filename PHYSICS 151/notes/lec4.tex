@@ -1,0 +1,156 @@
+\section{September 5}
+
+Today, we will continue and outline the path integral method of quantum mechanics. To begin, we will start
+with a rather naive picture, then gradually transition to a more rigorous mathematical picture of how to
+deal with path integrals. Another thing to note is to remind ourselves of the postulates that we will be
+keeping from "classical" quantum mechanics:
+\begin{itemize}
+	\item Superposition principle
+	\item Markovian Property
+	\item Linearity
+\end{itemize}
+These are properties of quantum mechanics we are motivated to keep because they are fundamental properties of
+the Schrodinger equation, and thus if we are going to come up with an alternative theory it must also satisfy
+these principles. 
+
+Now, consider a system where at time \( t = t_0 \), we have a particle that starts at a point \( S \), and
+after some time \( T \), it arrives at a detector at a location \( O \). We can say that starting at
+the point \( S \), it starts at a location \( \ket{\psi_I} \), and ends up at \( \ket{\psi_F} \). The
+probability that our particle takes this route is then given by the inner product \( \braket{\psi_F}{\psi_I}
+\). Now, let's add a screen in between the source and the detector just like the double slit experiment:
+
+\begin{center}
+	\begin{tikzpicture}
+		\draw (0, 3) -- (0, -3);
+		\draw (3, 3) -- (3, -3);
+		\draw (1.5, 3) -- (1.5, 1);
+		\draw (1.5, 0.8) -- (1.5, -0.8);
+		\draw (1.5, -1) -- (1.5, -3);
+		\draw (1.5, 0.9) node[right]  {\( A_1 \)};
+		\draw (1.5, -0.9) node[right]  {\( A_2 \)};
+		\filldraw (0, 0) circle (0.2mm) node[left] {\( S \)};
+		\filldraw (3, 0) circle (0.2mm) node[right] {\( O \)};
+	\end{tikzpicture}
+\end{center}
+If we now ask ourselves, what is the probability that a particle makes it from \( S \) to \( O \), we could
+say that it is a sum of the probability that it starts at \( S \), passes through one of the two slits, and
+ends up at \( O \). Mathematically, if we label the slits as \( A_1 \) and \( A_2 \), when we may write:
+\[
+	A(S \to O) = \sum_{i = 1}^{2} A(S \to A_{i} \to O)
+\]
+Then using the Markovian property, we can decompose this into a product of \( S \to A_{i} \) and \( A_{i} \to
+O\):
+\[
+	A(S \to O) = \sum_{i = 1}^{2} A(A_{i} \to O) A(S \to A_i)
+\]
+We've done this once, what's stopping us from making another subdivision, and another after that? Nothing!
+That is the fundamental idea behind the path integral method: we create an infinite number of subdivisions,
+and summing over all of them equals the total number of paths. Further, we can also vary the number of slits
+we have, gradually increasing that to infinity as well. This way, this allows us to cover \textit{every} path
+from \( S \) to \( O \). 
+
+Now with the naive picture complete, let's move away from this simplistic spatial picture and move into one
+that lends itself more easily to a theoretical treatment. To do that, we need to rephrase this problem in
+terms of either configuration space or phase space. Note that these two are \textit{not} descriptions of the
+same thing, as we will outline below. 
+
+\subsection{Configuration vs. Phase Space}
+Configuration space refers to the Lagrangian formulation of dynamics, where objects in our system are modeled
+by a generalized coordinate \( q \), and the dynamics \( q(t) \) is given by the action integral:
+\[
+	S = \int \mathcal{L}(q(t), \dot q(t))
+\]
+The \( \dot q \) term is sometimes called the "velocity term", though it is a generalized notion of that
+concept. The Lagrangian, as you know from classical mechanics, is usually of the form:
+\[
+	\mathcal{L} = \frac{1}{2}m(\dot q)^2 - V(q)
+\]
+In most QFT books you will see, they often will start off with the Lagrangian treatment of the path
+integral formulation, since using Lagrangians makes it very easy to pick out some symmetries that exist in
+the system. However, we should note here that it is not the most fundamental way to describe the system. This
+is in fact a painful lesson we learned in the early 1950s, when QFT was first being developed -- people were
+finding that their equations while using the Lagrangian were giving them answers that made no sense and did
+not match what they saw in experiment. 
+
+By contrast, the phase space treatment \textit{does} give you the right physics. In some sense, we should
+come to expect this: after all, the original Schrodinger equation was written in terms of the Hamiltonian, so
+there must be something fundamental about it. The phase space language builds on that of the Lagrangian, with
+some modifications: instead of tracking \( q \) and its derivative, we double the dimension of our space and
+track the momentum \( p \) as well, defined as:
+\begin{equation}
+	\label{4-lag-ham-conversion}
+	p = \pdv{\mathcal{L}}{\dot q}
+\end{equation}
+\begin{aside}
+	For now, we will assume that the conversion from Lagrangian to Hamiltonian is "nice" and works out
+	mathematically. This is not always the case (real life isn't ever mathematically nice), and in those
+	cases you need to be more careful.
+\end{aside}
+
+Because the Hamiltonian picture leads to the correct physics more consistently, we will introduce the path
+integral formulation from that perspective. Now let's draw a new diagram, but have a our coordinate \( q \)
+on the \( y \) axis:
+
+\begin{center}
+	\begin{tikzpicture}
+		\draw[-stealth] (0, 0) -- (0, 3) node[left] {\( q \)};
+		\draw (3, 0) -- (3, 3);
+		\draw (0, -0.5) -- node[midway, below] {\( T \)} (3, -0.5);
+		\draw (0, -0.45) -- (0, -0.55);
+		\draw (3, -0.45) -- (3, -0.55);
+	\end{tikzpicture}
+\end{center}	
+Now, we subdivide the time interval \( T \) into \( N \) subparts, therefore we have \( \delta t =
+\frac{T}{N} \). Since the particle starts at a defined space, we will denote \( \ket{q} = \delta(\tilde q -
+q) \), where \( \delta \) is the Dirac delta function, which has the property that 
+\[
+	\int_{-\infty}^{\infty} \delta q \diff q = 1
+\]
+Now, the recall that the quantity we want is \( \mel{q_F}{U_T}{q_I}	\), where \( U_T \) is the unitary
+operator that represents evolution over a time \( T \). To solve this equation, we first leverage the
+Markovian property and subdivide this into a product of smaller transitions taking \( \delta t \) time:
+\[
+	\mel{q_F}{U_I}{q_I} = \mel{q_F}{e^{-i H \delta t} \dots e^{-i H \delta t}}{q_I}
+\]
+where we have \( N \) of these exponentials representing our \( N \) subdivisions. Then, to solve this
+equation, we utilize the resolution to the identity: 
+\begin{equation}
+	\label{4-res-identity}
+	\int_{-\infty}^{\infty} dq \ket{q}\bra{q}  = I
+\end{equation}
+How do we use it? We insert a bunch of identities between the exponentials, and leverage the resolution of
+the identity to subdivide the single matrix element into a product of smaller ones: 
+\[
+	\mel{q_F}{e^{-i H \delta t} \dots e^{-i H \delta t}}{q_I} = \prod_{j = 1}^{N - 1} \int d q_j
+	\mel{q_F}{e^{-i H \delta t}}{q_{N - 1}} \dots \mel{q_1}{e^{-i H \delta t}}{q_I}
+\]
+Note that the product on the outside exists because for every identity we introduce, we introduce an
+integral (as per \cref{4-res-identity}), which is why we have \( N - 1 \) integrals we need to multiply.
+With the subdivision complete, we can focus our attention to one of these matrix elements. Firstly, since \(
+H\) is the Hamiltonian, and we know that \( H = \frac{p^2}{2m} \) (assume zero potential for now), we can
+write this as:
+\[
+	\mel{q_{j + 1}}{e^{-i H t}}{q_j} = \mel{q_{j + 1}}{e^{-i \frac{p^2}{2m} t}}{q_j}
+\]
+where \( p \) is the momentum operator. The problem with this equation as is is that the momentum operator \(
+p\) does not play well with the phase space coordinate \( \ket{q} \). But this is not a problem for us -- we
+can use \cref{4-res-identity} again, this time using \( \ket{p}\bra{p} \) as our outer product of choice.
+Note that in the \( \ket{p} \) basis, due to its relation with \( q \) as defined in
+\cref{4-lag-ham-conversion}, has an extra factor of \( \frac{1}{2\pi} \) in its version of the resolution to
+the identity:
+\[
+	\int_{-\infty}^{\infty} \frac{dp}{2\pi} \ket{p}\bra{p} = I
+\]
+Now, this conversion allows us evaluate the momentum operator on momentum eigenstates, which conveniently
+have the notation of \( \hat{P}\ket{p} = p \ket{p} \), so this matrix element now becomes much easier to
+calculate. Further, we know from our introductory quantum mechanics that \( \braket{q}{p} = e^{i p q} \), so
+if we insert an identity and substitute in the resolution to the identity with \( p \), we can transform this
+into:
+\[
+	\int \frac{dp}{2\pi} \mel{q_{j + 1}}{e^{-i \delta t \frac{\hat{p}^2}{2m}}}{p} \braket{p}{q_{j + 1}} =
+	\int \frac{dp}{2\pi} e^{- i \delta t \frac{p^2}{2m}} \braket{q_{j + 1}}{p} \braket{p}{q_j} = \int
+	\frac{dp}{2\pi} e^{- i \delta t \frac{p^2}{2m}} e^{ip (q_{j + 1} - q_{j})}
+\]
+Then, we need to plug this back into the original equation to get the final form of the integral. We will
+leave this for next class. 
+

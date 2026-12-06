@@ -1,0 +1,182 @@
+\section{September 4}
+
+Last time, recall we left off after solving for the condition on the learning rate: \(  \eta <
+\frac{1}{\lambda_\text{max}(\mathbf{X}^{\top}\mathbf{X})} \) for gradient descent. One thing we didn't
+mention last time is that this teaches us a fundamental truth about the learning rate: the geometric
+properties of the loss function \( \mathcal{L} \) determines the value of \( \eta \); this is going to be a
+common theme moving forward as well -- the choices we make for things like the loss function will have a
+measurable effect on how we choose the hyperparameters. 
+
+
+\subsection{Implicit Regularization}
+Recall that in ridge regression, the optimal \( \mathbf{w}^{*} \) takes the form:
+\[
+	\mathbf{w}^{*} = \left( \mathbf{X}^{\top} \mathbf{X} + \lambda I \right)^{-1} \mathbf{X}^{\top} \mathbf{y} =
+	\mathbf{X}^{\top}\left(\mathbf{X} \mathbf{X}^{\top} + \lambda I \right)^{-1} \mathbf{y}
+\]
+where the second form is called the Kernel ridge form. Now, let's use SVD to simplify this equation: let \(
+\mathbf{X} = \mathbf{U} \boldsymbol{\Sigma}\mathbf{V}^{\top} \). Then, we have:
+\begin{align*}
+	\mathbf{w}^{*} &= \left( \mathbf{V}\boldsymbol{\Sigma}^{\top}\mathbf{U}^{\top} \mathbf{U}
+	\boldsymbol{\Sigma} \mathbf{V}^{\top} + \lambda \mathbf{I} \right)^{-1} \mathbf{V} \boldsymbol{\Sigma}^{\top}
+	\mathbf{U}^{\top}\mathbf{y}\\
+	&= \mathbf{V}\left( \boldsymbol{\Sigma}^{\top}\boldsymbol{\Sigma} + \lambda \mathbf{I} \right)^{-1}
+	\mathbf{V}^{\top} \mathbf{V} \boldsymbol{\Sigma}^{\top} \mathbf{U}^{\top} \mathbf{y} \\
+	&= \mathbf{V} \left( \boldsymbol{\Sigma}^{\top}\boldsymbol{\Sigma} +\lambda \mathbf{I} \right)^{-1}
+	\boldsymbol{\Sigma}^{\top} \mathbf{U}^{\top} \mathbf{y}	
+\end{align*}
+Note that we can bring the initial \( \mathbf{V} \) and \( \mathbf{V}^{\top} \) outside because the other
+term is the identity matrix. With that, we can also write this out in component form:
+\[
+	\mathbf{w}^{*} = \sum_{i = 1}^{n} \mathbf{u}_i \frac{\sigma_i}{\sigma_i^2 + \lambda} \mathbf{u}_i^{\top}
+	\mathbf{y}
+\]
+Let's break this equation down: the first term tells us the direction to move in, and the second term tells
+us how much to move in that specified direction. Now, if \( \lambda \gg \sigma_i \), then this is
+approximated as \( \frac{1}{\lambda} \) which is a small number. On the flip side, if \( \sigma_{i} \ll
+\lambda \), then the term is approximated as \( \frac{1}{\sigma_{i}} \). This is important, since this means
+that our choice of \( \lambda \) essentially allows us to control how far we want our model to explore in
+a given direction -- if you choose a \( \lambda \) that is large, then you only explore the overly dominant
+features, and as you decrease \( \lambda \) you allow the model to explore more features that you have less
+information in. This also tells us something extremely fundamental about gradient descent: it has an
+\textit{implicit} tendency to explore directions in which we have a high variance (more data), and it naturally stays
+away from directions with low variance (generally, less data). 
+
+To see this even more clearly, we can turn to the SVD basis and take a look at the update equation there.
+Recall the update equation for regular OLS:
+\[
+	\mathbf{w}_{t + 1} = \mathbf{w}_t - 2 \eta \mathbf{X}^{\top} \left( \mathbf{X} \mathbf{w}_t - \mathbf{y} \right)
+\]
+and now we decompose this into SVD coordinates using \( \mathbf{X} =
+\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^{\top} \), and also multiply by \( \mathbf{V}^{\top} \) on the left:
+\[
+	\mathbf{V}^{\top} \mathbf{w}_{t + 1} - 2 \eta \mathbf{V}^{\top}\left( \mathbf{V}
+	\boldsymbol{\Sigma}^{\top} \mathbf{U}^{\top} \right) \left( \mathbf{X} \mathbf{w}_t - \mathbf{y} \right)
+\]
+we will now denote \( \tilde w_{t + 1} \equiv \mathbf{V}^{\top} \mathbf{w}_t \), so:
+\begin{align*}
+	\tilde w_{t + 1} &= \tilde w_{t} - 2 \eta \boldsymbol{\Sigma}^{\top}\left( \mathbf{U} ^{\top} \mathbf{U}
+	\boldsymbol{\Sigma} \mathbf{V}^{\top} \mathbf{w}_t - \mathbf{U} ^{\top} \mathbf{y} \right) \\
+	&= \tilde w_t - 2 \eta \boldsymbol{\Sigma}^{\top} \boldsymbol{\Sigma} \tilde w_t - 2 \eta
+	\boldsymbol{\Sigma}^{\top} \mathbf{U}^{\top} \mathbf{y} 
+\end{align*}
+Breaking this down to the \( i \)-th component, we get the following equation:
+\[
+	\tilde w_{t + 1, i} = \tilde w_{t, i} - 2 \eta \left[ \sigma_i^2 \tilde w_{t, i} - \sigma_i \tilde y_i
+	\right] = \tilde w_{t, i} - 2\eta \sigma_i \left[ \sigma_i \tilde w_{t, i} - \tilde y_i \right]
+\]
+with this equation, we can see how the singular values affect our equation more clearly: in the \( i \)-th
+direction, the singular value \( \sigma_i \) directly scales how much we update our equation in that
+particular direction -- meaning, if \( \sigma_i \) is small (or in other words, the direction is
+"uninteresting", then gradient descent will naturally avoid traversing too much toward that direction. This
+property is innate to gradient descent, and it is one that we will repeatedly come back to in our study of
+deep learning.     
+
+This is also a good point for us to mention the concept of "early stopping", the idea that because of this
+implicit regularization, we can leverage that to introduce regularization into our model without having to
+add a penalty hyperparameter like we do in ridge regression. Because the step size along the direction marked
+by \( \mathbf{u}_i \) is proportional to the singular value in that direction, this means that gradient
+descent will arrive at the optimal value faster in directions with large singular values compared to small
+ones. As such, it is possible to terminate the gradient descent update early, where we've reached the optimal
+weight along the directions we care most about, and argue that the remainder of weights don't really matter
+much since their singular values are small.\footnote{In practice, we actually run gradient descent for a long
+	time, flagging "checkpoints" along the way. Then, when we see the test loss start to increase as a result
+	of overfitting, we can then stop the gradient descent and take the weight that corresponds to the minimum
+loss.}
+
+\subsection{Stochastic Gradient Descent}
+
+Gradient descent works wonderfully for convex functions. However, once we remove that restriction (as it is
+mostly the case in the real world), gradient descent isn't exactly as viable anymore. Further, gradient
+descent is also very expensive, since you perform the GD update for every data point you have. This is
+generally not practical, especially when your dataset contains millions of points. As a result, we introduce
+the idea of \textit{stochastic gradient descent}, which attempts to alleviate some of these issues. 
+
+To begin our discussion, it is worthwhile to go back and outline what exactly defines SGD. Essentially, the
+update equation is more or less the same, except now we consider a batch size \( B \) of our data to evaluate
+the gradient on, compared to the full batch which is what standard gradient descent does:
+\[
+	\theta_{t + 1} = \theta_t - \eta \frac{1}{B} \sum_{i = 1}^{B} \nabla f_{i}(\theta_t)
+\]
+where we define \( f \) to be our loss function, and \( \theta \) is the parameter it takes. Since \( f \) is
+evaluated on each individual point, you can write \( f \) as follows:
+\[
+	f_{\theta} = \frac{1}{n} \sum_{i = 1}^{n}f_{i}(\theta)
+\]
+where \( f_i \) is the loss at a given point \( i \). 
+
+\begin{aside}
+	As a side note, many loss functions take on this form. For instance, take the squared loss:
+	\[
+		\argmin_{x} \|Ax - y\|_2^2 = \argmin_{x}\frac{1}{m}\|Ax - y\|_2^2 = \argmin_{x} \frac{1}{m} \sum_{i =
+		1}^{m}(a_i^{\top} \mathbf{x} - y_i)^2
+	\]
+	you can see in the last expression that we're now expressing this as the squared loss over every individual
+	point. You can do this with many other loss functions as well.  
+\end{aside}
+Now, the idea with stochastic gradient descent is that instead of taking the gradient over all points every
+time, we take it over a \textit{mini-batch} instead. This way, we get to approximate the gradient without
+having to fully compute it every time. In a sense, you can think of this as a "noisy" version of our standard
+gradient descent algorithm. SGD is also preferred because the noise can help us avoid local minima, that the
+full gradient descent might get trapped in.
+
+In expectation, SGD does compute the true gradient:
+\[
+	\E[\nabla f_i(\theta)] = \frac{1}{n} \sum_{i = 1}^{n} \nabla f_i(\theta) = \nabla f(\theta)
+\]
+While this does give us the true gradient in expectation, does this actually converge? As it turns out, it
+does converge, but only if we choose to use a learning rate schedule with decreasing step size. Intuitively,
+you can reason this because as we go closer to the optimal point, we need "bad" gradient computations 
+that point us in the wrong direction to not affect us as much, and the only way to do that is by decreasing
+the learning rate. Alternatively, you can just choose the learning rate to be small enough, and it will still
+converge. This is what is done in practice, since keeping the learning rate constant is more practical than
+having it vary over time. 
+
+\subsection{Momentum}
+SGD is a good algorithm, but we can do better. Momentum is one improvement to gradient descent that allows it
+to converge faster. To illustrate how momentum works, we will consider a scalar case first since it is
+easier. Suppose you have the objective function \( \sigma w = y \), and using the standard squared loss.
+Then, the update equation for gradient descent is:
+\[
+	w_{t + 1} = w_{t} + \eta \cdot 2 \sigma (y - \sigma w_t) = (1 - 2 \eta \sigma^2) w_t + 2 \eta \sigma y
+\]
+Here, we can calculate a constraint on our learning rate just like we did before, by constraining the
+prefactor to \( w_t \):
+\[
+	\eta < \frac{1}{\sigma_\text{max}^2}
+\]
+Note that when we have more dimensions, our choice of learning rate is also governed by their singular values
+-- it's just that the maximum singular value gives the most restrictive constraint on \( \eta \), so that's
+the one we focus on. This is crucial, since it means that the rate of convergence toward the optimum is not
+the same in all directions! For directions with smaller singular values, the convergence rate is naturally
+going to be slower since the \( \sigma^2 \) value is smaller.  
+
+Further, another phenomenon indirectly constrains our \( \eta \): when the prefactor \( 1 - 2 \eta \sigma^2
+\) becomes negative, the path of convergence becomes oscillatory rather than exponential, thereby doubling
+the number of points it takes before we reach optimum. This is restrictive in the sense that we can't just
+pick \( \eta \) to be as big as possible, since doing that would introduce too many oscillations. Thankfully
+though, there are some strategies we can employ to "smooth out" these oscillations. The first of which is to
+introduce a low-pass filter via a moving averages:
+\[
+	\frac{1}{t} \sum_{i = 1}^{t} \nabla f(w_i)
+\]
+The problem with this approach is that you'd need a lot of memory, since you need to remember the gradient
+from the past \( t \) values you've calculated. A much better method is to introduce another variable \(
+z_{k} \), defined as:
+\[
+	\mathbf{z}_{k + 1} = \beta \mathbf{z}_{k} + (1 - \beta) \nabla f(\mathbf{w}_k), \quad \mathbf{w}_{k + 1}
+	= \mathbf{w}_{k} - \eta \mathbf{z}_{k + 1}
+\]
+with \( \mathbf{z}_0 = 0 \) and \( \beta \in [0, 1] \). Note that if \( \beta = 0 \), then we get back our
+original gradient descent algorithm. Recursively, what this expression is doing is it is adding the histories
+of the gradients together:
+\[
+	z_n = \beta^{n - 1} (1 - \beta) \nabla f(w_0) + \beta^{n - 2} (1 - \beta) \nabla f(w_1) + \dots + (1 -
+	\beta) \nabla f(w_{n - 1})
+\]
+So this puts more emphasis on the more recent gradients, but it doesn't forget about the previous gradients
+that we've calculated. In essence, we've added "momentum" into the gradient calculation, as the direction
+from the initial gradients is preserved in our future calculations. The introduction of momentum allows our
+convergence to go much faster. 
+
+% maybe talk about SGD here, or talk about it in the next lecture. 

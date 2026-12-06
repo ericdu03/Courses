@@ -1,0 +1,53 @@
+\section{October 1}
+Today, we will continue our discussion from last time, and learn how Feynman diagrams can help us calculate
+\( Z(J) \), without ever having to compute a Gaussian. Recall that we computed \( Z \), and wrote down \( Z
+\) in the following form:
+\[
+	\frac{Z(J)}{Z(0, 0)} = \sum_{s = 0}^{\infty} \frac{1}{s!} J^{s} G^{(s)}(\lambda)
+\]
+Recall that we also wrote \( Z \) as:
+\[
+	\frac{Z(J)}{Z(0)} = e^{\frac{1}{2} JDJ} = 1 + \frac{1}{2}JDJ + \frac{1}{2!}(JDJ)^2 + \dots
+\]
+So how do we show that these two are equivalent? Well, we just have to compare terms. First, recall that the
+way to calculate the coefficient for \( G^{(s)} \) is by counting the number of "wick contractions" you can
+make: with 4 points, that number is 3 (think of the number of ways you can pair up 4 elements uniquely).
+Therefore, in the \( G^{(s)} \) representation, we have:
+\[
+	\frac{1}{4!} \cdot 3 = \frac{1}{4 \cdot 2}
+\]
+The equivalent term in the \( e^{\frac{1}{2}JDJ} \) expansion is:
+\[
+	\frac{1}{2!}\frac{1}{2^2} (JDJ)^2
+\]
+and notice that they indeed have the same prefactor. You can prove that this fact remains true for all the
+terms, so these two forms are indeed equivalent. 
+
+Now let's consider a more complicated case, where we add back the \( \lambda \phi^{4} \) term: if we wanted
+to calculate the s-point function we certainly could, but we can get the result of the \( G^{(4)} \) term
+from another way that bypasses all that math entirely: we use Feynman diagrams. The rules for creating them
+are as follows:
+\begin{itemize}
+	\item For each factor of \( J \), it is represented as an external node.  
+	\item For each factor of \( -\lambda \), add a vertex.
+	\item For each factor of \( \frac{1}{m^2} \), add a line. 
+	\item You also have these so-called "pesky symmetry factors", which exist whenever you can perform a
+		nontrivial reflection that results in the same diagram. You need to get rid of these, so you need to
+		divide by 2 for each symmetry factor you identify.    
+\end{itemize}
+To illustrate these rules, consider the \( \lambda q^{4} \) interaction diagrams. The \( \lambda J^{4} \)
+term, if we were to calculate it out explicitly, would be:
+\[
+	e^{-\frac{\lambda}{4!} \pdv[4]{J}} e^{\frac{1}{2}JDJ} \implies -\frac{\lambda}{4!} \left( \pdv[4]{J}
+	\right) \left[ \frac{1}{(2m)^2} 4 \cdot \frac{1}{4!} J^{8} \right] = -\frac{\lambda}{(4!)^3}
+	\frac{1}{(2m^{4})}8! J^{4}
+\]
+The exponentiation of the derivative comes from our earlier observation that for each term, we can write the
+\( 4n \)-point integral as the derivative of a Gaussian integral (\cref{10-s-point}). We re-exponentiate it
+so that the expression looks nice. Now, let's calculate this using the \( \frac{1}{(m^2)^{4}}\frac{\lambda}{4!}J^{4} G^{(s)} \)
+term using Feynman diagrams. Without even explicitly calculating \( G^{(s)} \), we can deduce that the
+correct prefactor is \( \frac{35}{8} \), purely from Feynman diagrams alone.  
+ 
+
+ 
+ 

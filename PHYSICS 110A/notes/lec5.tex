@@ -1,0 +1,210 @@
+\section{January 30}
+Last time, we talked about the Levi-Civita symbol \( \epsilon_{ijk} \) and how it relates to matrix
+determinants. Specifically, we saw the following equation in index notation that computes determinants:  
+\begin{equation}
+	\epsilon_{ijk} M^{i}_a M^{j}_b M^{k}_c = \epsilon_{abc} \det(M)
+	\label{levi-civita-determinant}
+\end{equation}
+Putting the indices \( (a, b, c) = (1, 2, 3) \), we have:
+\[
+	\epsilon_{ijk}M^{i}_1M^{j}_2 M^{k}_3 = \epsilon_{123} \det(M)
+\]
+We can show equality on both sides by expanding the terms out. On the right:
+\[
+	\begin{vmatrix}
+		M^{1}_1 & M^{1}_2 & M^{1}_3 \\ M^2_1 & M^2_2 & M^2_3\\ M^{3}_1 & M^{3}_2 & M^{3}_3
+	\end{vmatrix} = 
+	M^{1}_1 M^{2}_2 M^{3}_3 + M^{3}_1 M^{1}_2 M^{2}_3 + \dots  - M^{3}_1 M^{3}_2 M^{1}_3 - \dots 
+\]
+Notice that the terms whose lower index is cyclic is positive, matching the Levi-Civita, and the anti-cyclic
+terms are negative, also matching the Levi-Civita symbol. Therefore, the equality is established.  
+
+Aside from matrix determinants, vector cross products can also be expressed in determinant language. Recall
+that given two vectors \( \mathbf{A} \times \mathbf{B} \): 
+\[
+	\mathbf{A} \times \mathbf{B} = 
+	\begin{vmatrix}
+		\hat{i} & \hat{j} & \hat{k} \\ A_1 & A_2 & A_3 \\ B_1 & B_2 & B_3
+	\end{vmatrix}
+\]
+So, since we've built up this new index notation way of writing determinants, we can can also write cross
+products in index notation:
+\[
+	(\mathbf{A} \times \mathbf{B})^{i} = \epsilon^{ijk} A_jB_k
+\]
+This index notation also gives us a very clean method of proving certain properties of the cross product.
+Recall that if \( \mathbf{B} = c \mathbf{A} \), then the cross product is zero. Writing this out in index
+notation:
+\[
+	(\mathbf{A} \times \mathbf{B})^{i} = c \epsilon^{ijk} A_j A_k
+\]
+Now let's consider what happens when you swap \( j \) and \( k \). It doesn't affect the \( A_j \) and \( A_k \), 
+but it will affect the \( \epsilon^{ijk} \), since we have changed form a symmetric to antisymmetric
+permutation:
+\[
+	c \epsilon^{ijk} A_j A_k = - c \epsilon^{ikj} A_j A_k = - c \epsilon^{ikj} A_k A_j = - c
+	\epsilon^{ijk}A_j A_k
+\]
+The last swap from \( \epsilon^{ikj} \) to \( \epsilon^{ijk} \) is allowed since the multiplication \( A_k
+A_j \) is symmetric, so we're not performing a "index swap"; we're instead making the 
+\textit{substitution} from \( j \to k \) and \( k \to j \). So, we don't have to change the sign on \(
+\epsilon^{ijk} \) as if we're cycling through indices. As a result of this, we now have an equality where a
+quantity is equal to the negative of itself, and hence it must be zero. 
+
+\begin{remark}
+	This is something you can do in general when you have both symmetric and antisymmetric indices. In
+	this case, \( A_j A_k \) is symmetric since swapping \( j \) and \( k \) do nothing, whereas the
+	Levi-Civita is antisymmetric since swapping \( j \) and \( k \) changes its sign. Whenever we have
+	symmetric and andisymmetric indices, the above manipulation always works and results in the conclusion
+	that it must be zero.    
+\end{remark}
+
+Recall last time we mentioned that not everything that has indices is a tensor, and \( \epsilon^{ijk} \) is
+an example of one such case. The reason is because \( \epsilon^{ijk} \) doesn't transform like a tensor, and
+we'll see that explicitly now. First, recall that vectors and dual vectors transform as:
+\begin{align}
+	\label{transform-vectors} \text{vectors}: & v^{i} \to v'^{i} = R^{i}_j v^{j}\\
+	\label{transform-dual-vectors} \text{dual vectors}: & v_i \to v'_{i} = (R^{-1})^{j}_i v_j\\
+	\label{transform-tensors} \text{tensors}: & T_{ijk} \to T'_{ijk} = (R^{-1})^{a}_i (R^{-1})^{b}_j (R^{-1})^{c}_k T_{abc}
+\end{align}
+but the Levi-Civita symbol doesn't transform like this. Take \cref{levi-civita-determinant} and replace \( M
+\) with the rotation matrix:
+\[
+	\epsilon_{ijk} (R^{-1})^{i}_a (R^{-1})^{j}_b (R^{-1})^{k}_c = \epsilon_{abc} \det (R^{-1})
+\]
+this looks very similar to how the tensor transforms (\cref{transform-tensors}), but instead of just \(
+\epsilon_{abc} \) on the right side, we have this extra \( \det (R^{-1}) \) term. Hence, it doesn't transform
+as a tensor, and is thus not one. However, in special coordinate systems where \( \det (R^{-1}) = 1 \) (like
+\( \R^3 \), for instance), then \( \epsilon_{ijk} \) functionally becomes a tensor. In general \(
+\epsilon_{ijk} \) is called a \textit{tensor density}, a term useful in differential geometry, and something
+we will mention but not delve deeper. Another example illustrating the usefulness of the Levi-Civita tensor
+is shown below:
+\begin{example}[Curl of a Gradient]
+	We prove that the curl of the gradient of a scalar field, \( \nabla \times \nabla \lambda \) must be
+	zero. In index notation, one can write this equation as:
+	\[
+		(\nabla \times \nabla \lambda)^{i} = \epsilon^{ijk} \partial_j \partial_k \lambda 
+	\]
+	and again we see that the indices \( j \) and \( k \) are symmetric in the two partial derivatives \(
+	\partial_j \partial_k \), and antisymmetric in the Levi-Civita symbol, so this must be zero. More
+	explicitly:
+	\begin{align*}
+		(\nabla \times \nabla \lambda)^{i} &= \epsilon^{ijk} \partial_j \partial_k \lambda \\
+		&= \epsilon^{ijk} \partial_k \partial_j \lambda \\ 
+		&= -\epsilon^{ikj} \partial_k \partial_j \lambda \\
+		&= -\epsilon^{ijk}\partial_j \partial_k \lambda 
+	\end{align*}
+	and hence it's equal to the negative of itself, so it must be zeros. 
+\end{example}	
+Just to illustrate how useful index notation is, the same proof written out without index notation looks
+something like this:
+\[
+	\nabla \times (\nabla f) = \left( \pdv{f}{y}{z} - \pdv{f}{z}{y}, \pdv{f}{z}{x} - \pdv{f}{x}{z},
+	\pdv{f}{x}{y} - \pdv{f}{y}{x} \right)
+\]
+which looks far less clean than the same proof using index notation.  
+
+
+\subsection{Curvilinear Notation}
+
+When we describe a physical system, the coordinate system we choose may not be composed of "straight lines"
+like they are in Cartesian coordinates. For instance, polar coordinates \( (r, \theta) \) is an instance of a
+\textit{curvilinear system}, where the two coordinates \( \hat{r} \) and \( \hat{\phi} \) are
+\textit{linearly independent}, but they don't trace out straight lines:
+\begin{figure}
+	\begin{center}
+		\begin{tikzpicture}:w
+			\draw (-2, 0) -- (2, 0); 
+			\draw (0, -2)-- (0, 2); 
+			% \draw (1, 0) arc[radius = 1, start angle = 0, end angle = 360];
+			\draw[-stealth, red] (0, 0) -- (30:1) node[right] {\( \hat{r} \)};
+			\draw[-stealth, blue] (30:1) -- ($(30:1)!30!(31:1)$) node[left] {\( \hat{\phi} \)};
+		\end{tikzpicture}
+	\end{center}
+	\caption{Polar coordinates.} 
+\end{figure}
+We can then further generalize this notion, by introducing three generalized curvilinear unit vectors \(
+\hat{u}, \hat{v} \), and \( \hat{w} \), which follow the curves \( f(u) \), \( g(v) \), and \( h(w) \). The
+generalized displacement vector is then written as:
+\[
+	d \boldsymbol{\ell} = (f \diff u) \hat{\mathbf{u}} + (g \diff v) \hat{\mathbf{v}} + (h \diff w) \hat{\mathbf{w}}
+\]
+As an example, the Cartesian and polar versions of this are:
+\begin{align*}
+	\text{Cartesian: } d \boldsymbol{\ell} &= dx \mathbf{\hat{x}} + dy  \hat{\mathbf{y}} + dz \hat{\mathbf{z}} \\ 
+	\text{Polar: } d \boldsymbol{\ell} &= dr \mathbf{\hat{r}} + d \theta \hat{\boldsymbol{\theta}} +  r \sin
+	\theta \diff \phi \hat{\boldsymbol{\phi}}
+\end{align*}
+
+In the case of polar coordinates, the functions are \( f = 1, g = r, h = r \sin \theta \). With this in
+place, we can now start to define the gradient and divergence. 
+
+\subsubsection{Gradient}
+The gradient is defined as follows:
+
+\begin{definition}[Gradient]
+	Given a scalar function \( t \), the \textit{gradient} of \( t \) (written \( \nabla t \)) is the vector
+	defined such that:
+	\begin{equation}
+		\label{gradient-def}
+		dt = (\nabla t ) \cdot \diff \boldsymbol{\ell} = (\nabla f)_u f \diff u + (\nabla f)_v g \diff v +
+		(\nabla f)_w h \diff w
+	\end{equation}
+	that is, \( dt \) represents a infinitesimal change in the value of \( t \).  
+\end{definition}
+
+While this is the definition of the gradient, there is a simpler form that we'll always work with. We know
+by the chain rule:
+\[
+	dt = \pdv{t}{u} \diff u + \pdv{t}{v} \diff v + \pdv{t}{w} \diff w
+\]
+so, comparing this with \cref{gradient-def} means that we have the following expression for the gradient:
+\begin{equation}
+	\label{gradient-eq}
+	\nabla t = \frac{1}{f} \pdv{f}{u} \hat{\mathbf{u}} + \frac{1}{g} \pdv{g}{v} \hat{\mathbf{v}} +
+	\frac{1}{h} \pdv{h}{w} \hat{\mathbf{w}}
+\end{equation}
+this is the one that we will use almost all the time. 
+
+\subsubsection{Divergence}
+Formally, the divergence of a vector field is the scalar field such that the divergence theorem is true.
+
+\begin{theorem}[Divergence Theorem]
+	Given a vector field \( \mathbf{V} \), the divergence theorem stateS:
+	\begin{equation}
+		\label{divergnece-def}
+		\oint \mathbf{V} \cdot \diff \mathbf{u} = \int (\nabla \cdot \mathbf{V}) \diff \tau
+	\end{equation}
+\end{theorem}
+on the left side of \cref{divergnece-def} is a surface integral over some surface, and on the right is a
+volume integral of the divergence, with \( \diff \tau \) being an infinitesimal volume element. 
+Intuitively, given a vector field \( \mathbf{V} \), the divergence
+measures whether the vectors are flowing toward or away from a given point in space. In Cartesian
+coordinates, imagine taking a small volume in space and calculating the divergence in the \( \hat{\mathbf{x}} \)
+direction:
+
+[INSERT TIKZ HERE]
+
+Then we get:
+\[
+	v_x \diff y \diff z \eval_{(x + dx, y, z)} - v_x \diff y \diff z \eval_{(x, y, z)} 
+\]
+We can then write this as a derivative with respect \( x \) of the quantity \( v_x \diff y \diff z \):
+\[
+	\pdv{x} (v_x \diff y \diff z) \diff x = \frac{1}{\diff y \diff z} \pdv{x} (v_x \diff y \diff z) \diff \tau
+\]
+we can genearlize this now to curvilinear coordinates:
+\[
+	\frac{1}{(g \diff v)(h \diff w)} \pdv{u} (v_u g \diff v \ h \diff w) fgh \diff u \diff v \diff w
+\]
+Just to explain where all the pieces are coming from: \( dy = g \diff v \) and \( dz = h \diff w \) in the
+denominator. Then, \( d\tau = fgh \diff u \diff v \diff w \) since \( \diff \tau \) represents an
+infinitesimal volume. We can now make some cancellations and get:
+\[
+	\pdv{u} (f v_u g \diff v h \diff w) \diff u
+\]
+and this is the flux in the \( \hat{\mathbf{u}} \) direction in curvilinear coordinates. 
+
+
+
+ 

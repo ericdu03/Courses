@@ -1,0 +1,241 @@
+\section{September 9}
+Today, we will discuss the convergence of SGD, and also look at some other alternatives to momentum that we
+can use to speed up gradient descent. 
+
+\subsection{SGD Convergence}
+Here, we will prove that even though SGD is a probabilistic process, we can still achieve convergence, even
+with a constant step size. Recall that our setup is as follows: we want to solve the equation
+\[
+	\mathbf{X}\mathbf{w} = \mathbf{y}
+\]
+where \( \mathbf{X} \in \R^{n \times d} \), and because we are using SGD, we will always choose a subset of
+the total dataset, meaning that this equation is always going to be an underdetermined system. Let \(
+\mathbf{w}^{*} \) be the minimum norm solution, and to make things simpler, we will use a batch size of 1
+(this just makes the math easier). We will first reformulate the problem by writing the equation as a
+problem of errors: 
+\[
+	\mathbf{X}(\mathbf{w} - \mathbf{w}^{*}) = \mathbf{X} \mathbf{q} = 0
+\]
+Solving for \( \mathbf{q} \) is equivalent to solving for \( \mathbf{w} \), since \( \mathbf{q}^{*} =
+-\mathbf{w}^{*} \) by definition. Now, perform SVD on \( \mathbf{X} \):
+\begin{align*}
+	\mathbf{X}\mathbf{q} &= \mathbf{U} \boldsymbol{\Sigma} \mathbf{V}^{\top}\mathbf{q}\\
+						 &= \mathbf{U} \begin{bmatrix} \Sigma & 0 \end{bmatrix}\mathbf{V}^{\top} \mathbf{q} \\ 
+						 &= \tilde{\mathbf{X}} \mathbf{z} 
+\end{align*}
+Note we only have zeros along the columns of \( \boldsymbol{\Sigma} \), since this is an underdetermined
+system. Then, we define \( \tilde{\mathbf{X}} = \mathbf{U} \boldsymbol{\Sigma} \), and \( \mathbf{z} =
+\mathbf{V}^{\top} \mathbf{q} \). This transformation allows us to treat the matrices as full-rank, something
+we couldn't do before. Now, you can show (for homework) that:
+\[
+	\mathbf{z}_{0} = \mathbf{V}^{\top} \mathbf{q}_{0} = \mathbf{V}^{\top} (- \mathbf{w}^{*}) = -
+	\begin{bmatrix} \boldsymbol{\Sigma}^{-1} \mathbf{U}^{\top} \mathbf{y}\\ 0 \end{bmatrix}
+\]
+and we can also prove that there are \( d - n \) zero entries in the column matrix. You can also show that
+the \( i \)-th row of the original equation is the \( i \)-th row of the new equation, this is also fairly
+easy to do.  Now, we do SGD with with \( \mathbf{z}_{t} \). The update equation is:
+\[
+	\mathbf{z}_{t + 1} = \mathbf{z}_{t} - 2 \eta \tilde{\mathbf{X}}^{\top} \tilde{\mathbf{X}} \mathbf{z}_{0}
+\]
+Recall that we are using the squared loss \( \mathcal{L} = \|\tilde{\mathbf{X}} \mathbf{z}\|_2^2 \), so 
+\( \nabla L = 2 \tilde{\mathbf{X}}^{\top} \tilde{\mathbf{X}} \mathbf{z} \). For batch size 1, the update
+equation transforms into:
+\[
+	\mathbf{z}_{t + 1} = \mathbf{z}_{t} - 2 \eta \tilde{\mathbf{X}}_{I_t} \tilde{\mathbf{X}}_{I_t}^{\top}
+	\mathbf{z}^{\top}
+\]
+With this formulation, we aim to prove that the loss goes to zero, which would imply that \( z \) also goes
+to zero. To do this, we aim to show that the loss strictly decreases, and that there is constant "downward
+pressure". That is, we want to show
+\[
+	\E[\mathcal{L}(\mathbf{z}_{t + 1})] \leq C \mathcal{L}(\mathbf{z}_t)
+\]
+This way, the loss cannot converge monotonically to a value above zero either, since the above equation would
+imply that had it converged to a nonzero value we could decrease if further, a contradiction. Now, to show
+this, we first write the loss as:
+\[
+	\mathcal{L}(\mathbf{z}_{t + 1}) = \mathcal{L}(\mathbf{z}_t + \mathbf{z}_{t + 1} - \mathbf{z}_t) =
+	\mathcal{L}(\mathbf{z}_t) + A + B
+\]
+from here, it is possible to show that the values for \( A \) and \( B \) are:
+\[
+	A = 2 \mathbf{z}_t \mathbf{X}^{\top} \mathbf{X} (\mathbf{z}_{t + 1} - \mathbf{z}_t), \quad B =
+	(\mathbf{z}_{t + 1} - \mathbf{z}_t) \mathbf{X}^{\top} \mathbf{X} (\mathbf{z}_{t + 1} - \mathbf{z}_t)
+\]
+Now, to find \( \E[\mathbf{z}_{t + 1}] \), we do this step by step, starting with \( \E[A \mid \mathbf{z}_t]
+\):
+\[
+	\E[A \mid \mathbf{z}_t] = 2 \mathbf{z}_t^{\top} \mathbf{X}^{\top} \mathbf{X} \left(\E[\mathbf{z}_{t + 1} -
+	\mathbf{z}_t \mid \mathbf{z}_t] \right)
+\]
+Note we can bring the \( \mathbf{z}_t \) and \( \mathbf{X} \) outside of the expectation because they are
+constants when calculating \( \mathbf{z}_{t + 1} \). What actually matters is the \( \mathbf{z}_{t + 1} -
+\mathbf{z}_t \) term, which we can rewrite using the update equation:
+\[
+	\E[A \mid \mathbf{z}_t] = 2 \mathbf{z}_t ^{\top} \mathbf{X}^{\top} \mathbf{X} (- 2 \eta)
+	\left( \E[\tilde{\mathbf{X}}_{I_t} \tilde{\mathbf{X}}_{I_t}^{\top} \mid \mathbf{z}_t]\right)
+\]
+Since each point in our data is equally likely to be chosen, then we can write:
+\[
+	\E[\tilde{\mathbf{X}}_{I_t} \tilde{\mathbf{X}}_{I_t}^{\top}] = \frac{1}{n}\sum_i \tilde{\mathbf{x}_i}
+	\mathbf{x}_i^{\top} = \frac{1}{n} \mathbf{X} \mathbf{X}^{\top}
+\]
+So, we can now write:
+\[
+	\E[A \mid \mathbf{z}_t] = -\frac{4 \eta }{n} \mathbf{z}_t ^{\top} \tilde{\mathbf{X}}^{\top}
+	\tilde{\mathbf{X}} \left(\tilde{\mathbf{X}}^{\top} \tilde{\mathbf{X}} \mathbf{z}_t\right)
+\]
+Now we focus on the term in parentheses. \( \mathbf{X}^{\top} \mathbf{X} \) is an inner product that just
+scales our vector \( \mathbf{z}_t \), and the magnitude of that scaling is given by the singular values of \(
+\mathbf{X}\).\footnote{You can pretty easily reason this by considering this in the SVD basis, if not just
+reason it out intuitively by realizing that singular values describe scale factors.} As such, we can lower
+bound this by the \textit{worst case}, in which case this is scaled by \( \sigma_\text{min}^2 \). Therefore,
+we can write the inequality:
+\[
+	\E[A \mid \mathbf{z}_{t}] \leq -\frac{4 \eta}{n} \mathbf{z}_t^{\top} \tilde{\mathbf{X}}^{\top}
+	\tilde{\mathbf{X}} \sigma_\text{min}^2 = -\frac{4 \eta}{n}\sigma_\text{min}^2 \mathcal{L}(\mathbf{z}_t)
+\]
+The prefactor can just be written as some constant \( c_1 \eta \). Now we do the same for \( B \):
+\[
+	\E[B \mid \mathbf{z}_t] = \E \left[ (\mathbf{z}_{t + 1} - \mathbf{z}_t) \tilde{\mathbf{X}^{\top}
+	\mathbf{X}} (\mathbf{z}_{t + 1} - \mathbf{z}_t) \right] \leq 4 \eta^2 \sigma_\text{max}^2
+	\mathbf{z}^{\top}_t \E\left[ \tilde{\mathbf{X}}_{I_t} \tilde{\mathbf{X}}_{I_t}^{\top} \tilde{\mathbf{X}}_{I_t}
+	\tilde{\mathbf{X}}_{I_t}^{\top}\right]\tilde{\mathbf{z}_t}
+\]
+Note that because our inequality is positive, the worst case is given by the maximum singular value, as
+opposed to the minimum as we were getting earlier. Looking at the new expectation term we get the we have an inner product in the middle of \(
+\tilde{\mathbf{X}}_{I_t}^{\top} \tilde{\mathbf{X}}_{I_t} \), which is just the norm of the data points. This
+can be pulled out of the expectation since this is just a number, call it \( \rho^2 \), so we ultimately get:
+\[
+	\E[B \mid \mathbf{z}_t] \leq 4 \eta^2 \sigma_\text{max}^2 \rho^2 \mathbf{z}^{\top}_t \E\left[
+	\tilde{\mathbf{X}}_{I_t} \tilde{\mathbf{X}}_{I_t} \right] \mathbf{z}_t
+\]
+Recalling that the loss we are using is \( \mathcal{L} = \|\mathbf{X}\mathbf{z}\| \), then the remaining
+matrix terms just make up the loss, and so we finally get:
+\[
+	\E[B \mid \mathbf{z}_t] \leq 4 \eta^2 \sigma_\text{max}^2 \rho^2 \mathcal{L}(\mathbf{w}_t) = c_2 \eta^2
+	\mathcal{L}(\mathbf{z}_t)
+\]
+We can now finally put it all together:
+\[
+	\E[\mathcal{L}(\mathbf{z}_{t + 1}) \mid \mathbf{z}_t] \leq (1 - c_1 \eta + c_2 \eta^2)
+	\mathcal{L}(\mathbf{z}_t)
+\]
+For sufficiently small \( \eta \), we can make this prefactor negative, and hence we prove the downward
+pressure component. The remaining conditions are easy: zero loss does imply \( \mathbf{z} = 0 \), since \(
+\mathbf{X} \) is nonzero. Further, the loss is bounded below by zero since it is a Euclidean norm. With this,
+we successfully prove that SGD does converge, even with a constant step size \( \eta \). 
+
+There are some key points that are worth highlighting with this proof. Firstly, notice that the values of our
+data points and the norms play a large role in the convergence of SGD. %Say more about this. 
+
+\subsection{Adam}
+Gradient descent, while a powerful algorithm, does have some issues. For instance, gradient descent
+algorithms tend to have trouble when you have a very large spread of singular values -- in such a case, you'd
+like to walk fast along the large singular values, but the "medium valued" singular values, due to the
+regularization nature of gradient descent, are traversed very slowly. To fix this, we seek to
+\textit{normalize} the gradients, so that the medium-valued singular values are also traversed nonetheless.
+Recall our update equation for gradient descent:
+\[
+	\mathbf{w}_{t + 1} = \mathbf{w}_t - \eta \nabla_w \mathcal{L}(\mathbf{w})\eval_{\mathbf{w} = \mathbf{w}_t}
+\]
+Now, we first introduce two new vectors that will replace \( \mathbf{w} \):
+\[
+	\mathbf{m}_t = \nabla_{\mathbf{w}}\mathcal{L}(\mathbf{w}), \quad \mathbf{v}_t = \left(
+	\nabla_{\mathbf{w}} \mathcal{L}(\mathbf{w}) \right)^2
+\]
+In other words, \( \mathbf{m}_t \) is the gradient, and \( \mathbf{v} \) is the squared gradient. Then, to
+normalize the gradient, we use the following update equation:
+\[
+	\mathbf{w}_{t + 1} = \mathbf{w}_{t} - \eta \frac{\mathbf{m}_{t + 1}}{\sqrt{\mathbf{v}_{t + 1}} + \epsilon}
+\]
+Note that if \( \epsilon = 0 \), then the fraction we produced just extracts the sign of the gradient. By
+doing this, what we've effectively done is normalize the gradient so that our gradient descent is no longer
+affected by the magnitude of the gradients, so that all our singular values are treated more or less equally.
+The purpose of the \( \epsilon \) is to avoid a division by zero, if that ever happens. It is a
+hyperparameter we need to choose though.
+
+Now, when we get close to the optimum point, because the update equation only takes into account the sign of
+the gradient, this means that we actually end up bouncing around the optimum point instead of converging
+toward it. To smooth out these "bumps", we need to implement a decay term:
+\begin{align*}
+	\mathbf{m}_{t + 1} &= \beta \mathbf{m}_t + (1 - \beta) \nabla_{\mathbf{w}}\mathcal{L}(\mathbf{w}_t)\\
+	\mathbf{v}_{t + 1} &= \delta \mathbf{v}_t + (1 - \delta) \left( \nabla_{\mathbf{w}}
+	\mathcal{L}(\mathbf{w}) \right)^2 
+\end{align*}
+The last thing we will do to this equation is to fix the fact that with this formulation, the gradient starts
+descending very slowly when we don't need it to at the very beginning. To fix this, we add a "bias
+correction" to the equation:
+\[
+	\tilde{\mathbf{m}}_{t} = \frac{\mathbf{m}_{t + 1}}{1 - \beta^{t + 1}}, \quad \tilde{\mathbf{v}_{t + 1}} =
+	\frac{\mathbf{v}_{t + 1}}{1 - \delta^{t + 1}}
+\]
+This way, the gradient shrinks over time, and offers both the precision we need near convergence and the
+large steps we ideally want in early iterations.  
+
+Note that the price we pay with having less computation is a
+higher memory requirement. In gradient descent with momentum, we require twice the memory compared to classic
+GD because of the momenum term. With Adam, we require three times the memory, since we need to compute the
+gradient, and also introduce the new vectors \( \mathbf{m} \) and \( \mathbf{v} \), each of which takes up
+memory.   
+
+\subsection{AdamW: Adam with Weight Decay}
+This is a slight modification to the adam update equation, that emulates the weight decay we see with ridge
+regression. Recall that in ridge, our update equation is:
+\[
+	\mathbf{w}_{t + 1} = \mathbf{w}_t \left( 1 - 2 \eta \lambda \right) - \eta \nabla
+	\mathcal{L}_\mathbf{w}(\mathbf{w}_t)
+\]
+The prefactor attached to the \( \mathbf{w}_t \) term pushes the weights down according to the step size,
+which reduces the chance of overfitting. To emulate this with Adam, we add a separate weight decay
+hyperparameter to our update equation:
+\[
+	\mathbf{w}_{t + 1} = (1 - \lambda) \mathbf{w}_t - \eta \frac{\tilde{\mathbf{m}}_{t +
+	1}}{\sqrt{\tilde{\mathbf{v}}_{t + 1}} + \epsilon}
+\]
+Note that adding a ridge penalty term like we normally would would not work as well, since Adam normalizes
+the gradients. So, the only way to control the weight decay is to add a hyperparameter like this.  
+
+\subsection{Linearized Models}
+Now that we've more or less covered gradient descent, let's turn our attention to learn how these optimizers
+behave when actually implemented into a neural network. Recall that a neural network is essentially just a
+sequence of nonlinear layers with weights at every layer, followed by a final linear layer that returns an
+output:
+\begin{center}
+	\begin{tikzpicture}[scale=0.8]
+		\draw (0, 3) rectangle (2, 0);
+		\draw (4, 3) rectangle (6, 0);
+		\draw (10, 3) rectangle (12, 0);
+
+		\draw[-stealth] (2.5, 1.5) -- (3.5, 1.5);
+
+		\draw[-stealth] (6.5, 1.5) -- (7.5, 1.5);
+		\draw (8, 1.5) node {\( \dots \)};
+		\draw[-stealth] (8.5, 1.5) -- (9.5, 1.5);
+		\draw[-stealth] (12.5, 1.5) -- (13.5, 1.5);
+
+		\draw (0, 0) -- node[midway, below] {Layer 1} (2, 0);
+		\draw (4, 0) -- node[midway, below] {Layer 2} (6, 0);
+		\draw (10, 0) -- node[midway, below] {Layer \( L - 1 \)} (12, 0);
+		\draw (14, 0) -- node[midway, below] {Layer \( L \)} (16, 0);
+		\draw (14, 3) rectangle (16, 0);
+	\end{tikzpicture}
+\end{center}
+The nonlinearity of this model naturally makes this a relatively complex system. Historically, the classical
+way we solve this is by treating the first \( L - 1 \) layers as a "black box" of sorts, and focus on the
+last linear layer. This way of thinking about neural networks is useful in the case where you want to use a
+pre-trained model for a slightly different dataset -- in this case, instead of retraining the full model, you
+can freeze the weights of the first \( L - 1 \) layers, and only train the last layer for your problem. 
+
+This is a fine perspective to take, but the one we will focus on is more mathematical. It involves thinking
+of your neural network as a function \( f(\mathbf{x}, \boldsymbol{\theta}) \), where \( \mathbf{x} \) is the
+data and \( \boldsymbol{\theta} \) are the parameters. The idea then is to Taylor expand around \(
+\boldsymbol{\theta} \):
+\[
+	f(x, \theta + \delta \theta) = f(x, \theta_0) + \mean{\nabla_{\theta} f, \Delta \theta} + \dots
+\]
+We will talk more about this next lecture. 
+
+
+ 
+ 

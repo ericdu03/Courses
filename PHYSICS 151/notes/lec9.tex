@@ -1,0 +1,93 @@
+\section{September 24}
+Today, we will continue discussing propagators in the scalar 3 + 1 field theory. We will touch upon vector
+fields at the very end of the lecture. Recall that \( Z(J) \) is written as follows: 
+\[
+	Z(J) = \mathcal{C} \exp\left( -\frac{i}{2} \int \int d^{4}x d^{4}y  J(x) D(x - y)J(y)\right)
+\]
+where \( D(p^{\mu}) = \frac{1}{p^2 - m^2 + i \epsilon} \). As a reminder, we are suppressing indices and
+assuming it is understood that all of the quantities here are in fact four-vectors. Recall that we chose \( J
+= J_1 + J_2\), where \( J_1 \) and \( J_2 \) are delta functions representing particles at some arbitrary
+distance apart.
+
+One thing we will note about this expression for \( Z \) is that there are an infinite number of terms: even
+powers of \( J \) will always appear in the expansion, so usually it is more customary to calculate the
+"connected part" of \( Z \) instead. That is, we will define \( Z = e^{i W(J)} \). Omitting the constant \(
+\mathcal{C} \), we find that:
+\[
+	W(J) = -\frac{1}{2} \int \int d^{4}x d^{4}y J(x) D(x - y) J(y)
+\]
+If we now use the \( J \) that we want (the two particles), which will be two delta functions. Because we
+want to see the \( r \)-dependence, we will only worry about the cross terms, of which there are two. This is
+why we got rid of the factor of \( \frac{1}{2} \) that we see above. With this in mind, we can eventually
+write \( W \) as:
+\[
+	W(r) = - \int dx^{0} dy^{0} \int \frac{dk^{0}}{2\pi} e^{ik^{0}(x - y)^{0}} \int \frac{d^{3}k}{\left( 2\pi
+	\right)^3} \frac{e^{i \mathbf{k} (\mathbf{x}_1 - \mathbf{x}_2)}}{k^2 - m^2 + i \epsilon}
+\]
+Here we've split the temporal component from the spatial component, so that we can integrate them separately.
+The \( y^{0} \) integral gives us a delta function which then allows us to set \( k^{0} \) to zero, so we are
+eventually left with:
+\[
+	W = \int dx^{0} \int \frac{d^3k}{\left( 2\pi \right)^3}\frac{e^{i\vec k (\vec x_1 - \vec x_2)}}{k^2 + m^2}
+\]
+Solving this will eventually give us:
+\[
+	W = -\frac{1}{4 \pi r} e^{-mr}
+\]
+which denotes an attractive force! This comes directly out of our scalar field theory, meaning that we don't
+get a choice when it comes to choosing that our forces are attractive -- it comes directly out of the math.
+
+\subsection{Cauchy Integration}
+%Here, we will go into more detail about how we calculate the integral for \( W \), which uses a standard
+%method in complex analysis called Cauchy integration. For this section, forget about physics for a moment,
+%and pretend we are in a 2-dimensional flat complex space. We denote \( z = x + iy \), and the conjugate \(
+%\overline z = x - iy \).      
+
+%To solve the integrals we are interested in, we need to study the class of complex meromorphic functions.
+%These are functions that are holomorphic (infinitely differentiable) except at particular isolated points,
+%where the Laurent series has finitely many terms.\footnote{It is assumed that some basic complex analysis
+%knowledge is prerequisite for this class.} This is necessary for us, since if you go back to the equation we
+%ultimately want to solve, you'll notice that the factor of \( \frac{1}{k^2 + m^2} \) means that our function
+%is not differentiable at \( k = \pm im \), which gives us a diverging point. 
+% 
+%Now, consider the integral 
+Here, we had a section on complex integration and integrating along a contour. We covered the Cauchy
+integration formula:
+\[
+	\int_{\mathcal{C}} f(z) \diff z = 2\pi i \sum_{i = 1}^{n} \Res[f(w_i)]
+\]
+For a more detailed explanation on how to compute such integrals, consult my Physics 110B notes, available on
+my website. 
+
+\subsection{Propagators and Coulomb's Law}
+Here we will give a quick preview of what happens when you start studying other fields, such as in
+electromagnetism when the generalized vector potential \( A_{\mu} \) is used instead of a scalar field \(
+\phi \). For now, we will consider the case where we have a nonzero mass term; we will see very soon why we
+need that. In the electromagnetic case, we can show that the action can be written as:
+\[
+	S = \int d^{4}x \left\{ \frac{1}{2}A_{\mu} \left[ (\partial^2 + m^2) g^{\mu \nu} -
+	\partial^{\mu}\partial^{\nu} \right]A_\nu \right\}
+\]
+Here, just like the scalar case, the term in the square brackets is the equivalent of the matrix \( A \) in
+the Gaussian example, and its inverse is our propagator. On your homework, you will show that:
+\[
+	D_{\mu \nu}(p) = \frac{- g_{\mu \nu} + \frac{k_{\mu} k_{\nu}}{m^2}}{k^2 - m^2 + i \epsilon}
+\]
+Now you can see why we require \( m \neq 0 \). If the mass is zero, then the inverse of this equation doesn't
+exist for all \( k \) (recall that we take the limit \( \epsilon \to 0 \), so \( k = 0 \) would blow up if
+\( m = 0 \)). Now putting the propagator back, you eventually get:
+\[
+	W = \frac{1}{4 \pi r}e^{- mr}
+\]
+this denotes a purely \textit{repulsive} force for like charges! In other words, the repulsive nature of like
+charges comes as a direct result of quantum field theory, and it isn't something we get to choose. We will
+end today's lecture with a final comment about the propagator \( D \). As it turns out, there is a general
+structure for the propagators:
+\[
+	D_{\mu \nu}(p) = \frac{\sum_a \epsilon_{\mu}^{(a)} \epsilon_{\nu}^{(a)}}{k^2 - m^2 + i \epsilon}
+\]
+here, \( \epsilon^{(a)} \) denotes a "polarization" of the field, we will elaborate on this fact next
+lecture.   
+
+
+

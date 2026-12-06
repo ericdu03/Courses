@@ -1,0 +1,125 @@
+\section{September 10}
+Today, we will continue our discussion of path integrals. Recall that we left off with the matrix element:
+\[
+	\mel{q_{j + 1}}{e^{-i H_0 \delta t}}{q_j} = \int \frac{dp}{2\pi} e^{i \delta t \frac{p^2}{2m}} e^{ip
+	(q_{j + 1} - q_{j})}
+\]
+Now we are ready to put this back to get the full integral. However, note that there are in fact two ways we
+can do this: we could either take this equation and integrate out \( p \) using a Gaussian integral, or we
+could leave \( p \) as-is. If we integrate out \( p \), we get:
+\[
+	\mel{q_{j + 1}}{e^{-i H_0 \delta t}}{q_j} = \left( -\frac{im}{2 \pi \delta t} \right)^{1 / 2} 
+	\exp\left( i \delta t \frac{m}{2} \left( \frac{q_{j + 1} - q_j}{\delta t} \right)^2 \right)
+\]
+We can now plug this back to get the full integral:
+\[
+	\mel{q_F}{e^{-i H_0 T}}{q_I} = \left( -\frac{im}{2\pi \delta t} \right)^{N / 2} \int \prod_{k = 1}^{N -
+	1} dq_k \exp\left( i m \ \delta t \sum_{j = 1}^{N - 1}\left( \frac{q_{j + 1} - q_j}{2 \delta t} \right)^2 \right)
+\]
+Now we take the continuum limit \( N \to \infty \). We noted that \( (q_{j + 1} - q_j)/\delta t \) is the
+discretized velocity, so in the continuum this changes to \( \dot q \). The summation along with the \(
+\sum \delta t \) turns into an integral \( \int dt \). Further, our product \( dq_k \) turns into this
+continuous object \( Dq(t) \) that represents all the possible paths. We will elaborate on what \( Dq(t) \)
+actually represents in a later lecture. With these changes, the transition probability is:
+\[
+	\mel{q_F}{e^{- i H_0 T}}{q_I} = \int_{\mathcal{M}} Dq(t) \exp \left(i \int_{0}^{T} \left[ \frac{1}{2}m \dot q^2 -
+	V(q)\right] \diff t \right)
+\]
+And that's the classical path integral formula! One thing that should immediately jump out to you is that the
+term in the exponential is just the Lagrangian. However, this is merely a coincidence and not a general rule
+-- in fact, assuming that you always get the Lagrangian here is one of the fundamental mistakes physicists
+made early while developing the theory of path integrals, which gave them incorrect formulas for ten years.
+For instance, if you took the Hamiltonian to be:
+\[
+	\tilde{H_0} = \frac{p^2}{2 f(q)}
+\]
+then you would get a correction term in the exponential that does not come from the Lagrangian. 
+
+Note that there was also another way we could have written this formula, if we hadn't integrated out \( p \).
+Had we done this, we'd need to introduce a new measure \( Dp(t) \) representing the sum over all possible \(
+p\), leading to the following expression for the path integral:
+\[
+\int_{\tilde{\mathcal{M}}} Dp(t) Dq(t) \exp\left( i \int_{0}^{T} \left[p(t) \dot q(t) - H\right] \diff t \right)
+\]
+This formulation can be argued to be more fundamental than the other expression, since it doesn't assume that
+we can always nicely integrate out \( p \). The cost though, is you pick up another seemingly intractable
+term \( Dp(t) \).
+
+\subsection{Gaussians}
+Here, we will review some Gaussian identities we will need throughout this course. We start with the most
+basic identity:
+\[
+	G = \int_{-\infty}^{\infty}e^{- \frac{1}{2}x^2} = \sqrt{2\pi}
+\]
+This is a fairly standard integral, so it is useful to remember how to solve this. First, we duplicate \( G
+\) and compute \( G^2 \):
+\[
+	G^2 = \int_{-\infty}^{\infty} e^{- \frac{1}{2}x^2} \diff x \int_{-\infty}^{\infty}e^{-\frac{1}{2}y^2}
+	\diff y = \int_{-\infty}^{\infty}\int_{-\infty}^{\infty} e^{- \frac{1}{2}(x^2 + y^2)} \diff x \diff y
+\]
+We then transition into polar coordinates, and using \( x^2 + y^2 = r^2 \), which turns the integral into:
+\[
+	\int_{0}^{\infty} \int_{0}^{2\pi} r e^{\frac{1}{2}r^2} \diff \theta \diff r = 2\pi
+	\int_{-\infty}^{\infty}re^{\frac{1}{2}r^2} = 2\pi
+\]
+From here, we conclude that \( G^2 = 2\pi \), and hence \( G = \sqrt{2\pi} \). There are also other variants
+to remember:
+\[
+	\int_{-\infty}^{\infty}e^{- \frac{1}{2}ax^2 }\diff x = \left( \frac{2\pi}{a} \right)^{1 / 2}
+\]
+This can be solved using the previous identity, via an easy change of variables \( x \to ax \). Adding a
+linear term to this integral:
+\[
+	\int_{-\infty}^{\infty} e^{-\frac{1}{2}ax^2 + Jx} = \left( \frac{2\pi}{a} \right)^{1 / 2} e^{J^2 / 2a}
+\]
+We can then replace \( a \) and \( J \) by complex versions \( J \to iJ \) and \( a \to ia \):
+\[
+	\int_{-\infty}^{\infty}e^{-\frac{1}{2}ax^2 + i Jx} = \left( \frac{2\pi}{a} \right)^{1 / 2} e^{- J^2 / 2a}
+	\quad \int_{-\infty}^{\infty} e^{-\frac{1}{2} ax^2 + i J x} = \left( \frac{2\pi i}{a} \right)^{1 / 2}
+	e^{-J^2 / 2a}
+\]
+Finally, we can make one further modification and transform \( x \) into a vector, and \( A \) into a real,
+positive definite, symmetric matrix. This means that we now transform this integral into a \( N
+\)-dimensional Gaussian integral:
+\[
+	\int_{-\infty}^{\infty} \dots \int_{-\infty}^{\infty} dx^{1} \dots dx^{N} e^{-\frac{1}{2} x^{i} A_{ij}
+	x^{j} + J_i x^{i}} = \sqrt{\frac{(2\pi)^{N}}{\det(A)}} e^{\frac{1}{2}J_i (A^{-1})^{ij}J_j}
+\]
+\subsection{Correlation Functions}
+With these Gaussian integrals, we can use them to calculate correlation functions, which we will use a lot
+throughout this course. We will use the angle brackets \( \mean{x} \) to denote a correlation function. For
+instance:
+\[
+	\mean{x^{2n}} = \frac{\int e^{-\frac{1}{2}ax^2} x^{2n} \diff x}{\int e^{-\frac{1}{2}ax^2} \diff x}
+\]
+The trick is to essentially throw whatever is in the angle brackets into the integrand with a Gaussian, and
+divide by the standard Gaussian integral to get rid of the normalization factor. This integral has a fairly
+nice expression:
+\[
+	\mean{x^{2n}} = \frac{1}{a^{n}}(2n - 1)(2n - 3) \dots \cdot 5 \cdot 3 \cdot 1 = \frac{1}{a^{n}}(2n - 1)!!
+\]
+There are also some others we should mention:
+\[
+	\mean{x^{i}x^{j}} = A^{-1}_{ij}
+\]
+This will be proven in homework. In general, you have
+\[
+	\mean{x_i x_j \dots x_k x_l} = \sum_\text{perms} \left( A^{-1} \right)_{ab} \dots (A^{-1})_{cd}
+\]
+You will be proving all of these in homework, so we won't go over it in much more detail than this. Next
+time, we will examine more closely the quantity in the exponent of the path integral. Recall that the
+exponent is:
+\[
+	\exp\left( \delta t \left[ im \sum_{j = 1}^{N - 1} \left( \frac{q_{j + 1} - q_j}{2 \delta t} \right)^2 \right] \right)
+\]
+We can keep the discretized sum, and multiply the factor of \( \delta t \) in to get a modified expression
+for the exponent:
+\[
+	\exp\left( i \sum_{j = 1}^{N - 1} \frac{(q_{j + 1} - q_j)^2}{\delta t} \right)
+\]
+which is an equally valid expression. But this formulation suggests something profound about the dimension of
+\( q \) in relation to \( t \). Since the exponential should be a dimensionless quantity, this implies that
+the dimension of \( q^2 \), which we denote as \( [q^2] \), should be equivalent to that of \( [t] \). We
+will explore more consequences of this next lecture. 
+ 
+     

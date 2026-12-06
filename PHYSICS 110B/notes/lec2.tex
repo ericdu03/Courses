@@ -21,7 +21,7 @@ and since these two quantities must be equal at all times, then we arrive at the
 continuity equation for charge:
 \begin{equation}
 	\label{charge continuity}
-	\pdv{\rho(\mathbf{r}, t)}{t} = - \div \mathbf{J}
+	\pdv{\rho(\mathbf{r}, t)}{t} = - \nabla \cdot \mathbf{J}
 \end{equation}
 
 \subsection{Poynting's Theorem}
@@ -74,11 +74,11 @@ math. Review the index notation from 110A if you need to, but the integrand beco
 	&= -\epsilon^{ijk}\partial_j (B_k E_i) + \epsilon^{kji} B_k (\partial_j E_i) 
 \end{align*}
 Note that the Levi-Civita tensor \( \epsilon^{ijk} \) does not change under cyclic permutations of summation,
-but changes sign when we perform a swap of two adjacent indices. Now, the first term gives \( \div(\mathbf{E}
+but changes sign when we perform a swap of two adjacent indices. Now, the first term gives \( \nabla \cdot(\mathbf{E}
 \times \mathbf{B})\), and the second term gives \( \mathbf{B} \cdot (\curl \mathbf{E}) \). So, the first
 integral becomes:
 \[
-	-\frac{1}{\mu_0} \int_{\mathcal{V}} \div(\mathbf{E} \times \mathbf{B}) \diff \tau +
+	-\frac{1}{\mu_0} \int_{\mathcal{V}} \nabla \cdot (\mathbf{E} \times \mathbf{B}) \diff \tau +
 	\frac{1}{\mu_0}\int_{\mathcal{V}} \mathbf{B} \cdot (\curl \mathbf{E}) \diff \tau 
 \]
 Now finally, we can use Faraday's law (eq. \ref{faraday-law}) to write \( \curl \mathbf{E} = -\partial_t
@@ -105,7 +105,7 @@ Moving the first term to the left hand side:
 \end{equation}
 This final equation known as Poynting's theorem. Essentially, you can read it as follows:
 \[
-	\dv{t}(E_\text{particle} + E_\text{electric} + E_\text{magnetic}) = -\frac{1}{\mu_0} \oint_{\partial
+	\dv{t}\left(E_\text{particle} + E_\text{electric} + E_\text{magnetic}\right) = -\frac{1}{\mu_0} \oint_{\partial
 	\mathcal{V}} (\mathbf{E} \times \mathbf{B}) \diff \mathbf{a}
 \]
 So the left hand side represents the change of energy in the volume \( \mathcal{V} \), and the right hand

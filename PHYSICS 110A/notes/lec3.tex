@@ -1,0 +1,86 @@
+\section{January 23}
+
+Today, we continue our discussion of vectors. Recall that last time, we discussed that in flat \( \R^3 \), a
+vector transforms according to:
+\[
+	v^{i} \to R^{i}_j v^{j}
+\]
+where \( \delta_{ij}R^{i}_k R^{j}_m = \delta_{km} \), and \( \det(R^{i}_j) = 1 \). Now, we will introduce
+dual vectors. 
+
+\subsection{Dual Vectors}
+Formally, a dual vector \( \mathbf{w}  \) is a linear
+mapping that maps vectors to scalars, so \( \mathbf{w} \) is defined as:
+\[
+	\mathbf{w} : \R^{3} \to \R
+\]
+Given the vectors and the metric \( \delta_{ij} \), then there's a natural way we can define the kind of dual
+vector we'll concern ourselves with. Intuitively, if we have a vector \( \mathbf{w} \), one way we can get a
+scalar from it is to take its dot product with some other vector \( \mathbf{v} \):
+\[
+	\mathbf{v} \cdot \mathbf{w} = (\delta_{ij} v^{j}) w^{i}
+\]
+here, we can then \textit{define} \( v_i = \delta_{ij}v^{j} \) to be the \textit{dual} object, which takes in a vector
+\( \mathbf{w} \) and spits out a scalar. You may have seen this notation in quantum mechanics already, where
+bras \( \bra{\psi} \) and kets \( \ket{\psi} \) are also vectors and duals. One nice property of flat 3D
+space is that the dual vector \( v_i \) and its associated vector \( v^{i} \) actually have the same numerical value
+since the metric \( \delta_{ij} \) that connects them is the identity, but this is not true generally. Again,
+we can use special relativity as an example, where the metric is the Minkowski metric:
+\[
+	\eta = \begin{pmatrix} -1 &  & & \\ & 1 & & \\ & & 1 & \\ & & & 1 \end{pmatrix}
+\]
+in this case, given a vector \( A^{\mu} = (A^{0}, A^{1}, A^2, A^3) \), its dual is given by:
+\[
+	A_\mu = \eta_{\mu \nu} A^{\nu}
+\]
+in which case \( A_0 = \eta_{0 \nu}A^{\nu} = \eta_{00} A^{0} = -A^{0} \), so we see that the dual \( A_{\mu}
+\) is not equal to \( A^{\mu} \) in numerical value. Because the dual \( v_i w^{i} \) is a scalar (and more
+importantly, defined as a dot product), we want this quantity \( v_i w^{i} \) to be invariant under rotation.
+This requires \( v_i \) to transform as:
+\[
+	v_i \to (R^{-1})^{k}_i v_k
+\]
+where \( (R^{-1})^{k}_i \) is the \textit{inverse rotation matrix}, such that \( (R^{-1})^{k} R^{i}_j =
+\delta^{k}_j \). Let's check that this actually preserves the dot product:
+\begin{align*}
+	v_i' w^{i} &=  (R^{-1})^{k}_i v_k R^{i}_j w^{j} \\ 
+	&= (R^{-1})^{k}_i R^{i}_j v_k w^{j} \\ 
+	&= \delta^{k}_j v_k w^{j} \\ 
+	&= v_j w^{j} 
+\end{align*}
+as desired. The last thing we will show is that the inverse of the rotation matrix is its transpose, a
+property we used at the end of last lecture without proof. We start with the equation:
+\[
+	\delta_{ij} R^{i}_k R^{j}_m = \delta_{km}
+\]
+and multiply on the right by \( R^{-1} \) on both sides:
+\[
+	\delta_{ij} R^{i}_k R^{j}_m (R^{-1})^{m}_n = \delta_{km} (R^{-1})^{m}_n
+\]
+\( R^{j}_m (R^{-1})^{m}_n = \delta^{j}_n \) since we multiply \( R \) with its inverse, so we get:
+\[
+	\delta_{ij} R^{i}_k \delta^{j}_n = \delta_{km} (R^{-1})^{m}_n
+\]
+Now, define \( R_{ik} \equiv \delta_{ij} R^{j}_k \) and \( R^{ij} = \delta^{jm} R^{i}_m \). This allows us to
+absorb the first two terms on the left hand side into one, and obtain:
+\[
+	R_{jk} \delta^{j}_n = \delta_{km}(R^{-1})^{m}_n
+\]
+Finally, since \( \delta^{j}_n \) just replaces \( j \) with \( n \) and \( \delta_{km} \) replaces \( k \) with \(
+n\), we get the equality:
+\[
+	R_{nk} = (R^{-1})_{kn}
+\]
+which essentially tells us that the inverse of \( R \) is its transpose. 
+This also agrees with what we already know about \( R \) as it's an orthogonal matrix, which satisfies the
+property that \( R^{-1} = R^{\top} \). As a side note, the location of the indices don't matter in this
+particular case, since we can raise any arbitrary index by using the delta:
+\[
+	\delta^{m k} R_{nk} = \delta^{m k} (R^{-1})_{kn} \implies {R^{m}}_n = {(R^{-1})_n}^m
+\]
+here, we need to make a distinction about first and second indices: on the left, we contract the second index
+in \( R_{nk} \) but on the left, we contract the first. So, while both matrices have only one upper and lower
+index, the order matters, and it's only after considering the order do we get the required orthogonality
+condition of \( \mathbf{R}^{-1} = \mathbf{R}^{\top}	\). 
+
+

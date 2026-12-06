@@ -1,0 +1,133 @@
+\documentclass[10pt]{article}
+\usepackage{../../local}
+\urlstyle{same}
+
+\newcommand{\classcode}{Physics 151}
+\newcommand{\classname}{Introduction to Quantum Field Theory}
+\renewcommand{\maketitle}{%
+\hrule height4pt
+\large{Eric Du \hfill \classcode}
+\newline
+\large{HW 1} \Large{\hfill \classname \hfill} \large{\today}
+\hrule height4pt \vskip .7em
+\small{Header styling inspired by the Berkeley EECS Department: \url{https://eecs.berkeley.edu/}}
+\normalsize
+}
+\linespread{1.2}
+\begin{document}
+	\maketitle
+	\section{Problem 1}
+	Verify that had we started with the Hamiltonian for a particle in a potential \( H = \hat{p}^2 / 2m +
+	V(q) \) (again the hat on \( \hat{q} \) indicates an operator) the final result would have been:
+	\[
+		\mel{q_F}{e^{-iHT}}{q_{I}} = \int Dq(t) e^{i \int_{0}^{T} \left[ \frac{1}{2} m \dot q^2 - V(q) \right]}
+	\]
+	
+	\begin{solution}
+		With the potential, the matrix element we want to calculate is:
+		\[
+			\mel{q_F}{e^{-i H T}}{q_I} = 
+			\mel{q_{j+1}}{e^{-i \delta t \left( \frac{\hat{p}^2}{2m} + V(\hat{q}) \right)}}{q_j}
+		\]
+		Splitting up the exponential, we get the following:
+		\[
+			\mel{q_{j + 1}}{e^{-i \delta t \frac{p^2}{2m} e^{-i \delta t V(\hat{q})}}}{q_j}
+		\]
+		Since \( \hat{q}\ket{q} = q \ket{q} \), then we get:
+		\[
+			\mel{q_{j + 1}}{e^{-i \delta t \frac{p^2}{2m} e^{-i \delta t V(\hat{q})}}}{q_j} = e^{-i \delta t
+			V(q)} \mel{q_{j + 1}}{e^{-i \delta t \frac{\hat{p}^2}{2m}}}{q_j}
+		\]
+		The matrix element is exactly what we calculated before in class, so we will just use the result form
+		there. According to Zee, this matrix element simplifies to:
+		\[
+			e^{-i V(q) \delta t} \left[ \left( -\frac{im}{2 \pi \delta t} \right)^{1 / 2} e^{i \delta t (m /
+			2) [(q_{j + 1} - q_{j}) / \delta t]^2} \right] = \left( -\frac{im}{2 \pi \delta t} \right)^{1 / 2}
+			e^{i \delta t \left[ (m / 2) [(q_{j + 1} - q_j) / \delta t]^2 - V(q) \right] }
+		\]
+		Now, going back to the full integral:
+		\[
+			\left( -\frac{im}{2 \pi \delta t} \right)^{N / 2} \left( \prod_{k = 1}^{N - 1} \int dq_k \ e^{i
+			\delta t \frac{m}{2} \sum_{j = 0}^{N - 1} \left( \frac{q_{j + 1} - q_{j}}{\delta t} \right)^2 -
+			V(q)}\right)
+		\]
+		Now we bring this to the continuum limit (i.e. \( \delta t \to 0 \) and \( N \to \infty \)). As we
+		saw from discussion, the \( \delta t \) and summation turn into an integral, and the first term in
+		the summation simplifies to \( (\dot q)^2 \). We leave the \( V(q) \) alone; there's nothing we can
+		do with that term. With this approach, we then get the desired result:
+		\[
+			\mel{q_F}{e^{-i H T}}{q_I} = \int_{\mathcal{M}^2} Dq(t) e^{i \int_{0}^{T} [\frac{1}{2}m \dot q^2 - V(q)]}
+		\]
+	\end{solution}
+
+	\pagebreak
+
+	\section*{Problem 2}
+	Derive
+	\[
+		\mean{x_ix_j \dots x_kx_l} = \sum_{\text{wick}} (A^{-1})_{ab} \dots (A^{-1})_{cd}
+	\]
+	where we have defined
+	\[
+		\mean{x_ix_j\dots x_k x_l} = \frac{\int_{-\infty}^{\infty}\dots \int_{-\infty}^{\infty} dx_1 \dots
+		dx_N e^{-\frac{1}{2} x \cdot A\cdot x} x_ix_j \dots x_k x_l}{\int_{-\infty}^{\infty}\dots
+		\int_{-\infty}^{\infty} dx_1 \dots dx_N e^{-\frac{1}{2} x\cdot A \cdot x}}
+	\]
+	\begin{solution}
+		First, we establish why \( \mean{x_i x_j} = A_{ij}^{-1} \) makes sense. We follow the guide that Zee
+		outlined for us in the text: first, we use (22):
+		\[
+			\int_{-\infty}^{\infty} \dots \int_{-\infty}^{\infty} dx_1 \dots dx_N = \left(
+			\frac{(2\pi)^{N}}{\det A} \right)^{1 / 2} e^{\frac{1}{2} J A ^{-1} J}
+		\]
+		To get \( \mean{x_i x_j} \), we differentiate with respect to \( J_i, J_j \) on both sides, and set
+		\( J = 0 \) after. This way, in the integrand we bring down an \( x_i, x_j \) (since the exponential
+		is linear in \( J \)). So, the left hand side is now exactly our expression \( \mean{x_ix_j} \). 
+		On the right hand side, we need to
+		differentiate \( e^{\frac{1}{2} J A^{-1} J} \) with respect to \( J_i \), and set \( J = 0 \)
+		afterwards. We should do this computation carefully:
+		\[
+			\pdv{J_i} e^{\frac{1}{2} J A^{-1} J} = e^{-\frac{1}{2}J A^{-1} J} \pdv{J_i}\left( \frac{1}{2} J_i
+			A^{-1}_{ij} J_j \right)
+		\]
+		The term in parentheses can be resolved via chain rule:
+		\[
+			\pdv{J_i} \left( \frac{1}{2}J_i A^{-1}_{ij} J_j \right) = \frac{1}{2}\left( A^{-1}_{ij} J_j + J_i
+			A^{-1}_{ij} \right)
+		\]
+		Since \( A \) is symmetric in our case, then so is \( A^{-1} \), and hence the above summation is
+		actually the same, and we can combine the indices (this is the same as just swapping \( i \to j \)
+		for the second summation, and combining both terms). Thus, we finally write
+		\[
+		 \pdv{J_i} e^{\frac{1}{2} J A^{-1} J} = e^{-\frac{1}{2} J A^{-1} J} (A^{-1} J)_i
+		\]
+		Now, we differentiate again with respect to \( J_j \). Now, this involves product rule since we have
+		two terms that depend on \( J \), but thankfully since we ultimately set \( J = 0  \) we don't have
+		to do the full computation. Firstly, we will keep our exponential term. Then, when we differentiate
+		\( (A^{-1} J)_i \), we will get an \( A^{-1}_{ij} \) term, and another term that has \( J \)
+		dependence. Since we set \( J = 0 \) afterwards, this term vanishes. As such, we get the result:
+		\[
+			\pdv[2]{J_iJ_j} e^{\frac{1}{2}J A^{-1} J} = e^{\frac{1}{2}J A^{-1} J} A_{ij}
+		\]
+		Now, to derive the full formula, we need to generalize this result, for which Zee gives us the way to
+		do it. First, the book explains that with an odd number of \( x \)'s, the integral immediately
+		vanishes since the integrand becomes odd, which is relatively obvious. For an even number of \( x
+		\)'s, the differentiation on the left hand side yields the proper correlation function, so we need
+		only focus on the right hand side.    
+
+		The rule for the right hand side is as follows: whenever you take a derivative with respect to some
+		\( J_j \), you get an \( (A^{-1} J)_j \) term coming out. Then, taking the derivative with respect to
+		\( J_k \) of this term gives you \( A^{-1}_{jk} \). In other words, the first derivative with respect
+		to \( J_j \) will extract factors of \( A^{-1} J \), and the next derivative will produce the
+		\( A^{-1}_{jk} \) term that goes into the final result. Because of the chain rule, we then multiply
+		across all possible ways we can perform this operation, which leads to the product over all
+		permutations of two indices that we see in the result. As for the "cross terms", those will vanish
+		because we ultimately set \( J = 0 \), so any terms that haven't been properly contracted will have
+		lingering \( A^{-1} J \) terms, and those will vanish. At the very end, what we get is the sum over a 
+		product of all possible ways to pair up our \( l \) derivatives, or in other words:
+		\[
+			\sum_{\text{all perms}} (A^{-1})_{ab} \dots (A^{-1})_{cd} = \sum_\text{wick} (A^{-1})_{ab} \dots
+			(A^{-1})_{cd}
+		\]
+	\end{solution}
+\end{document}

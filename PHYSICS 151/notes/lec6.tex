@@ -1,0 +1,62 @@
+\section{September 12}
+Last time, recall we solved for the transition probability:
+\[
+	\mel{q_F}{e^{-i HT}}{q_I} = \int Dq(t) e^{i \int_{0}^{T} \left[ \frac{1}{2}m \dot q^2 - V(q) \right]}
+\]
+The exponential here just so happens to be the Lagrangian, which we've discussed now that this is not always
+the case. Recall that from where we left off, we rewrote the discretized version of this sum, and simplified
+it into the form:
+\[
+	\int \prod_k dq_k e^{\frac{i}{2} \sum \frac{\left(q_{j + 1}^{a} - q_{j}^{a}\right)^2}{\delta t}}
+\]
+here the \( a \) represents an index from \( 1 \) to \( D \), denoting the number of particles we may have
+in the system. The crucial thing we want to point out here is the dimensional analysis in the exponent. In
+particular, we find that the numerator is \( q^2 \), and the denominator is \( t \). This means, if we denote
+\( [q^{a}] = L \), then \( [q^{a} q^{a}] = L^2 = [t] \). This has deep implications in regards to the kinds
+of paths we must take into account. For instance, the \( L^2 \) relationship we find in the dimension of the
+generalized coordinate \( q \) means that since \( t \) is a continuous dimension, we must take \textit{all}
+two dimensional paths that are continuous, even if they aren't differentiable! In other words,
+\textit{fractal} paths are also admissible here, as long as they are continuous. To learn more about this,
+take a graduate level QFT course, we won't go into it further into this here. There is one last detail we
+will mention though: this idea of counting dimensions will come up later in our course as well, when we look
+at the notion of a "critical dimension". In the \( \lambda \phi^{4} \) field theory, this notion of critical
+dimension will come up again, and it will help us decide things like whether the number of dimensions
+guarantees two particles to interact or not. 
+
+\subsection{QFT Proper}
+Now, we are ready to setup for a proper introduction of QFT. It is largely based on the path integral
+formulation, where we may be interested in transition probability. We usually know the initial state,
+sometimes called the "vacuum ground state", and is typically denoted by \( \ket{0} \). Our Hamiltonians are
+still written standardly:
+\[
+	H = \sum_{a = 1}^{N} \frac{1}{2m_a} (p_a)^2 + V(q_a)
+\]
+Generally, we will work in a continuum limit \( N \to \infty \), so instead of working with \( q_a(t) \), we
+will work with \( q_{\mathbf{x}}(t) \), where \( \mathbf{x} \) denotes a continuous index. Following with the
+custom of history, we will write this as \( \phi(\mathbf{x}, t) \). Though you can think of this as an
+object, it is truly best to think of this as a limit like it really is. Now, we can write down the action.
+For the free field theory, the Lagrangian is:
+\[
+	\mathcal{L}(\phi) = \frac{1}{2}\left[ \partial_{\mu} \phi^{\mu} \partial^{\mu} \phi - m^2 \phi^2 \right]
+\]
+Here, if you work out the math, you can find that the transition probability is:
+\[
+	\mathcal{Z} = \int D\phi(x) e^{i \int d^{4}x \left[ -\frac{1}{2} \phi (\partial^2 + m^2) \phi + J(x)
+	\phi(x) \right]}
+\]
+If you compare this with the previous equations we've gotten, the only notable difference is that our matrix
+\( A \) is \( \partial^2 + m^2 \), a differential operator rather than a real, symmetric matrix. Other than
+that, everything else is just a symbolic change and nothing else. 
+
+That's where we will leave this for now, we will continue this discussion next week. 
+
+\question{Author's Note:} This lecture was relatively short, because most of the time was dedicated to
+explaining the dimensional analysis, which doesn't really provide much value to the overall direction of the
+lecture. So, I decided to omit much of it, which is why this particular note is short.
+  
+
+  
+ 
+  
+ 
+

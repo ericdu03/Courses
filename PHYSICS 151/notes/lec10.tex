@@ -1,0 +1,108 @@
+\section{September 26}
+Today, we continue our discussion we left off from last time about the propagator \( D \). For free fields,
+it is possible to write the propagator \( D_{AB} \) as:
+\[
+	D_{AB}(k^{\mu}) = \frac{C_{AB}}{k^2 - m^2 + i \epsilon}
+\]
+The form of \( C_{AB} \) is always:
+\[
+	C_{AB} = \sum_{a = 1}^{N} \epsilon_{A}^{(a)} \epsilon_{B}^{(a)}
+\]
+The number of indices \( a \) depends on the number of polarizations the field admits. In the scalar case, \(
+C_{AB} = 1\), since there is only one polarization. When you have an electromagnetic field \( A_{\mu} \)
+(spin 1), we have 3 polarizations, so \( a = 1, 2, 3 \). Finally, in the case of gravity (spin 2), we have 5
+polarizations, hence \( a = 1, \dots, 5 \). The difference in the number of polarizations is what allows us
+to get different formulas for \( W \) when we plug \( D \) back to get the potential, and it is what allows
+us to conclude that electromagnetism has a naturally repulsive force whereas gravity has an attractive one.  
+ 
+Now, back to the field theory. Recall that the partition function we want to solve is:
+\[
+	Z(J) = \int D\phi \exp \left( \int d^{4}x \ \frac{1}{2}\left[ (\partial \phi)^2 - m^2 \phi^2 \right] -
+	\frac{\lambda}{4!} \phi^{4} + J \phi \right)
+\]
+For now, we will consider a baby example of this, by replacing \( \phi \) with \( q \), which makes
+explaining the next sections a bit easier, but we will eventually generalize this back to the full theory.
+Doing this replacement, it menas wqe are looking at:
+\[
+	Z(J) = \int_{-\infty}^{\infty} dq \ \exp\left( -\frac{1}{2}m^2 q^2 - \frac{\lambda}{4!} q^{4} + J q \right)
+\]
+\subsection{Connected vs. Disconnected}  
+Here, we will discuss in more detail what we meant before by a "connected" and a "disconnected" part. It is
+best to perform this argument geometrically. Recall that we defined \( W \) as follows:
+\[
+	Z(J) = e^{i \cdot \frac{1}{2} JDJ} \equiv e^{iW}
+\]
+and we defined \( W \) as holding the "connected part" of the exponential. To explain why we call it the
+"connected part", first we realize that \( e^{JDJ} \) contains all even powers of \( J \). However, there are
+terms we don't want to care about, since they will involve the addition of more charges. To illustrate this,
+first consider the \( J^2 \) term, which we \textit{will} include in our calculations:
+\begin{center}
+	\begin{tikzpicture}
+		\draw (0, 0) node[below left] {\( J_1 \)} -- (3, 1) node[above right] {\( J_2 \)};
+		\filldraw (0, 0) circle (0.2mm);
+		\filldraw (3, 1) circle (0.2mm);
+	\end{tikzpicture}
+\end{center}
+The Feynman diagram associated with the \( J^2 \) term involves two sources, which are connected together.
+Now, consider the \( J^{4} \) term:
+\begin{center}
+	\begin{tikzpicture}
+		\draw (0, 0) node[below left] {\( J_1 \)} -- (3, 1) node[above right] {\( J_2 \)};
+		\draw (0, 1) node[below left] {\( J_3 \)} -- (3, 2) node[above right] {\( J_4 \)};
+		\filldraw (0, 0) circle (0.2mm);
+		\filldraw (3, 1) circle (0.2mm);
+		\filldraw (0, 1) circle (0.2mm);
+		\filldraw (3, 2) circle (0.2mm);
+	\end{tikzpicture}
+\end{center}
+Notice that \( J_3 \) and \( J_4 \) are not connected to \( J_1 \) and \( J_2 \). Simply put, this is what
+makes a diagram disconnected, and it is what distinguishes what we include and what we don't. While future
+field theories will be more complex than this, the overall method does not change when it comes to
+identifying the connected and disconnected parts. 
+
+Now we go back to the \( Z \) we are discussing. For the time being, we will assume that \( \lambda \ll 1 \)
+(for now, pretend like this is an okay assumption), and using this assumption we can Taylor expand around \(
+\lambda = 0 \):
+\[
+	Z(J) = \int_{-\infty}^{\infty} dq \ e^{-\frac{1}{2} m^2 q^2 + Jq} \left[ 1 - \frac{\lambda}{4!} + \frac{1}{2}
+	\left( \frac{q}{4!} \right)^2 q^{8} + \dots \right]
+\]
+For each term, notice that we can write it in the following manner:
+\begin{equation}
+	\label{10-s-point}
+	\int_{-\infty}^{\infty} dq \ e^{-\frac{1}{2} m^2 q^2} q^{4n} = \left( \dv{J} \right)^{4n} \int dq
+	e^{-\frac{1}{2}m^2 q^2 + Jq}
+\end{equation}
+There's nothing really insightful about this besides the fact that it is a rewriting that will help us later
+on. It's just a math trick, and nothing more. The reason we write it in this way is that now, the integral
+can be solved exactly, since it is just the standard Gaussian we've been working with.  
+\begin{aside}
+	It is worth pointing out that not \textit{all} perturbations are captured in an order-by-order Taylor
+	expansion like we've done above. There are plenty of "non-perturbative terms" we could add that would
+	not show up in the perturbation expansion, but do modify \( Z \). To illustrate this, consider the Taylor
+	expansion of some generic function \( f \): 
+	\[
+		f(\lambda) = f_0 + f_1\lambda + \dots 
+	\]
+	Now, let's say we add a function \( \Delta f  \) which takes one of the following forms:
+	\[
+		\Delta f = \begin{cases}
+			e^{- c / \lambda} & c > 0\\
+			e^{- \tilde c / \lambda} & \tilde c > 0
+		\end{cases}
+	\]
+	Taylor expanding \( \Delta f \) around \( \lambda = 0 \), you see that the expansion is zero everywhere,
+	but \( \Delta f \) does measurably change \( f \). As a result, additions like these will not appear in our
+	order-by-order expansion. These will reappear when we start to consider self-interaction terms like those
+	that exist in electromagnetism, but we won't worry about them for now. 
+\end{aside}
+Alternatively, you can also write \( Z(J) \) by expanding in powers of \( J \):
+\[
+	Z(J) = \sum_{s = 0}^{\infty} \frac{1}{s!} J^{s} \int dq \ e^{-\frac{1}{2}m^2 q^2 - \left(
+	\frac{\lambda}{4!} \right)q^{4}} = Z(0, 0) \sum_{s = 0}^{\infty} \frac{1}{s!} J^{s}G^{(s)}
+\]
+Here we define \( G^{(s)} \) as the \( s \)-point Green's function. Here \( G^{(s)} \) will just be a number
+since we are working with \( q \), but in the full field theory \( G \) is generally more complex. The reason
+we write it in this form is that while it may seem like we need to calculate what \( G^{(s)} \) is every
+time, there is a shortcut we can take: Feynman diagrams. 
+

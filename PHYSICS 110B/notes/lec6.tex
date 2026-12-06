@@ -43,8 +43,8 @@ waves in a vacuum.
 \subsection{EM Waves in a Vacuum}
 In a vacuum, where \( \rho = 0 \) and \( \mathbf{J} = \mathbf{0} \), then Maxwell's equations reads:
 \begin{align*}
-	\div \mathbf{E} &= \mathbf{0} \\ 
-	\div \mathbf{B} &=  0 \\ 
+	\nabla \cdot \mathbf{E} &= \mathbf{0} \\ 
+	\nabla \cdot \mathbf{B} &=  0 \\ 
 	\curl \mathbf{E} &= -\partial_t \mathbf{B}\\
 	\curl \mathbf{B} &= \mu_0\epsilon_0 \mathbf{J}
 \end{align*}
@@ -55,7 +55,7 @@ first take the curl of Faraday's law:
 \]
 Expanding using product rule:
 \[
-	\nabla(\div \mathbf{E}) - \nabla^2 \mathbf{E} = -\partial_t(\mu_0 \mathbf{J} + \mu_0 \epsilon_0
+	\nabla(\nabla \cdot \mathbf{E}) - \nabla^2 \mathbf{E} = -\partial_t(\mu_0 \mathbf{J} + \mu_0 \epsilon_0
 	\partial_t \mathbf{E}) = -\mu_0 \epsilon_0 \partial_t^2 \mathbf{E}
 \]
 And as such, we arrive at the wave equation:
@@ -113,9 +113,9 @@ Putting these two together, we see that if we want to satisfy the wave equation,
 
 Now, we will look at some more properties of the wave equation. First, we can show pretty easily that \(
 E^{j} \) must be perpendicular to the propagation direction. This must be true since there are no charges, 
-so \( \div \mathbf{E} = 0 \), hence:
+so \( \nabla \cdot \mathbf{E} = 0 \), hence:
 \[
-	\div \mathbf{E} = \partial_m E^{m} \Re\left[ \tilde A_k^{m} \partial_m e^{i(\mathbf{k} \cdot \mathbf{r} -
+	\nabla \cdot \mathbf{E} = \partial_m E^{m} \Re\left[ \tilde A_k^{m} \partial_m e^{i(\mathbf{k} \cdot \mathbf{r} -
 	\omega t)} \right] = \Re\left[ \tilde A_k^{m} (i k_m) e^{i(\mathbf{k} \cdot \mathbf{r} - \omega t)} \right]
 \]
 In order for this to be zero, we require that \( \tilde A_k^{m} \cdot k_m = 0 \), or in other words we need

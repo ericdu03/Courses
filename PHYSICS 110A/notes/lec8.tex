@@ -1,0 +1,147 @@
+\section{February 6}
+Today, we will continue our discussion of the electric field. Recall that last time, we defined the electric
+field \( \mathbf{E}(\mathbf{r}) \) for a general charge distribution:
+\[
+	\mathbf{E}(\mathbf{r}) = \frac{1}{4\pi \epsilon_0} \int \frac{\rho(\mathbf{r}')}{\rcurs} \diff \tau'
+\]
+Now, consider a singular positive charge in space. By convention, we say that positive charges have electric
+fields that radiate \textit{away} from the charge, so like this:
+
+[INSERT TIKZ HERE]
+
+Now, consider inserting a sphere of radius \( r \) around the charge. We'll now calculate the flux through the surface \( S
+\), which is given by the integral:
+\[
+	\Phi = \oint_{S} \mathbf{E} \cdot \diff \mathbf{a}
+\]
+in other words, along every patch of the surface \( S \), compute how much of the \( \mathbf{E} \) field
+radiates directly away from the surface, which amounts to calculating \( \mathbf{E} \cdot \diff \mathbf{a}
+\) along the entire surface. Since \( S \) is a perfect sphere, we know the electric field at every point on
+\( S \):
+\[
+	\mathbf{E}(\mathbf{r}) = \frac{1}{4\pi \epsilon_0} \frac{Q}{r^2}
+\]
+and now, we substitute this back into the flux equation:
+\[
+	\Phi = \oint_S \frac{1}{4\pi \epsilon_0} \frac{Q}{r^2} r^2 \sin \theta \diff \theta \diff \phi  =
+	\frac{Q}{4\pi \epsilon_0} \underbrace{\oint_S \sin \theta \diff \theta \diff \phi}_{4\pi} =
+	\frac{Q}{\epsilon_0}
+\]
+and here we arrive at a very important equation, known as Gauss's law:
+\begin{theorem}[Gauss's Law, Integral Form]
+	For any closed volume \( \mathcal{V} \), the following holds true:
+	\begin{equation}
+		\oint_{\partial \mathcal{V}} \mathbf{E} \cdot \diff \mathbf{a} = \frac{Q_\text{enc}}{\epsilon_0}
+		\label{gauss law integral form}
+	\end{equation}
+	where \( Q_\text{enc} \) represents the charge enclosed by the volume \( \mathcal{V} \). 
+\end{theorem}
+Note that in the theorem we use a general volume \( \mathcal{V} \) rather than a sphere. You can justify this
+intuitively, by thinking about the fact that slightly deforming the sphere shouldn't change any flux that
+passes through the surface, and therefore the result should hold for any general volume \( \mathcal{V} \).
+Obviously there is a way to justify this rigorously; it's simply too mathematically intensive to go into
+detail here.
+
+By applying the divergence theorem to the left side of \cref{gauss law integral form}, we get:
+\[
+	\oint_{\mathcal{V}} (\nabla \cdot \mathbf{E}) \diff \tau = \frac{1}{\epsilon_0} \int_{\mathcal{V}} \rho
+	\diff \tau
+\]
+and since we have an integral over the same volume \( \mathcal{V} \) on both sides, the integrands must be
+equal. This equality is Gauss's law in differential form:
+\begin{theorem}[Gauss's law, Differential Form]
+	For any electric field \( \mathbf{E} \), the following holds:
+	\[
+		\nabla \cdot \mathbf{E} = \frac{\rho}{\epsilon_0}
+	\]
+\end{theorem}
+
+There is a natural question that arises from this formulation: what happens to point charges? If we blindly
+apply the rule:
+\[
+	\nabla \cdot \mathbf{E} = \nabla \cdot \left( \frac{Q}{4\pi \epsilon_0} \frac{\hat{\mathbf{r}}}{r^2}
+	\right) = \frac{Q}{4\pi \epsilon_0} \frac{1}{r^2} \pdv{r} \left( r^2 \cdot \frac{1}{r^2} \right) = 0
+\]
+and so we find that the divergence is zero \textit{except} at \( r = 0 \), where the divergence is undefined.
+This is somewhat problematic, since as it stands, \( r = 0 \) is a singularity in our field theory where we
+the charge density is essentially infinite, but allowing this to be true means that the integral form:
+\[
+	\oint \mathbf{E} \cdot \diff \mathbf{a} = \frac{Q_\text{enc}}{\epsilon_0}
+\] 
+would always return an infinite amount of charge. So, to fix this, we introduce a somewhat "band-aid" fix.
+We use the Dirac delta function to help us:
+\[
+	\nabla \cdot \left( \frac{\hat{\mathbf{r}}}{r^2} \right) = 4\pi \delta^{3}(\mathbf{r})
+\]
+the \( \delta^{3}(\mathbf{r}) \) is the three-dimensional Dirac delta function, which is essentially defined
+such that it evaluates to zero everywhere but the integral over all space is equal to one. This latter
+property would return \( Q_\text{enc} \) to finite values, which is what we wanted. While not entirely
+true, it's good enough to think of this physically as an infinite spike at \( r = 0 \), which does
+accurately describe our point charge scenario. Formally, the delta function is defined such that for any
+function \( f \), :
+\[
+	\int f(\mathbf{r}) \delta^3(\mathbf{r}) = 4\pi f(\mathbf{0})
+\]
+so essentially, it replaces \( f(r) \) with its evaluation at \( \mathbf{r} = \mathbf{0} \). Now, we look at
+the curl of \( \mathbf{E} \). To do this, we use a similar technique to what we did above. First, we compute  
+the path integral of \( \mathbf{E} \) along some curve, say along a ring of radius \( r \) around the charge:
+\begin{align*}
+	\int_{\mathcal{C}} \mathbf{E} \cdot \diff \boldsymbol{\ell} &= \int \left(\frac{1}{4\pi \epsilon_0} \frac{Q}{r^2}
+	\mathbf{\hat{r}} \right) (dr \mathbf{\hat{r}} + r \diff \theta \hat{\boldsymbol{\theta}} + r \sin \theta \diff
+	\hat{\boldsymbol{\phi}})\\
+	&= \int \frac{1}{4\pi \epsilon_0} \frac{Q}{r^2 } \diff r \\ 
+	&= \frac{Q}{4\pi \epsilon_0} \left( \frac{1}{r_A} - \frac{1}{r_B} \right) 
+\end{align*}
+and here we come to an interesting conclusion: the path integral doesn't depend on anything but \( r_A  \)
+and \( r_B \), the start and end points of the path \( \mathcal{C} \). This means that the integral is
+\textit{path independent}! This implies that \( \mathbf{E}  \) must be curl-less. To show this is true,
+consider two points in space \( A \) and \( B \), and we take two paths \( \mathcal{P}_1 \) and \(
+\mathcal{P}_2 \) between them. By path independence, we know
+\[
+	\int_{A \to B, \mathcal{P}_1} \mathbf{E} \cdot \diff \boldsymbol{\ell} = \int_{A \to B, \mathcal{P}_2}
+	\mathbf{E} \cdot \diff \boldsymbol{\ell}
+\]
+and therefore, if we consider a closed loop where we travel along \( \mathcal{P}_2 \) in the reverse
+direction, we get:
+\[
+	\oint_{\mathcal{P}_1 + \mathcal{P}_2} \mathbf{E} \cdot \diff \boldsymbol{\ell} = \int_{\mathcal{P}_1}
+	\mathbf{E} \cdot \diff \boldsymbol{\ell} - \int_{\mathcal{P}_2} \mathbf{E} \cdot \diff \boldsymbol{\ell}
+	= 0
+\]
+Now, by Stokes' theorem, the left hand side of this equation may be written as:
+\[
+	\oint_{\partial \mathcal{S} = \mathcal{P}_1 + \mathcal{P}_2} \mathbf{E} \cdot \diff \boldsymbol{\ell} =
+	\iint_{\mathcal{S}} (\nabla \times \mathbf{E}) \diff \mathbf{a}
+\]
+and since this is always zero, we must conclude that \( \nabla \times \mathbf{E} = 0 \). From the Helmholtz
+theorem, we know that since \( \mathbf{E} \) decays faster than \( 1 / r \) (it decays as \( 1 / r^2 \), as
+given by \cref{electric field definition}), then we can write:
+\[
+	\mathbf{E} = - \nabla V + \nabla \times \mathbf{A}
+\]
+and specifically, we can find:
+\begin{align*}
+	V(\mathbf{r}) &= \frac{1}{4\pi} \int \frac{\nabla' \mathbf{E}(\mathbf{r})}{\rcurs} \diff \tau'\\
+	\mathbf{A}(\mathbf{r}) &= \frac{1}{4\pi} \int \frac{\nabla' \times \mathbf{E}(\mathbf{r})}{\rcurs} \diff
+	\tau'	
+\end{align*}
+But, since \( \nabla \times \mathbf{E} = 0 \), then the second integral is zero, and therefore we come to the 
+conclusion:
+\begin{corollary}[Electric Potential]
+	Since \( \nabla \times \mathbf{E} = 0 \), then the electric field can always be written as the gradient
+	of a potential:
+	\begin{equation}
+		\label{electric potential}
+		\mathbf{E} = -\nabla V
+	\end{equation}
+\end{corollary}
+Note that it's also possible to arrive at this conclusion without using the Helmholtz theorem: all we require
+is that \( \mathbf{E} \) is curl-less, and \( \mathbf{E} = -\nabla V \) immediately follows from that. What
+the Helmholtz theorem does give us is how to calculate \( V \) for a localized charge distribution. Since \(
+\nabla \cdot \mathbf{E} = \frac{\rho}{\epsilon_0}\), we can write:
+\[
+	V(\mathbf{r}) = \frac{1}{4\pi} \int \frac{\nabla' \mathbf{E}(\mathbf{r})}{\rcurs} \diff \tau' = 
+	\frac{1}{4\pi \epsilon_0} \int \frac{\rho(\mathbf{r})}{\rcurs} \diff \tau'
+\]
+which is only true for localized charge distributions, since this particular form requires the Helmholtz
+theorem.    

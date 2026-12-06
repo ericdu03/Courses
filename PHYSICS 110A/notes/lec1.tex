@@ -1,0 +1,91 @@
+\section{January 18}
+
+To begin our discussion, let's explore why we want to study EM in the first place. Firstly, since
+electromagnetism is a field theory, if you want to delve deeper into later subjects like particle physics or
+quantum field theory, having EM as a background can sometimes help with developing a good intuitive
+understanding of these complicated topics. Moreover, studying EM also helps you develop a stronger
+mathematical background, which will ultimately be useful even if you don't plan to study any electromagnetism
+in the future. 
+
+With that said, let's begin! 
+
+\subsection{Vectors}
+The first introduction to vectors probably happened in mechanics, where we used vectors to denote forces and
+calculate equations of motion. We then encountered them again in quantum mechanics, where we generalized the
+idea of vectors to these more general objects called "kets", denoted as \( \ket{\psi} \). In
+electromagnetism, we will mainly deal with the former, where we treat vectors as arrows in 3D space:
+\begin{center}
+	\begin{tikzpicture}
+		\draw[-stealth] (0, 0) -- (2, 0) node[right] {\( x \)};
+		\draw[-stealth] (0, 0) -- (0, 2) node[above] {\( z \)};
+		\draw[-stealth] (0, 0) -- (-1, -1) node[left] {\( x \)};
+		\draw[-stealth, red] (0, 0) -- (1, 1) node[above right] {\( \mathbf{v} = \begin{pmatrix} v^{1} \\ v^{2} \\ v^{3}
+			\end{pmatrix} = (v^{1}, v^{2}, v^{3}) \)};
+	\end{tikzpicture}
+\end{center}
+we denote these vectors using coordinates, \( \mathbf{v} = (v^{1}, v^{2}, v^{3}) \). In this book, objects
+which are vectors are going to be written in \textbf{bold}. Since we're in three
+dimensional space, \( \mathbf{v} \) is fully specified with three coordinates. One thing we can do with
+vectors is rotate them, but there are in fact two ways to do them: 
+\begin{center}
+	\begin{tikzpicture}[scale=1.5]
+		\draw[-stealth] (0, 0) -- node[midway, below = 1.5] {active picture} (2, 0) node[right] {\( x \)};
+		\draw[-stealth] (0, 0) -- (0, 2) node[above] {\( y \)};
+		\draw[-stealth] (0, 0) -- (2, 1) node[right] {\( \mathbf{v} \)};
+		\draw[-stealth, green!80!black] (0, 0) -- (1, 2) node[above] {\( \mathbf{w} \)};
+		\draw[-stealth, green!80!black] (30:1) arc[start angle = 35, end angle = 65, radius = 1];
+	\end{tikzpicture}
+	\hspace{3cm}
+	\begin{tikzpicture}[scale=1.5]
+		\draw[-stealth] (0, 0) -- node[midway, below = 1.5] {passive picture} (2, 0) node[right] {\( x \)};
+		\draw[-stealth] (0, 0) -- (0, 2) node[above] {\( y \)};
+		\draw[-stealth] (0, 0) -- (2, 1) node[right] {\( \mathbf{v} \)};
+		\draw[-stealth, green!80!black] (0, 0) -- (70:2) node[above] {\( y' \)};
+		\draw[-stealth, green!80!black] (0, 0) -- (-20:2) node[right] {\( x' \)};
+		\draw[-stealth, green!80!black] (85:1.5) arc[start angle = 85, end angle = 75, radius = 1.5];
+		\draw[-stealth, green!80!black] (-5:1.5) arc[start angle = -5, end angle = -15, radius = 1.5];
+	\end{tikzpicture}
+\end{center}
+On the left we have the \textit{active picture}, where we rotate the vector literally, without changing our
+coordinate axes. Alternatively, we could instead rotate our coordinate axes while keeping \( \mathbf{v} \)
+fixed, which is called the \textit{passive picture}. These two pictures are mathematically equivalent, but
+there will be instances where thinking about it one way is easier than the other.
+This is a \textit{global} transformation, in the sense that it applies equally to every point in space.
+
+In order to formalize the notion of rotation, when \( \mathbf{v} \) is written in component form we can
+express rotational transformation as matrix multiplication:
+\[
+	\mathbf{w} = \mathbf{R}(z) \mathbf{v} = \begin{pmatrix} \cos \theta & - \sin \theta & 0 \\ \sin \theta &
+	\cos \theta & 0 \\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} v^{1} \\ v^{2} \\ v^3 \end{pmatrix} =
+	\begin{pmatrix} \cos \theta v^{1} + \sin \theta v^2 \\ \sin \theta v^{1} + \cos \theta v^2 \\ v^3 \end{pmatrix}
+\]
+where \( \mathbf{R}(z) \) is the "rotation around the \( \hat{z} \) axis". The rotation is just one kind of
+transformation among many, so it helps to develop some notation that we can use for \textit{all}
+transformations, namely index notation. 
+
+\subsection{Index Notation} 
+
+For the rotation matrix, we can write it more compactly using index notation as:
+\[
+	w^{i} = \sum_{j = 1}^{3} R^{i}_j V^{j}
+\]
+Here, \( R^{i}_j \) is the rotational matrix, with the convention that the upper index indicates the row, and
+the lower indicates the column. For example, \( R^{1}_1 = -\sin \theta \). We will go into the distinction
+between upper and lower indices in a later lecture, but for now it suffices to know these two rules:
+\begin{enumerate}[label=\arabic*.]
+	\item Indices for vectors are always \textit{upper} indices.
+	\item Repeated indices are summed over, and will always have one copy at the top and one at the bottom.   
+\end{enumerate}
+In the above case, the index \( j \) is repeated, and is summed over as denoted by the summation over \( j =
+1, 2, 3\). You can also check this notation is indeed consistent with our matrix multiplication:
+\[
+	w'^{1} = R^{1}_1 v^{1} + R^{1}_2 v^2 + R^{1}_3 v^3 = \cos \theta v^{1} + \sin \theta v^2
+\]
+which gives us the first entry in \( \mathbf{w} \). Further, since repeated indices are assumed to be summed
+over, we generally omit the summation symbol in the front:
+\[
+	w^{i} = R^{i}_j v^{j}
+\]
+This is called Einstein summation notation, and we will make pretty heavy use of this going forward. 
+ 
+
